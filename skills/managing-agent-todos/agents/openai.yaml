@@ -1,0 +1,4 @@
+interface:
+  display_name: "managing-agent-todos"
+  short_description: "Enforce ID-stable, evidence-gated task checklists across any agent"
+  default_prompt: "Use $managing-agent-todos to initialize or patch a structured multi-step todo tree with stable IDs, evidence/count gates, or wire the stdio MCP server and Stop/PostCompaction hooks into my agent harness."

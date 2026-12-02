@@ -16,6 +16,7 @@ Currently included:
 - `synthesizing-time-series-chronicles` - turns timestamped corpora (event logs, changelogs, incident histories, release archives, or literature streams) into atomic 4-slot digests, Sinkhorn mass-conserving Sankey & sub-signal velocity SVG charts, and living multi-chapter chronicles/PDFs with rollover-safe `AUTO-SYNC` slots.
 - `benchmark-checklist` - checks measured throughput, latency, and speedup claims against completed work and run variability.
 - `takeover-agent-sessions` - triages running, interrupted/post-reboot, waiting-for-user, and workspace-contended local sessions (`radar`) and extracts bounded 5-part Takeover Briefs across Cursor, Windsurf, Claude Code, GitHub Copilot, Codex, Kiro, OpenCode, Zed, and Devin on macOS, Windows, and Linux, reconciling against live `git status` / `git diff` to resume unfinished work.
+- `managing-agent-todos` - enforces an ID-stable, delta-patchable (`set`/`patch`), evidence- and count-gated (`planned_count` vs. `done_count`) task state machine across any coding agent or custom harness, shipping a zero-dependency `stdio` MCP server, hierarchical progress-tree renderer, Subagent isolation, step-revert snapshots, and `Stop` / `PostCompaction` tail-recovery hooks (`scripts/todo_engine.py`).
 - `analyzing-risk-decisions` - models uncertain options via joint state-wise net losses, CARA exponential utility ($CE_R$), and `VaR`/`ES` tail constraints, with deterministic threshold inversion ($p^*$, reservation price $P^*(R)$, indifference $R^*$) and preference calibration.
 - `consistent-term-translation-polish-guard` - translates and polishes EN↔ZH content with stable primary terms, acronym bindings, ambiguity checks, and a bilingual terminology table.
 - `yc-rejection-simulator` - critiques startup ideas, product loops, market assumptions, and non-code strategic decisions with evidence-grounded objections, a sharp verdict, and one validation test.
@@ -58,7 +59,7 @@ Currently included:
 
 | Metric | Value | Notes |
 | --- | --- | --- |
-| Total skills | **41** | Total `description` footprint: **12,947 chars** (avg **316 chars/skill**), keeping always-loaded context overhead compact |
+| Total skills | **42** | Total `description` footprint: **12,555 chars** (avg **299 chars/skill**), keeping always-loaded context overhead compact |
 | Functional orthogonality | **~90%** (~10% overlap) | Adjacent skills differ in method, target boundary, and output contract rather than duplicating workflows |
 | Trigger orthogonality | **~91%** (~9% overlap; raised from ~68%) | Overlapping clusters carry explicit mutual-routing pointers in `description` |
 | Standalone single-purpose skills | **12 / 41 (29.3%)** | Zero domain or trigger overlap (`synthesizing-time-series-chronicles`, `prompt-polish`, `file-singlify`, `takeover-agent-sessions`, `benchmark-checklist`, `mattpocock-wizard`, etc.) |
@@ -559,6 +560,7 @@ When adding skills, keep each skill name stable under `skills/<skill-name>/`. Th
 - `synthesizing-time-series-chronicles` - 将任意领域的带时间戳数据流（事故复盘、版本变更、工单日志、市场/监管事件或文献库）提炼为单条四维摘要、质量守恒 Sinkhorn 桑基图与子信号速度热力图，以及带跨年安全 `AUTO-SYNC` 动态槽位的活体编年史章节与教材级矢量 PDF。
 - `benchmark-checklist` - 核对延迟、吞吐和加速比的计时范围、实际完成量与波动。
 - `takeover-agent-sessions` - 跨 macOS、Windows、Linux（含 WSL）只读巡检所有本地会话态势（`radar`：识别运行中、重启/关窗中断遗留、等待用户拍板及同仓库并发撞车），解析 Cursor、Windsurf、Claude Code、GitHub Copilot、Codex、Kiro、OpenCode、Zed 与 Devin 会话并提炼五要素接盘简报，与实时 `git status` / `git diff` 对账后无缝续接。
+- `managing-agent-todos` - 面向任意编码 Agent 与自研 Harness 的零依赖通用任务状态机（`scripts/todo_engine.py`）：支持稳定短 ID 防误报、增量 `patch` 更新、完成证据与批量分母（`planned_count`）校验、Subagent 隔离、按步回退快照、标准 `stdio` MCP 服务以及 `Stop` 防提前收工与 `PostCompaction` 尾部失忆重注钩子。
 - `analyzing-risk-decisions` - 基于联合有限状态空间、增量净损失函数、CARA 指数效用（$CE_R$）与 `VaR`/`ES` 尾部约束做概率决策分析、切换阈值反推（$p^*$、最高可接受价格 $P^*(R)$、无差异 $R^*$）及风险偏好校准。
 - `consistent-term-translation-polish-guard` - 中英双向翻译与译文润色，统一主译名、绑定缩写、确认核心歧义，并默认附双向术语对照表。
 - `yc-rejection-simulator` - 评审 startup 申请，并作为尖锐反方边界人审视产品逻辑闭环、市场/用户假设与非代码决策，给出最多三条有据反驳与一个最小验证测试。
@@ -601,7 +603,7 @@ When adding skills, keep each skill name stable under `skills/<skill-name>/`. Th
 
 | 指标 | 当前数值 | 解读 |
 | --- | --- | --- |
-| Skill 总数 | **41** | 全部 `description` 合计 **12,947 字符**（均值 **316 字符/个**），常驻上下文开销紧凑可控 |
+| Skill 总数 | **42** | 全部 `description` 合计 **12,555 字符**（均值 **299 字符/个**），常驻上下文开销紧凑可控 |
 | 功能正交率（方法论/产出不重复） | **~90%**（功能重叠率 ~10%） | 相邻 skill 在方法论、作用对象与强制输出契约上严格分界 |
 | 触发正交率（自动命中不打架） | **~91%**（由调优前 ~68% 提升） | 冲突簇已在 `description` 中建立显式互排与分流指针 |
 | 完全正交单点（0% 重叠） | **12 / 41（29.3%）** | 作用对象与目标完全独立（如 `synthesizing-time-series-chronicles`、`prompt-polish`、`file-singlify`、`takeover-agent-sessions`、`benchmark-checklist`、`mattpocock-wizard` 等） |
