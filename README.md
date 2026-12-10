@@ -6,7 +6,7 @@
 
 `polish` is a Claude Code, Codex CLI, Cursor CLI, and Devin CLI skill/plugin collection for selected personal and adapted skills. The repo/plugin package is named `polish`; individual skill names stay stable so existing triggers and installs do not break.
 
-Plugin version: **0.6.0**, shared by the Devin, Codex, Claude Code, and Cursor manifests.
+Plugin version: **0.7.0**, shared by the Devin, Codex, Claude Code, and Cursor manifests.
 
 Each skill uses one lowercase kebab-case name for its directory, `SKILL.md` frontmatter `name`, invocation identifier, and `agents/openai.yaml` `interface.display_name`. For example, `git-commit-message` is displayed as `git-commit-message` and invoked as `$git-commit-message` (or `/polish:git-commit-message` in Claude Code and Devin CLI).
 
@@ -62,6 +62,8 @@ Currently included:
 - `evaluating-evolving-agents` - evaluates `Model + Harness` systems with `Pass@k` / `Pass^k`, Dual-Control verifiers, paired McNemar/bootstrap stats (`scripts/paired_eval_stats.py`), trajectory-prefix regressions, and 4-carrier / post-training routing.
 
 ## Portfolio Orthogonality & Routing
+
+![polish v0.7.0 48-skill routing and domain ownership Sankey diagram](docs/assets/skill-routing-sankey.svg)
 
 | Metric | Value | Notes |
 | --- | --- | --- |
@@ -581,7 +583,7 @@ When adding skills, keep each skill name stable under `skills/<skill-name>/`. Th
 
 `polish` 是一个面向 Claude Code、Codex CLI、Cursor CLI 和 Devin CLI 的个人自制与适配 skill/plugin 集合。repo/plugin 包名叫 `polish`；里面每个 skill 的名字保持稳定，避免已有触发方式和安装路径失效。
 
-插件版本：**0.6.0**，Devin、Codex、Claude Code 和 Cursor 四份清单使用同一版本号。
+插件版本：**0.7.0**，Devin、Codex、Claude Code 和 Cursor 四份清单使用同一版本号。
 
 每个 skill 的目录名、`SKILL.md` frontmatter `name`、调用标识和 `agents/openai.yaml` 中的 `interface.display_name` 使用同一个小写连字符名称。例如，`git-commit-message` 的显示名就是 `git-commit-message`，调用时使用 `$git-commit-message`（Claude Code 与 Devin CLI 中为 `/polish:git-commit-message`）。
 
@@ -637,6 +639,8 @@ When adding skills, keep each skill name stable under `skills/<skill-name>/`. Th
 - `evaluating-evolving-agents` - 评估与持续进化 `Model + Harness`：区分 `Pass@k` 与 `Pass^k`、双控环境、配对 McNemar/Bootstrap 显著性（`scripts/paired_eval_stats.py`）、首错轨迹前缀回归与四载体/后训练分流。
 
 ## 技能正交度与路由总览
+
+![polish v0.7.0 48 个 Skill 路由与事务归属桑基图](docs/assets/skill-routing-sankey.svg)
 
 | 指标 | 当前数值 | 解读 |
 | --- | --- | --- |
