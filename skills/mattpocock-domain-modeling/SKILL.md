@@ -1,6 +1,10 @@
 ---
 name: mattpocock-domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: >-
+  Use when building or sharpening a project's domain model, discussing codebase
+  terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+  For code-level module interfaces, seams, and types use
+  mattpocock-codebase-design.
 ---
 
 # Domain Modeling

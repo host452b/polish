@@ -1,6 +1,11 @@
 ---
 name: i-have-adhd-actionable-output
-description: Use when the user requests ADHD-friendly or easier-to-follow answers, needs a concise actionable handoff, or asks to restructure a response whose conclusion, next steps, or progress are hard to find.
+description: >-
+  Use when the user requests ADHD-friendly or easier-to-follow answers, asks to
+  restate a jargon-heavy reply in plain human language (/bro, 说人话), needs a
+  concise actionable handoff, or wants a cluttered response restructured. For
+  ongoing-chat progress catch-ups use session-ketchup; for stripping AI prose
+  tells from written docs or drafts use unslop-writing.
 ---
 
 # i-have-adhd-actionable-output
@@ -15,6 +20,7 @@ to return to normal style. A diagnosis is neither required nor inferred.
 | Request | Response shape |
 | --- | --- |
 | A question | Answer or conclusion first, then supporting explanation |
+| A jargon-heavy reply (`/bro` / "说人话") | Restate the prior message simply and concisely in plain human language with zero jargon, preserving facts and caveats |
 | A command, path, or snippet | Put that artifact first |
 | Work the agent can perform | Complete authorized work with available tools, then report the result |
 | Steps the reader must perform | Number the necessary actions, one bounded action per step |

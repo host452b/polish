@@ -1,6 +1,11 @@
 ---
 name: mattpocock-research
-description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
+description: >-
+  Use when researching an external topic against high-trust primary sources
+  (official docs, specs, APIs), delegating reading legwork to a background
+  agent, and capturing cited Markdown notes in the repo. For tracing existing
+  local codebase call chains or git/PR history (/how, /why) use
+  codebase-onboarding.
 ---
 
 Spin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window.

@@ -4,7 +4,9 @@
 
 When you fix a bug caused by invalid data, adding validation at one place feels sufficient. But that single check can be bypassed by different code paths, refactoring, or mocks.
 
-**Core principle:** Validate at EVERY layer data passes through. Make the bug structurally impossible.
+> **Scope vs. Boundary Discipline:** Routine feature code should parse and validate inputs at outer system boundaries and trust internal types (avoiding redundant defensive checks in pure internal functions — see `mattpocock-codebase-design` and `deslop-code`). Reserve multi-layer defense-in-depth for **high-blast-radius / destructive operations** (filesystem/git/DB mutations) or defects where multiple entry points, refactors, or test mocks have proved able to bypass outer boundary validation.
+
+**Core principle:** Validate at EVERY layer data passes through when guarding against a proven high-impact failure mode. Make the bug structurally impossible.
 
 ## Why Multiple Layers
 

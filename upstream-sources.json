@@ -211,7 +211,8 @@
       "repo": "cursor/plugins",
       "url": "https://github.com/cursor/plugins",
       "license": "MIT",
-      "commit": "41e400932eca14f289e7db717a70455256b6d388",
+      "commit": "86f7cdeff476dad1196e2edc7137488e68b97788",
+      "synced_at": "2026-12-10",
       "entries": [
         {
           "skill": "prompt-polish",
@@ -228,10 +229,10 @@
         },
         {
           "skill": "before-git-push",
-          "local_path": "skills/before-git-push/SKILL.md",
+          "local_path": "skills/before-git-push/references/blast-radius-proof.md",
           "upstream_path": "pstack/skills/blast-radius",
           "mode": "cherry-pick",
-          "notes": "Decisive compatibility assumption and consumer check in step 6."
+          "notes": "Decisive safety-fact proof ladder (L1-L5), grep blind-spot checklist, Cleared separation, and compatibility consumer check in before-git-push."
         },
         {
           "skill": "project-bug-hunting",
@@ -239,6 +240,97 @@
           "upstream_path": "pstack/skills/create-verification-skill",
           "mode": "cherry-pick",
           "notes": "Versioned documentation/API replay checks."
+        },
+        {
+          "skill": "deslop-code",
+          "local_path": "skills/deslop-code",
+          "upstream_path": "cursor-team-kit/skills/deslop",
+          "mode": "adapted",
+          "notes": "Fuses cursor-team-kit deslop with pstack/skills/no-comments, pstack/agents/comment-sicko.md, principle-laziness-protocol, and principle-boundary-discipline in a portable two-phase cleanup workflow."
+        },
+        {
+          "skill": "unslop-writing",
+          "local_path": "skills/unslop-writing",
+          "upstream_path": "pstack/skills/unslop",
+          "mode": "adapted",
+          "notes": "Ported AI-writing pattern removal rules and extended with Chinese corporate/AI buzzword cleanup."
+        },
+        {
+          "skill": "session-ketchup",
+          "local_path": "skills/session-ketchup",
+          "upstream_path": "pstack/skills/ketchup",
+          "mode": "adapted",
+          "notes": "Portable read-only ongoing-session catch-up with call-shaped human decision bundling and compact visuals."
+        },
+        {
+          "skill": "metric-hillclimb",
+          "local_path": "skills/metric-hillclimb",
+          "upstream_path": "pstack/skills/poteto-mode/playbooks/hillclimb.md",
+          "mode": "adapted",
+          "notes": "Standalone iterative metric optimization skill with frozen harness, decision.tsv ledger, plateau pivots, and laziness-protocol simplicity tie-breakers; cross-references benchmark-checklist and superpowers-using-git-worktrees."
+        },
+        {
+          "skill": "parallel-swarm",
+          "local_path": "skills/parallel-swarm",
+          "upstream_path": "pstack/skills/swarm",
+          "mode": "adapted",
+          "notes": "Host-portable parallel worker fan-out (partition/race/mixed, write isolation, SHA/method provenance gate, single consolidated report) without Cursor cloud-specific flags."
+        },
+        {
+          "skill": "codebase-onboarding",
+          "local_path": "skills/codebase-onboarding",
+          "upstream_path": "pstack/skills/how",
+          "mode": "adapted",
+          "notes": "Dual-mode skill uniting pstack/skills/how (runtime call-chain walkthroughs and layering) with pstack/skills/why (record-first git/PR archaeology distinguishing [RECORD], [INFERRED], and [UNANSWERED])."
+        },
+        {
+          "skill": "model-council",
+          "local_path": "skills/model-council/references/arena-grafting.md",
+          "upstream_path": "pstack/skills/arena",
+          "mode": "cherry-pick",
+          "notes": "Track D Artifact Arena workflow (private rubric, isolated candidate outputs, blind cross-vendor judge, Pick a Base, hand-Graft, Verify) integrated into model-council."
+        },
+        {
+          "skill": "designing-agent-tools-mcp",
+          "local_path": "skills/designing-agent-tools-mcp/references/agent-friendly-cli-guide.md",
+          "upstream_path": "cli-for-agent/skills/cli-for-agents",
+          "mode": "cherry-pick",
+          "notes": "Six iron laws of agent-friendly CLIs (deep modules, layered --help examples, flag-first/stdin, --dry-run/--yes/idempotency, fail-fast next-command errors, --json output) plus Launch/Doctor/Seed verification control-CLI infra from pstack/skills/create-verification-skill."
+        },
+        {
+          "skill": "mattpocock-codebase-design",
+          "local_path": "skills/mattpocock-codebase-design/SKILL.md",
+          "upstream_path": "pstack/skills/architect",
+          "mode": "cherry-pick",
+          "notes": "Pre-code design discipline integrating pstack/skills/architect, principle-subtract-before-you-add, principle-foundational-thinking, principle-boundary-discipline, and principle-laziness-protocol."
+        },
+        {
+          "skill": "superpowers-brainstorming",
+          "local_path": "skills/superpowers-brainstorming/SKILL.md",
+          "upstream_path": "pstack/skills/principle-subtract-before-you-add",
+          "mode": "cherry-pick",
+          "notes": "Added subtract-before-you-add sequencing and foundational data-shape/concurrency-isolation checks."
+        },
+        {
+          "skill": "superpowers-systematic-debugging",
+          "local_path": "skills/superpowers-systematic-debugging/SKILL.md",
+          "upstream_path": "pstack/skills/principle-fix-root-causes",
+          "mode": "cherry-pick",
+          "notes": "Added state-legitimacy test, fix-the-pattern scan, cheap always-on signal prompt, and boundary-discipline scope note in defense-in-depth.md."
+        },
+        {
+          "skill": "superpowers-verification-before-completion",
+          "local_path": "skills/superpowers-verification-before-completion/SKILL.md",
+          "upstream_path": "pstack/skills/principle-prove-it-works",
+          "mode": "cherry-pick",
+          "notes": "Added suspect-observation-method guidance and deterministic verification scripting rule."
+        },
+        {
+          "skill": "i-have-adhd-actionable-output",
+          "local_path": "skills/i-have-adhd-actionable-output/SKILL.md",
+          "upstream_path": "pstack/skills/bro",
+          "mode": "cherry-pick",
+          "notes": "Added plain-language jargon-free restate (/bro) response mode."
         }
       ]
     },

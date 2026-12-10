@@ -1,6 +1,6 @@
 ---
 name: google-stitch-frontend-brief-enhancer
-description: Use when a frontend request is too vague to implement without inventing visual, structural, interaction, responsive, accessibility, content, or acceptance-criteria decisions.
+description: Use when a frontend request is too vague to implement without inventing visual, structural, interaction, responsive, accessibility, content, or acceptance-criteria decisions. For visual aesthetic direction use google-stitch-frontend-taste-design; for shadcn/ui implementation use google-stitch-shadcn-ui.
 ---
 
 # Frontend Brief Enhancer

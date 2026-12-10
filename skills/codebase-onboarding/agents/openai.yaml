@@ -1,0 +1,4 @@
+interface:
+  display_name: "codebase-onboarding"
+  short_description: "Trace how legacy code runs end-to-end and dig git/PR records for why"
+  default_prompt: "Use $codebase-onboarding to explain how this subsystem runs with file:line call chains or excavate git/PR history to explain why it was designed this way."

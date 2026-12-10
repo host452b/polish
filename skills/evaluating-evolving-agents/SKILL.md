@@ -1,6 +1,11 @@
 ---
 name: evaluating-evolving-agents
-description: Use when building agent benchmarks or evaluation pipelines, choosing Pass@k vs Pass^k metrics, designing deterministic verifiers or LLM-as-a-Judge rubrics, attributing trajectory failures, testing statistical significance of model or Harness changes, or routing bad cases into Knowledge, Skill, Harness code, SFT, DPO, RLVR, RLVP, or On-Policy Distillation updates (Agent 评估体系、失败归因与前缀回归、模型后训练选型与持续进化闭环).
+description: >-
+  Use when building agent eval pipelines, choosing Pass@k vs Pass^k, designing
+  verifiers or LLM-as-a-Judge rubrics, attributing trajectory failures, running
+  paired significance tests, or routing bad cases into Knowledge, Skill,
+  Harness, SFT, DPO, RLVR, or On-Policy Distillation (Agent 评估、归因与后训练演进).
+  For iterative single-metric code optimization loops use metric-hillclimb.
 ---
 
 # Evaluating, Post-Training, and Evolving Agents

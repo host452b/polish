@@ -1,6 +1,11 @@
 ---
 name: superpowers-systematic-debugging
-description: Use when a bug has already surfaced and logs, stack traces, failing tests, or issue symptoms are supplied (symptom-driven root-cause debugging before proposing fixes). For exploratory repo-reading bug audits without a clear symptom, use find-a-bug.
+description: >-
+  Use when a bug has already surfaced and logs, stack traces, failing tests, or
+  issue symptoms are supplied (symptom-driven root-cause debugging before
+  proposing fixes). For exploratory repo-reading bug audits without clear
+  symptoms use find-a-bug; for full-repo C++/Python contract sweeps use
+  project-bug-hunting.
 ---
 
 # Systematic Debugging
@@ -185,14 +190,17 @@ You MUST complete each phase before proceeding to the next.
 
 2. **Implement Single Fix**
    - Address the root cause identified
+   - **State-legitimacy test:** Ask whether the triggering state is legitimate. If legitimate, handle it where the code broke. If it should never exist, do NOT hide the bug with downstream guards, retries, swallowed errors, clamped values, or discarded state — fix the producer instead.
+   - **Fix the pattern, not only the instance:** Scan the touched subsystem for sibling sites repeating the exact same fault.
    - ONE change at a time
-   - No "while I'm here" improvements
+   - No unrelated "while I'm here" improvements
    - No bundled refactoring
 
-3. **Verify Fix**
+3. **Verify Fix & Propose Cheap Signal**
    - Test passes now?
    - No other tests broken?
    - Issue actually resolved?
+   - If uncovering the deciding fact required a deep dig, propose one cheap, always-on signal (assertion, structured log field, or metric) that would have exposed it on first look.
 
 4. **If Fix Doesn't Work**
    - STOP

@@ -1,6 +1,11 @@
 ---
 name: architecting-agent-memory-rag
-description: Use when designing, auditing, or tuning cross-session user memory systems, hybrid dense+BM25 RAG pipelines, Contextual Retrieval chunking, RAPTOR or GraphRAG structured indexes, Agentic RAG search tools, or PR-reviewed knowledge base updates (用户记忆架构、混合 RAG 检索调优、RAPTOR 与 GraphRAG 选型、知识库更新与多租户隔离).
+description: >-
+  Use when designing, auditing, or tuning cross-session user memory systems,
+  hybrid dense+BM25 RAG pipelines, Contextual Retrieval chunking, RAPTOR or
+  GraphRAG indexes, Agentic RAG search tools, or PR-reviewed knowledge updates
+  (用户记忆架构、混合 RAG 调优、RAPTOR/GraphRAG 与多租户隔离). For picking up local
+  coding-agent sessions use takeover-agent-sessions.
 ---
 
 # Architecting Agent Memory and RAG Systems

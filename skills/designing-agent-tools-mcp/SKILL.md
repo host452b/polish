@@ -1,6 +1,10 @@
 ---
 name: designing-agent-tools-mcp
-description: Use when designing or refactoring agent tools, choosing between dedicated function tools, Code Mode executors, MCP servers, or Skills, fixing tool selection errors or parameter mangling such as Unicode quote conversion, or scaling 50+ tools via active tool discovery (Agent 工具设计、ACI 接口防呆、MCP 协议与安全审查、工具过多按需发现).
+description: >-
+  Use when designing or refactoring agent tools, agent-friendly CLIs (--help,
+  --dry-run, JSON output, verification control harnesses), MCP servers, or
+  Skills, fixing tool selection errors or parameter mangling, or scaling 50+
+  tools via active discovery (Agent 工具与友好型 CLI 设计、ACI 防呆、MCP 安全审查、工具按需发现).
 ---
 
 # Designing Agent Tools and MCP Ecosystems
@@ -17,7 +21,8 @@ Design Agent-Computer Interfaces (ACI) across the five tool classes—**Percepti
      3. **Very high call frequency** where generating scripts wastes latency/tokens.
      4. **Complex coupled parameters** needing strict JSON Schema + server-side validation.
    - **Consolidate overlapping endpoints** by goal (`read_document(path, file_type)` instead of separate PDF/DOCX/PPTX tools; task-level actions instead of 1-to-1 REST wrappers).
-   *Completion criterion:* Every exposed tool maps to a distinct agent goal with justified form selection.
+   - **Agent-Friendly CLI Standard:** When exposing capabilities via a CLI or local verification harness (`control-*.mjs`, `*-cli`), follow the 6 iron laws in [references/agent-friendly-cli-guide.md](references/agent-friendly-cli-guide.md): deep-module `resource verb` commands, layered `--help` with copy-pasteable examples, non-interactive flags/stdin, `--dry-run` + `--yes` + idempotency, fail-fast errors that print the next command, `--json` structured output, and deterministic launch/seed/auth/`doctor` verification infra.
+   *Completion criterion:* Every exposed tool or CLI command maps to a distinct agent goal with justified form selection.
 
 2. **Write Poka-yoke (mistake-proof) tool descriptions and schemas.**
    Include five elements in every tool definition:
@@ -57,4 +62,5 @@ When designing or reviewing tools / MCP servers, return these exact sections:
 
 ## Disclosed Reference
 
+- Read [references/agent-friendly-cli-guide.md](references/agent-friendly-cli-guide.md) when designing or auditing agent-facing CLIs or repo-local verification control harnesses (deep modules, layered `--help`, `--dry-run`, recoverable errors, `--json`, and seed/auth/`doctor` infra).
 - Read [references/mcp-and-tool-discovery-playbook.md](references/mcp-and-tool-discovery-playbook.md) for MCP 3-primitive boundaries (`tools` / `resources` / `prompts`), file-editing tool trade-offs (`old_string -> new_string` vs `apply_patch` vs line numbers), and active discovery ablation diagnostics.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "deslop-code"
+  short_description: "Strip AI code slop, filler comments, and unsafe suppressions before commit"
+  default_prompt: "Use $deslop-code to clean AI-generated slop, unnecessary defensive checks, narration comments, and unsafe lint/type suppressions from my branch diff without changing behavior."

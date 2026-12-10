@@ -1,6 +1,12 @@
 ---
 name: yc-rejection-simulator
-description: Use when a user submits a startup idea, pitch, business plan, or YC application and requests a rejection simulation, investor objections, sharp critique, 模拟拒信, or 创业挑刺. Also use as a sharp devil's-advocate sounding board for product loops, market/user assumptions, business models, go-to-market, or non-code strategic decisions when the user wants help poking holes or closing product logic gaps (产品闭环、商业与非代码决策挑刺). Not for official YC predictions; for unfamiliar codebase idioms or engineering/architecture blind spots, use find-blind-spots.
+description: >-
+  Use when critiquing a startup idea, pitch, business plan, or YC application
+  (模拟拒信、创业挑刺), or acting as a devil's-advocate sounding board for product
+  loops, market assumptions, business models, GTM, or non-code strategic
+  decisions (产品闭环、商业决策挑刺). For engineering/architecture blind spots use
+  find-blind-spots; for quantitative payoff/tail-risk math use
+  analyzing-risk-decisions.
 ---
 
 # YC Rejection Simulator
