@@ -1,6 +1,11 @@
 ---
 name: prompt-polish
-description: Use when a user hands you a raw question or task and wants it rewritten into stronger bilingual LLM prompts. Triggers - "帮我优化提示词 / 把这个问题改写成更好的 prompt / 提示词重构 / 提示词策略优化 / optimize this prompt / prompt polishing", or any ask to make a question more likely to get a correct, well-formatted answer. Covers reasoning, MCQ, extraction, professional/compliance, creative, structured-output and vague-requirement tasks.
+description: >-
+  Use when a user hands you a raw question or task and wants it rewritten into
+  stronger bilingual LLM prompts ("帮我优化提示词 / 把这个问题改写成更好的 prompt / 提示词重构 /
+  optimize this prompt / prompt polishing") for reasoning, MCQ, extraction,
+  compliance, creative, structured-output, or vague-requirement tasks. For
+  removing AI tells from human-facing docs or drafts use unslop-writing.
 ---
 
 # Prompt Polish（提示词策略优化）

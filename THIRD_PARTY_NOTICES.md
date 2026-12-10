@@ -92,16 +92,52 @@ specific language governing permissions and limitations under the License.
 
 ## pstack
 
-Selectively adapted from Lauren Tan's [pstack](https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/pstack/README.md) at `41e400932eca14f289e7db717a70455256b6d388`.
+Initially selectively adapted from Lauren Tan's [pstack](https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/pstack/README.md) at `41e400932eca14f289e7db717a70455256b6d388`, and expanded at [`86f7cdeff476dad1196e2edc7137488e68b97788`](https://github.com/cursor/plugins/tree/86f7cdeff476dad1196e2edc7137488e68b97788/pstack):
 
 - [benchmark-checklist](https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/pstack/skills/benchmark-checklist/SKILL.md) supplies the measurement checks for the standalone local skill.
-- [blast-radius](https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/pstack/skills/blast-radius/SKILL.md) supplies the decisive compatibility assumption and consumer check in step 6 of `before-git-push`.
+- [blast-radius](https://github.com/cursor/plugins/blob/86f7cdeff476dad1196e2edc7137488e68b97788/pstack/skills/blast-radius/SKILL.md) supplies the decisive safety-fact proof ladder (`L1–L5`), grep blind-spot checklist, `Cleared` separation, and compatibility consumer check in `before-git-push` (`SKILL.md` and `references/blast-radius-proof.md`).
 - [sharpen](https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/pstack/skills/sharpen/SKILL.md) supplies the primary-source and independent-observation prompts for technical investigations in `prompt-polish`.
-- [create-verification-skill](https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/pstack/skills/create-verification-skill/SKILL.md) supplies the reusable feature-to-verification mapping adapted for versioned documentation/API checks in `project-bug-hunting`.
+- [create-verification-skill](https://github.com/cursor/plugins/blob/86f7cdeff476dad1196e2edc7137488e68b97788/pstack/skills/create-verification-skill/SKILL.md) supplies the reusable feature-to-verification mapping in `project-bug-hunting` and the Launch/Doctor/Seed/Cleanup verification control-CLI infrastructure patterns in `designing-agent-tools-mcp/references/agent-friendly-cli-guide.md`.
+- `deslop-code` adapts comment keep-list, lint/type suppression audits, and constraint-encoding rules from `pstack/skills/no-comments`, `pstack/agents/comment-sicko.md`, `pstack/skills/principle-laziness-protocol`, and `pstack/skills/principle-boundary-discipline` (combined with `cursor-team-kit/skills/deslop` below).
+- `unslop-writing` adapts AI-writing removal rules from `pstack/skills/unslop` and extends them with bilingual Chinese anti-buzzword checks.
+- `session-ketchup` adapts read-only session catch-up, call-shaped decision bundling, and compact visual rules from `pstack/skills/ketchup`.
+- `metric-hillclimb` adapts iterative frozen-harness metric optimization, `decision.tsv` logging, plateau pivots, and simplicity tie-breakers from `pstack/skills/poteto-mode/playbooks/hillclimb.md` and `pstack/skills/principle-laziness-protocol`.
+- `parallel-swarm` adapts partition/race framing, provenance-checked aggregation, and write-isolated fan-out from `pstack/skills/swarm` in a host-portable form.
+- `codebase-onboarding` combines runtime walkthroughs (`pstack/skills/how`) and record-first git/PR archaeology (`pstack/skills/why`).
+- Selective principle & workflow supplements integrated into existing local skills: `pstack/skills/arena` -> `model-council/references/arena-grafting.md` (Track D); `pstack/skills/architect`, `principle-foundational-thinking`, `principle-boundary-discipline`, `principle-laziness-protocol`, and `principle-subtract-before-you-add` -> `mattpocock-codebase-design` and `superpowers-brainstorming`; `principle-fix-root-causes` -> `superpowers-systematic-debugging`; `principle-prove-it-works` -> `superpowers-verification-before-completion`; `pstack/skills/bro` -> `i-have-adhd-actionable-output`.
 
 MIT License
 
 Copyright (c) 2026 Lauren Tan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## Cursor official plugins (`cursor-team-kit` and `cli-for-agent`)
+
+Selectively adapted from [`cursor/plugins`](https://github.com/cursor/plugins/tree/86f7cdeff476dad1196e2edc7137488e68b97788) at commit `86f7cdeff476dad1196e2edc7137488e68b97788`:
+
+- `cursor-team-kit/skills/deslop/SKILL.md` supplies the branch-diff AI code slop cleanup targets and behavior-preserving guardrails in `deslop-code`.
+- `cli-for-agent/skills/cli-for-agents/SKILL.md` supplies the non-interactive flag-first ergonomics, layered `--help` examples, `--dry-run`/`--yes`, idempotency, recoverable errors, and structured output rules in `designing-agent-tools-mcp/references/agent-friendly-cli-guide.md`.
+
+MIT License
+
+Copyright (c) 2026 Cursor
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -1,6 +1,12 @@
 ---
 name: takeover-agent-sessions
-description: "Use when picking up unfinished work, checking which local sessions are still running, waiting for user input, interrupted after a reboot or closed window, or colliding on the same repository, or reading session transcripts across Cursor, Windsurf, Claude Code, GitHub Copilot, Codex, Kiro, OpenCode, Zed, and Devin on macOS, Windows, or Linux (跨窗口会话雷达巡检、排查重启或关窗遗留未完任务、跨工具接力继续干活). For designing custom cross-session user memory or RAG pipelines in an application, use architecting-agent-memory-rag."
+description: >-
+  Use when auditing or picking up unfinished sessions across other windows,
+  tools, or reboots across Cursor, Windsurf, Claude Code, Copilot, Codex, Kiro,
+  OpenCode, Zed, and Devin (跨窗口会话雷达、重启遗留接盘续做). For ongoing-chat catch-ups
+  (/ketchup) use session-ketchup; for structured task checklists use
+  managing-agent-todos; for app-level memory/RAG use
+  architecting-agent-memory-rag.
 allowed-tools:
   - read
   - grep

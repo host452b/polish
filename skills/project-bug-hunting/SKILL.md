@@ -1,6 +1,11 @@
 ---
 name: project-bug-hunting
-description: Use when proactively exploring a C++, Python, or mixed-language repository for unknown functional defects or project-wide contract inconsistencies without a supplied failure or localized bug.
+description: >-
+  Use when proactively exploring a C++, Python, or mixed-language repository for
+  unknown functional defects or project-wide contract inconsistencies without a
+  supplied failure. For supplied logs or reproducers use
+  superpowers-systematic-debugging; for general uncertainty-first repo audits
+  use find-a-bug.
 ---
 
 # Project Bug Hunting

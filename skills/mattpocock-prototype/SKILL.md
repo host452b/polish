@@ -1,6 +1,9 @@
 ---
 name: mattpocock-prototype
-description: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
+description: >-
+  Use when building a throwaway prototype to answer a concrete design question,
+  sanity-check whether a state model or logic feels right, or explore what a UI
+  should look like before committing to production code.
 ---
 
 # Prototype

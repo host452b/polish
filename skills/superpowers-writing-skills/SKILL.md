@@ -1,6 +1,11 @@
 ---
 name: superpowers-writing-skills
-description: Use when TDD-testing, pressure-testing with subagents, or hardening SKILL.md files against rationalizations and loopholes before deployment. For general document structure, context pointers, and editing AGENTS.md or CLAUDE.md, use mattpocock-writing-for-agents.
+description: >-
+  Use when TDD-testing, pressure-testing with subagents, or hardening SKILL.md
+  files against rationalizations and loopholes before deployment. For drafting
+  agent docs and context pointers use mattpocock-writing-for-agents; for static
+  linting and minimal-diff polishing of existing skills use
+  auditing-agent-skills.
 ---
 
 # Writing Skills

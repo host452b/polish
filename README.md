@@ -12,7 +12,13 @@ Each skill uses one lowercase kebab-case name for its directory, `SKILL.md` fron
 
 Currently included:
 
-- `model-council` - runs blind cross-family multi-model deliberation, niche/long-tail knowledge-distribution relay (protecting `1/N` exact anchors from majority-vote erasure), and Devin Fusion `1x` neutral Fact Pack + spec-brief handoffs (`scripts/council_runner.py`).
+- `model-council` - runs blind cross-family multi-model deliberation, Track D artifact arena & cross-vendor grafting (`/arena`), niche/long-tail knowledge-distribution relay (protecting `1/N` exact anchors from majority-vote erasure), and Devin Fusion `1x` neutral Fact Pack + spec-brief handoffs (`scripts/council_runner.py`).
+- `deslop-code` - strips AI-generated code slop, unnecessary internal defensive checks, narration comments (strict 5-item keep-list), and unsafe lint/type suppressions from a branch diff before commit or PR, proposing structural encodings for verified constraint comments.
+- `unslop-writing` - edits human-facing English and Chinese prose, technical docs, READMEs, and PR descriptions to remove AI tells, corporate buzzwords, filler phrasing, and robotic cadence while preserving facts and tone.
+- `session-ketchup` - catches you up read-only on everything that changed since your last message in an ongoing chat (including subagent work and PR/CI status), bundling every pending human decision with picks, evidence, and risks so you can act from one reply (`/ketchup`).
+- `metric-hillclimb` - supervises iterative single-metric optimization loops with a frozen benchmark harness (audited via `benchmark-checklist`), gitignored `decision.tsv` log, strict keep-past-noise-or-revert discipline, and plateau-breaking pivots.
+- `parallel-swarm` - fans out N concurrent workers in the current session across disjoint slices or race arms with write isolation, SHA/method provenance gating, and one consolidated status/issue report (`/swarm`).
+- `codebase-onboarding` - dual-mode legacy codebase explainer combining read-only end-to-end runtime call-chain & layering walkthroughs (`/how`) with record-first git/PR/ADR decision archaeology (`/why`, separating `[RECORD]`, `[INFERRED]`, and `[UNANSWERED]`).
 - `synthesizing-time-series-chronicles` - turns timestamped corpora (event logs, changelogs, incident histories, release archives, or literature streams) into atomic 4-slot digests, Sinkhorn mass-conserving Sankey & sub-signal velocity SVG charts, and living multi-chapter chronicles/PDFs with rollover-safe `AUTO-SYNC` slots.
 - `benchmark-checklist` - checks measured throughput, latency, and speedup claims against completed work and run variability.
 - `takeover-agent-sessions` - triages running, interrupted/post-reboot, waiting-for-user, and workspace-contended local sessions (`radar`) and extracts bounded 5-part Takeover Briefs across Cursor, Windsurf, Claude Code, GitHub Copilot, Codex, Kiro, OpenCode, Zed, and Devin on macOS, Windows, and Linux, reconciling against live `git status` / `git diff` to resume unfinished work.
@@ -25,9 +31,9 @@ Currently included:
 - `find-a-bug` - conducts exploratory, repo-reading defect audits using an evidence ledger, competing hypotheses, decision gates, and a 30s non-blocking regression-commit lookup.
 - `project-bug-hunting` - explores unknown functional defects across C++, Python, and mixed projects by checking applicable contracts against source, installed artifacts, and runtime evidence.
 - `file-singlify` - scans a disk/folder/mount for duplicate files and duplicate directory copies, then proposes a single-copy plan (canonical copy + duplicate-to-canonical mapping) with a read-only dry-run report.
-- `before-git-push` - a final pre-push risk gate: reviews the real diff as a release engineer and returns a PUSH or HOLD verdict before code reaches production.
+- `before-git-push` - a final pre-push risk and blast-radius gate: reviews the real diff as a release engineer, pushes core safety facts down the L1–L5 proof ladder across grep blind spots, separates confirmed risks from `Cleared` checks, and returns a PUSH or HOLD verdict.
 - `git-commit-message` - drafts and reviews commit messages using separate GitLab and GitHub conventions, with repository rules taking precedence.
-- `i-have-adhd-actionable-output` - makes answers and handoffs easier to act on while preserving completeness, evidence, and agent autonomy.
+- `i-have-adhd-actionable-output` - makes answers and handoffs easier to act on — including plain-language, jargon-free restatements (`/bro`) — while preserving completeness, evidence, and agent autonomy.
 - `google-stitch-frontend-taste-design` - establishes or reviews evidence-backed frontend visual direction without generic AI styling or fabricated product content.
 - `google-stitch-extract-frontend-design-system` - extracts a portable `DESIGN.md` from frontend source even when the app cannot build or run.
 - `google-stitch-frontend-brief-enhancer` - turns vague UI requests into bounded, implementation-ready briefs with explicit assumptions and acceptance criteria.
@@ -48,7 +54,7 @@ Currently included:
 - `mattpocock-writing-for-agents` - reference for structuring, sharpening, and pruning agent-consumed documents (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`).
 - `auditing-agent-skills` - scans and surgically polishes `SKILL.md` / `AGENTS.md` packages across plain-YAML hazards, SDO shortcuts, `#anchors`, cross-skill DAG cycles, repeated prose rules (`D9`), vague completion / reversible confirmation nags (`D8`/`D10`), and provable `--verify-against` baseline checks (`scripts/audit_skills.py`).
 - `architecting-agent-context` - designs stateless LLM API loops, KV/Prompt Cache prefix invariance, provider thinking-block continuations, code-maintained Status Bars (`scripts/estimate_status_bar_cache_cost.py`), and 5-tier compression vs. subagent isolation.
-- `designing-agent-tools-mcp` - designs Poka-yoke ACI tools, Code Mode vs. dedicated interfaces, byte/Unicode parameter fidelity, MCP supply-chain defenses, and 2-stage active tool discovery.
+- `designing-agent-tools-mcp` - designs Poka-yoke ACI tools, agent-friendly CLIs & verification control harnesses (`references/agent-friendly-cli-guide.md`), Code Mode vs. dedicated interfaces, byte/Unicode parameter fidelity, MCP supply-chain defenses, and 2-stage active tool discovery.
 - `hardening-agent-harness` - scans Python/TS agent codebases for `H001`–`H007` fragility anti-patterns (`scripts/scan_agent_repo.py`) and hardens the 5-pillar Harness against silent data fabrication, hung streams, retry death spirals, non-idempotent replays, and cross-provider failover crashes.
 - `orchestrating-multi-agent-workflows` - applies the New-Information Criterion across Single-Agent, Workflow, and Multi-Agent systems (`load_skill` vs. `transfer_to_agent`, Proposer–Reviewer / LoopX / MEA loops, atomic SQLite CAS settlement, 4-zone VFS, and A2A).
 - `architecting-agent-memory-rag` - designs Dual-Layer User Memory (`Advanced JSON Cards` + `User as Code` + ADD-only logs), Contextual + Hybrid `BM25`/Dense RRF retrieval, `RAPTOR`/`GraphRAG`, index-level tenant ACLs, and PR-reviewed knowledge updates.
@@ -59,13 +65,19 @@ Currently included:
 
 | Metric | Value | Notes |
 | --- | --- | --- |
-| Total skills | **42** | Total `description` footprint: **12,555 chars** (avg **299 chars/skill**), keeping always-loaded context overhead compact |
-| Functional orthogonality | **~90%** (~10% overlap) | Adjacent skills differ in method, target boundary, and output contract rather than duplicating workflows |
-| Trigger orthogonality | **~91%** (~9% overlap; raised from ~68%) | Overlapping clusters carry explicit mutual-routing pointers in `description` |
-| Standalone single-purpose skills | **12 / 41 (29.3%)** | Zero domain or trigger overlap (`synthesizing-time-series-chronicles`, `prompt-polish`, `file-singlify`, `takeover-agent-sessions`, `benchmark-checklist`, `mattpocock-wizard`, etc.) |
-| Pipeline & complementary cluster skills | **29 / 41 (70.7%)** | Stage-separated across UI (5), modeling/design (2), review/release (3), debugging (3), ideation/critique/risk/council (6), agent docs/skills (3), and AI Agent & Harness engineering (7) |
+| Total skills | **48** | Total `description` footprint: **16,290 chars** (avg **339 chars/skill**); **48/48** start with `Use when`, **0** exceed 500 chars |
+| Functional orthogonality | **~89%** (~11% adjacent boundary touch) | Zero duplicate workflows; adjacent skills differ in stage, target boundary, and output contract |
+| Adjacent-pair trigger routing | **35 / 35 two-way (70 / 70 directed, 100%)** | Every identified competing or adjacent pair carries bidirectional boundary pointers in `description` |
+| Standalone single-domain tools | **4 / 48 (8.3%)** | Zero core domain overlap (`file-singlify`, `synthesizing-time-series-chronicles`, `mattpocock-wizard`, `mattpocock-research`) |
+| Stage-separated & complementary clusters | **44 / 48 (91.7%)** | Exact cluster breakdown (sum = 44): Debugging (3), Cleanup/Review/Verification/Release (5), Ideation/Modeling/Design (5), Execution/Worktrees (2), Benchmarking/Optimization (2), Critique/Blind-Spots/Council/Swarm/Onboarding/Risk (6), Writing/Translation/Prompting/Formatting/Catch-Up (5), Frontend UI (4), Agent Docs/Skill Governance (3), and AI Agent/Harness Engineering & Session Continuity (9) |
 
 Key routing boundaries across adjacent skills:
+
+- **Code cleanup, review & release gate**: strip AI code slop, filler comments, and unsafe suppressions in-place → `deslop-code`; read-only Standards + Spec diff review → `mattpocock-code-review`; pre-push production risk & L1–L5 blast-radius gate (`PUSH`/`HOLD`) → `before-git-push`.
+- **Benchmarking & iterative optimization**: audit a single measured performance claim → `benchmark-checklist`; run frozen-harness hypothesis-measure-keep/revert optimization loops → `metric-hillclimb`.
+- **Session continuity & plain-language output**: ongoing-chat read-only catch-up + pending human decision bundling (`/ketchup`) → `session-ketchup`; cross-window/cross-tool/post-reboot session pickup → `takeover-agent-sessions`; concise actionable formatting or jargon-free restatement (`/bro`) → `i-have-adhd-actionable-output`; human prose AI-tell removal → `unslop-writing`.
+- **Codebase understanding vs. external research**: read-only subsystem call chains (`/how`) and git/PR history archaeology (`/why`) → `codebase-onboarding`; background primary-source external docs research written to repo notes → `mattpocock-research`; engineering/ops blind-spot discovery → `find-blind-spots`.
+- **Multi-agent execution vs. multi-model council vs. system architecture**: concurrent slice coverage / worker races in this chat (`/swarm`) → `parallel-swarm`; live cross-model debate, niche knowledge relay, or artifact arena & grafting (`/arena`) → `model-council`; designing multi-agent software architectures & control planes → `orchestrating-multi-agent-workflows`.
 
 - **Debugging**: surfaced logs/errors/issues → `superpowers-systematic-debugging`; exploratory repo-reading & uncertainty-gated defect audit → `find-a-bug`; full-repo C++/Python 7-contract sweep → `project-bug-hunting`.
 - **Ideation**: rapid multi-question frontier stress-test → `mattpocock-grilling`; step-by-step convergence into a committed design spec & plan → `superpowers-brainstorming`.
@@ -360,7 +372,7 @@ Distilled and restructured from *AI Agents in Depth* ([`bojieli/ai-agent-book`](
 
 1. `auditing-agent-skills` — runs zero-dependency compiler & baseline checks (`scripts/audit_skills.py`: plain-YAML hazards, SDO leaks, `#anchor` slugs, cross-skill DAG cycles, repeated prose rules, vague completion / reversible-work nags, and `--save-baseline` / `--verify-against` anti-relaxation gates), subagent heavy-output isolation, and dual-mode (`Audit` / `Polish`) surgical refactoring.
 2. `architecting-agent-context` — designs KV-cache-invariant message loops, provider-specific preserved-thinking continuations, code-computed Status Bars (`scripts/estimate_status_bar_cache_cost.py`), and 5-tier compression.
-3. `designing-agent-tools-mcp` — designs Poka-yoke ACI tools, Code Mode vs. dedicated tools, byte/Unicode parameter fidelity, MCP supply-chain checks, and 2-stage active tool discovery.
+3. `designing-agent-tools-mcp` — designs Poka-yoke ACI tools, agent-friendly CLIs & verification harnesses (`references/agent-friendly-cli-guide.md`), Code Mode vs. dedicated tools, byte/Unicode parameter fidelity, MCP supply-chain checks, and 2-stage active tool discovery.
 4. `hardening-agent-harness` — runs AST/pattern fragility scans (`scripts/scan_agent_repo.py`) and hardens the 5-pillar Harness against silent data fabrication, hung streams, error-hook death spirals, non-idempotent retries, and cross-provider signature crashes (`SHIP_HARNESS / BLOCK_HARNESS` gate).
 5. `orchestrating-multi-agent-workflows` — enforces the New-Information Criterion (`KEEP_SINGLE_AGENT` gate), `load_skill` vs. `transfer_to_agent`, Proposer–Reviewer / LoopX / MEA loops, atomic SQLite CAS winner settlement, and 4-zone virtual filesystems.
 6. `architecting-agent-memory-rag` — architects Dual-Layer User Memory (`Advanced JSON Cards` + `User as Code` + ADD-only logs), Contextual + Hybrid `BM25`/Dense RRF retrieval, `RAPTOR`/`GraphRAG`, index-level tenant ACLs, and PR-reviewed knowledge updates.
@@ -374,11 +386,29 @@ polish/
 ├── docs/update-and-sync.md   # upstream adaptation review and sync workflow
 ├── references/strategies.md  # prompt-polish strategy library
 ├── skills/model-council/
-│   ├── SKILL.md              # Fusion-enhanced multi-model deliberation & niche knowledge relay
+│   ├── SKILL.md              # Fusion-enhanced multi-model deliberation, niche relay & Track D arena
 │   ├── README.md             # bilingual EN/ZH architecture & execution flowcharts
-│   ├── references/           # Model Council vs Multiagent vs Fusion synthesis & JSON schemas
+│   ├── references/           # Model Council vs Multiagent vs Fusion synthesis, schemas & arena-grafting
 │   ├── scripts/              # zero-dependency CLI probe, blind dispatcher & epistemic ledger
 │   ├── tests/                # family diversity, secret safety & 1/N shield unit suite
+│   └── agents/openai.yaml
+├── skills/deslop-code/
+│   ├── SKILL.md              # pre-commit AI code slop, comment keep-list & suppression cleanup
+│   └── agents/openai.yaml
+├── skills/unslop-writing/
+│   ├── SKILL.md              # bilingual EN/ZH AI-tell & buzzword removal for human prose
+│   └── agents/openai.yaml
+├── skills/session-ketchup/
+│   ├── SKILL.md              # read-only ongoing-chat progress catch-up & decision bundling
+│   └── agents/openai.yaml
+├── skills/metric-hillclimb/
+│   ├── SKILL.md              # frozen-harness iterative metric optimization & decision.tsv loop
+│   └── agents/openai.yaml
+├── skills/parallel-swarm/
+│   ├── SKILL.md              # concurrent worker partition/race fan-out & consolidated reporting
+│   └── agents/openai.yaml
+├── skills/codebase-onboarding/
+│   ├── SKILL.md              # dual-mode /how runtime walkthroughs & /why git/PR archaeology
 │   └── agents/openai.yaml
 ├── skills/benchmark-checklist/
 │   ├── SKILL.md              # throughput/latency/speedup claim checklist
@@ -429,7 +459,8 @@ polish/
 │   ├── references/           # GitLab, GitHub, and optional tooling
 │   └── agents/openai.yaml    # discovery and invocation metadata
 ├── skills/before-git-push/
-│   └── SKILL.md              # canonical before-git-push skill contract
+│   ├── SKILL.md              # canonical before-git-push risk & blast-radius gate
+│   └── references/           # L1-L5 blast-radius proof ladder & grep blind spots
 ├── skills/google-stitch-frontend-taste-design/
 │   ├── SKILL.md              # contextual visual-direction workflow
 │   ├── references/           # detailed taste heuristics
@@ -556,7 +587,13 @@ When adding skills, keep each skill name stable under `skills/<skill-name>/`. Th
 
 当前包含：
 
-- `model-council` - 融合 Model Council 异构盲审、Multiagent 跨缝交叉核验与 Devin Fusion `1x` 中立 Fact Pack 侦察及契约式委派，支持多模型综合裁决、多模型看法对比与冷门长尾领域跨模型知识分布接力（内置 `scripts/council_runner.py` 保护 `1/N` 独有锚点免被多数票抹平，并拦截同族回声伪共识）。
+- `model-council` - 融合 Model Council 异构盲审、Track D 产物赛马与跨厂商盲评嫁接（`/arena`）、Multiagent 跨缝交叉核验与 Devin Fusion `1x` 中立 Fact Pack 侦察及契约式委派，支持多模型综合裁决、多模型看法对比与冷门长尾领域跨模型知识分布接力（内置 `scripts/council_runner.py` 保护 `1/N` 独有锚点免被多数票抹平，并拦截同族回声伪共识）。
+- `deslop-code` - 提交/PR 前清理当前分支 diff 中的 AI 冗余抽象、可信内部多余防御检查、废话注释（严格 5 条保留白名单）以及压制真 bug 的 lint/type 抑制项，并为已验证的真实约束提供类型/测试/lint 固化方案。
+- `unslop-writing` - 面向人类阅读的英文/中文文档、README、PR 说明与草稿去 AI 味：清除高频 AI 腔词、中文空洞黑话、模板句式与聊天机器人套话，严格保留事实、数字与原意。
+- `session-ketchup` - 长时间挂机或子 Agent 跑完后的一键只读进度同步（`/ketchup`）：核对最新 PR/CI 与子 Agent 状态，用大白话+极简图示总结变化，并按决策形态打包所有等待人工拍板的事项（含推荐、证据与风险），单条回复即可拍板。
+- `metric-hillclimb` - 单量化指标闭环爬坡优化：先冻结经 `benchmark-checklist` 验真的压测 harness 与带最小轮次下限的停止谓词，维护 gitignored `decision.tsv` 实验日志，严守一改一测、过噪全绿才 commit 否则完整回滚、连拒破平台期纪律。
+- `parallel-swarm` - 当前会话内并发派发 N 个独立工蜂（`/swarm`）做分片巡检、竞速探索或混合核查：强制写路径隔离、SHA/方法回传校验与缺证重跑门禁，只回传一份聚合结果表不撑爆主上下文。
+- `codebase-onboarding` - 接手旧项目双模式工具：`/how` 只读梳理端到端调用链、状态归属与模块分层心智模型；`/why` 严禁看代码猜动机，直挖 `git log`/`blame`/PR/ADR 记录，严格标注 `[RECORD]`、`[INFERRED]` 与 `[UNANSWERED]`。
 - `synthesizing-time-series-chronicles` - 将任意领域的带时间戳数据流（事故复盘、版本变更、工单日志、市场/监管事件或文献库）提炼为单条四维摘要、质量守恒 Sinkhorn 桑基图与子信号速度热力图，以及带跨年安全 `AUTO-SYNC` 动态槽位的活体编年史章节与教材级矢量 PDF。
 - `benchmark-checklist` - 核对延迟、吞吐和加速比的计时范围、实际完成量与波动。
 - `takeover-agent-sessions` - 跨 macOS、Windows、Linux（含 WSL）只读巡检所有本地会话态势（`radar`：识别运行中、重启/关窗中断遗留、等待用户拍板及同仓库并发撞车），解析 Cursor、Windsurf、Claude Code、GitHub Copilot、Codex、Kiro、OpenCode、Zed 与 Devin 会话并提炼五要素接盘简报，与实时 `git status` / `git diff` 对账后无缝续接。
@@ -569,9 +606,9 @@ When adding skills, keep each skill name stable under `skills/<skill-name>/`. Th
 - `find-a-bug` - 偏向探索性测试：从读取 repo、模块契约与边界入手按工程管理学/不确定性门禁找 bug，确认根因后支持 30 秒倒数无阻塞查找 regression commit。
 - `project-bug-hunting` - 面向 C++、Python 及混合项目主动探索未知功能缺陷，核对适用契约与源码、安装产物和运行证据。
 - `file-singlify` - 扫描磁盘/目录/挂载路径，找出重复文件和重复目录副本，生成「单副本化」方案（保留一份 canonical copy + duplicate→canonical 映射），默认只读 dry-run 报告。
-- `before-git-push` - push 前最后一道风险闸门：以发布工程师视角从真实 diff 追踪受影响的调用方，给出 PUSH 或 HOLD 建议。
+- `before-git-push` - push 前最后一道风险与爆炸半径闸门：以发布工程师视角从真实 diff 出发，按 L1–L5 证明阶梯核验核心安全前提与 grep 盲区，分列确认风险与 `Cleared` 已排除项，给出 PUSH 或 HOLD 建议。
 - `git-commit-message` - 按 GitLab / GitHub 各自规范生成和检查提交信息，优先遵守目标仓库规则。
-- `i-have-adhd-actionable-output` - 让答案和交接更易执行，同时保留完整信息、证据边界和 agent 自主完成工作的能力。
+- `i-have-adhd-actionable-output` - 让答案和交接更易执行（含 `/bro` 去术语说人话复述），同时保留完整信息、证据边界和 agent 自主完成工作的能力。
 - `google-stitch-frontend-taste-design` - 建立或审查有证据支撑的前端视觉方向，避免泛化的 AI 风格和虚构产品内容。
 - `google-stitch-extract-frontend-design-system` - 即使项目无法构建或运行，也能从前端源码提取可移植的 `DESIGN.md`。
 - `google-stitch-frontend-brief-enhancer` - 把模糊 UI 需求转换为边界清晰、假设透明且可验收的实施 Brief。
@@ -592,7 +629,7 @@ When adding skills, keep each skill name stable under `skills/<skill-name>/`. Th
 - `mattpocock-writing-for-agents` - 面向 agent 文档（`SKILL.md`、`AGENTS.md`、`CLAUDE.md`）的结构、指针与精简写作参考。
 - `auditing-agent-skills` - 扫描并以最小 Diff 改善 `SKILL.md` / `AGENTS.md`：覆盖 YAML 裸冒号、描述剧透、`#anchor` 锚点、跨技能 DAG 环路、重复文字规则转结构（`D9`）、模糊完成条件与可逆确认打扰（`D8`/`D10`），以及基于真实产物的 `--verify-against` 防放宽闭环验证（附 `scripts/audit_skills.py`）。
 - `architecting-agent-context` - 设计无状态消息循环、KV Cache 前缀不变性、各厂商思考块续接协议、代码状态栏成本计算（`scripts/estimate_status_bar_cache_cost.py`）与五层压缩/子 Agent 隔离。
-- `designing-agent-tools-mcp` - 设计 ACI 防呆工具、Code Mode 取舍、Unicode 参数保真、MCP 供应链三毒防御与百级工具两阶段主动发现。
+- `designing-agent-tools-mcp` - 设计 ACI 防呆工具、Agent 友好型 CLI 与本地验证控制脚手架（`references/agent-friendly-cli-guide.md`）、Code Mode 取舍、Unicode 参数保真、MCP 供应链三毒防御与百级工具两阶段主动发现。
 - `hardening-agent-harness` - 静态扫描 Python/TS Agent 仓库中的 `H001`–`H007` 脆弱反模式（`scripts/scan_agent_repo.py`），加固五支柱 Harness 防超时编造假数据、流式静默卡死、报错钩子死亡螺旋、非幂等重发与跨厂商签名崩溃。
 - `orchestrating-multi-agent-workflows` - 基于新信息判据选型单/多 Agent 与工作流，覆盖 `load_skill` vs 换 `system`、Proposer–Reviewer / LoopX / MEA 循环、SQLite 原子 CAS 抢锁级联取消、四区虚拟文件系统与 A2A。
 - `architecting-agent-memory-rag` - 设计双层用户记忆（`Advanced JSON Cards` + `User as Code` + 只增不改事件流）、上下文感知混合 `BM25`/稠密 RRF 检索、`RAPTOR`/`GraphRAG`、检索层租户权限过滤与异源 PR 知识更新。
@@ -603,13 +640,19 @@ When adding skills, keep each skill name stable under `skills/<skill-name>/`. Th
 
 | 指标 | 当前数值 | 解读 |
 | --- | --- | --- |
-| Skill 总数 | **42** | 全部 `description` 合计 **12,555 字符**（均值 **299 字符/个**），常驻上下文开销紧凑可控 |
-| 功能正交率（方法论/产出不重复） | **~90%**（功能重叠率 ~10%） | 相邻 skill 在方法论、作用对象与强制输出契约上严格分界 |
-| 触发正交率（自动命中不打架） | **~91%**（由调优前 ~68% 提升） | 冲突簇已在 `description` 中建立显式互排与分流指针 |
-| 完全正交单点（0% 重叠） | **12 / 41（29.3%）** | 作用对象与目标完全独立（如 `synthesizing-time-series-chronicles`、`prompt-polish`、`file-singlify`、`takeover-agent-sessions`、`benchmark-checklist`、`mattpocock-wizard` 等） |
-| 同域流水线 / 正交协作 | **29 / 41（70.7%）** | 按阶段与切面分流：前端 UI(5)、领域与模块设计(2)、评审与发布门禁(3)、缺陷排查(3)、方案推敲/挑刺/多模型会诊/概率决策(6)、Agent 文档与 Skill 治理(3)、AI Agent 与 Harness 工程(7) |
+| Skill 总数 | **48** | 全部 `description` 合计 **16,290 字符**（均值 **339 字符/个**）；**48/48** 均以 `Use when` 开头，**0** 个超过 500 字符 |
+| 功能正交率（方法论/产出不重复） | **~89%**（约 11% 相邻阶段轻度接壤） | 全仓零重复造轮子；相邻 skill 在阶段、作用对象与输出契约上明确分界 |
+| 相邻簇触发双向路由覆盖 | **35 / 35 双向闭合（70 / 70 有向指针，100%）** | 全仓 35 对真实相邻或潜在竞争 skill 均已在 `description` 中建立双向互排指针 |
+| 绝对独立单点工具（0% 重叠） | **4 / 48（8.3%）** | 作用对象完全独立（`file-singlify`、`synthesizing-time-series-chronicles`、`mattpocock-wizard`、`mattpocock-research`） |
+| 按阶段/切面正交协作簇 | **44 / 48（91.7%）** | 精确加总 = 44：缺陷排查(3)、清理/评审/验证/发布(5)、构思/建模/架构设计(5)、开发执行与工作区(2)、基准与指标爬坡(2)、挑刺/盲区/多模型会诊/并发蜂群/代码考古/概率决策(6)、写作/翻译/提示词/排版/进度同步(5)、前端 UI(4)、Agent 文档与 Skill 治理(3)、AI Agent/Harness 工程与跨会话续接(9) |
 
 相邻 skill 的核心分流规则：
+
+- **代码清理、评审与发布三阶段分流**：提交前直接动手清 AI 代码垃圾、废话注释与危险抑制项 → `deslop-code`；只读 Standards + Spec 双轴评审 → `mattpocock-code-review`；上线前风险与 L1–L5 爆炸半径门禁（`PUSH`/`HOLD`） → `before-git-push`。
+- **基准核查与迭代优化分工**：审单次性能测试数据是否可信 → `benchmark-checklist`；冻结压测 harness 持续迭代爬坡与 keep/revert → `metric-hillclimb`。
+- **会话续接与表达整理分工**：当前会话挂机回来只读对齐进度+打包待拍板事项（`/ketchup`） → `session-ketchup`；跨窗口/跨工具/重启后接盘外部历史会话 → `takeover-agent-sessions`；结构化提炼或去术语说人话（`/bro`） → `i-have-adhd-actionable-output`；面向人类文档去 AI 腔与黑话 → `unslop-writing`。
+- **旧项目理解 vs 外部调研**：梳理现有代码调用链（`/how`）与考古 git/PR 决策史（`/why`） → `codebase-onboarding`；后台查外部一手资料并落盘仓库笔记 → `mattpocock-research`；查不熟领域的工程盲点 → `find-blind-spots`。
+- **并发执行 vs 多模型会诊 vs 架构设计**：当前会话立刻分片/竞速并发执行并收单表（`/swarm`） → `parallel-swarm`；多模型盲审讨论、冷门知识接力或产物赛马嫁接（`/arena`） → `model-council`；设计多 Agent 应用架构与控制面 → `orchestrating-multi-agent-workflows`。
 
 - **缺陷排查三层分流**：有报错日志 / Issue 现象 → `superpowers-systematic-debugging`；从读 repo 出发按工程管理学/不确定性门禁做探索性找 bug → `find-a-bug`；C++/Python 全仓 7 类契约盘点 → `project-bug-hunting`。
 - **方案推敲双模式**：早期想法设计树分轮高密度拷问 → `mattpocock-grilling`；一步一问收敛并落盘正式设计 spec 与实施计划 → `superpowers-brainstorming`（两者互通长板）。
@@ -898,7 +941,7 @@ Claude Code 中使用 `/polish:i-have-adhd-actionable-output`。
 
 1. `auditing-agent-skills` — 零依赖静态编译器与基线验证器（`scripts/audit_skills.py`：YAML 裸冒号、描述剧透、`#anchor` 锚点、跨技能 DAG 环路、重复文字规则转脚本、模糊完成条件/可逆操作打扰检测，以及 `--save-baseline` / `--verify-against` 真实产物防放宽验证）、大输出子 Agent 隔离与 `Audit / Polish` 双模改善。
 2. `architecting-agent-context` — 无状态 API 循环、KV Cache 前缀冻结、各厂商思考块协议、代码状态栏成本估算器与五层压缩/隔离。
-3. `designing-agent-tools-mcp` — ACI 防呆工具 schema、Code Mode 取舍、Unicode 参数保真、MCP 供应链防御与百级工具两阶段主动发现。
+3. `designing-agent-tools-mcp` — ACI 防呆工具 schema、Agent 友好型 CLI 与验证脚手架指南（`references/agent-friendly-cli-guide.md`）、Code Mode 取舍、Unicode 参数保真、MCP 供应链防御与百级工具两阶段主动发现。
 4. `hardening-agent-harness` — 附零依赖 Agent 代码库静态脆弱性扫描器（`scripts/scan_agent_repo.py`）与 `SHIP_HARNESS / BLOCK_HARNESS` 门禁，拦截超时硬编码假数据、流式静默卡死、退出钩子死亡螺旋、非幂等重发与跨厂商签名崩溃。
 5. `orchestrating-multi-agent-workflows` — 新信息判据（`KEEP_SINGLE_AGENT` 门禁）、`load_skill` vs 换 `system`、Proposer–Reviewer / LoopX / MEA 循环、SQLite 原子 CAS 抢锁级联取消与四区虚拟文件系统。
 6. `architecting-agent-memory-rag` — 双层用户记忆（`Advanced JSON Cards` + `User as Code` + 只增不改日志）、上下文感知混合 `BM25`/稠密 RRF 检索、`RAPTOR`/`GraphRAG`、检索层权限过滤与异源 PR 审核。
@@ -912,11 +955,29 @@ polish/
 ├── docs/update-and-sync.md   # 上游适配审查与同步工作流
 ├── references/strategies.md  # prompt-polish 策略库
 ├── skills/model-council/
-│   ├── SKILL.md              # 融合 Fusion 的多模型盲审会诊与冷门知识分布接力
+│   ├── SKILL.md              # 融合 Fusion 的多模型盲审会诊、冷门知识接力与 Track D 赛马嫁接
 │   ├── README.md             # 中英双语技术架构图与端到端执行流程图
-│   ├── references/           # Model Council / Multiagent / Fusion 融合矩阵与 Schema
+│   ├── references/           # Model Council / Multiagent / Fusion 融合矩阵、Schema 与 arena-grafting
 │   ├── scripts/              # 零依赖多模型探测、并行盲审派发与反多数票认知账本
 │   ├── tests/                # 异构家族识别、密钥脱敏与 1/N 保护单元测试
+│   └── agents/openai.yaml
+├── skills/deslop-code/
+│   ├── SKILL.md              # 提交前 AI 代码去噪、注释白名单与抑制项清理
+│   └── agents/openai.yaml
+├── skills/unslop-writing/
+│   ├── SKILL.md              # 中英人类可读文档去 AI 腔与黑话润色
+│   └── agents/openai.yaml
+├── skills/session-ketchup/
+│   ├── SKILL.md              # 同会话只读进度同步与待拍板事项打包
+│   └── agents/openai.yaml
+├── skills/metric-hillclimb/
+│   ├── SKILL.md              # 冻结压测 harness 迭代爬坡优化与 decision.tsv 日志
+│   └── agents/openai.yaml
+├── skills/parallel-swarm/
+│   ├── SKILL.md              # 并发工蜂分片/竞速派发与聚合汇总报告
+│   └── agents/openai.yaml
+├── skills/codebase-onboarding/
+│   ├── SKILL.md              # 双模式 /how 调用链梳理与 /why git/PR 决策考古
 │   └── agents/openai.yaml
 ├── skills/benchmark-checklist/
 │   ├── SKILL.md              # 吞吐/延迟/加速比测量核查清单
@@ -967,7 +1028,8 @@ polish/
 │   ├── references/           # GitLab, GitHub, and optional tooling
 │   └── agents/openai.yaml    # discovery and invocation metadata
 ├── skills/before-git-push/
-│   └── SKILL.md              # before-git-push 的主行为契约
+│   ├── SKILL.md              # before-git-push 风险与爆炸半径主行为契约
+│   └── references/           # L1-L5 爆炸半径证明阶梯与 grep 盲区清单
 ├── skills/google-stitch-frontend-taste-design/
 │   ├── SKILL.md              # 基于上下文的视觉方向工作流
 │   ├── references/           # 详细审美规则

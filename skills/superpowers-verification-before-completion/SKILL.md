@@ -1,6 +1,10 @@
 ---
 name: superpowers-verification-before-completion
-description: Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
+description: >-
+  Use when about to claim work is complete, fixed, or passing, before
+  committing or creating PRs — requires fresh command output confirming every
+  success claim (evidence before assertions). For production release risk and
+  blast-radius gating before push use before-git-push.
 ---
 
 # Verification Before Completion
@@ -30,12 +34,14 @@ BEFORE claiming any status or expressing satisfaction:
 2. RUN: Execute the FULL command (fresh, complete)
 3. READ: Full output, check exit code, count failures
 4. VERIFY: Does output confirm the claim?
-   - If NO: State actual status with evidence
+   - If NO: State actual status with evidence (and suspect the observation method — stale cache, wrong target, file mtime proxy, broken harness — before misdiagnosing the system)
    - If YES: State claim WITH evidence
 5. ONLY THEN: Make the claim
 
 Skip any step = lying, not verifying
 ```
+
+**Script repeatable checks when cheap:** A deterministic verification script that reruns the real check beats a one-time manual glance; keep its output visible to the user, and commit the script only when an auditable trail is needed later.
 
 ## Common Failures
 

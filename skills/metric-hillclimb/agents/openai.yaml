@@ -1,0 +1,4 @@
+interface:
+  display_name: "metric-hillclimb"
+  short_description: "Iteratively optimize one metric with frozen benchmarks and strict keep-or-revert"
+  default_prompt: "Use $metric-hillclimb to freeze a reliable benchmark harness, run one-hypothesis-at-a-time optimization iterations with a decision.tsv log, and keep only verified wins."

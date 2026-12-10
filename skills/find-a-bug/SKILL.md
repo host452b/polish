@@ -1,6 +1,12 @@
 ---
 name: find-a-bug
-description: "Use for exploratory bug testing and uncertainty-first defect auditing starting from reading a repository, module boundaries, contracts, or risk paths (engineering-management style: evidence ledger, competing hypotheses, decision gates). Also use for ambiguous or cross-cutting failure investigations where premises are unverified. When concrete error logs, stack traces, or reproducer issues are already supplied, prefer superpowers-systematic-debugging; for full-repo C++/Python 7-contract sweeps, use project-bug-hunting."
+description: >-
+  Use when doing exploratory bug testing or uncertainty-first defect audits
+  starting from reading a repo, module boundaries, contracts, or ambiguous
+  cross-cutting failures where premises are unverified. When concrete logs,
+  stack traces, or reproducers are already supplied use
+  superpowers-systematic-debugging; for full-repo C++/Python 7-contract sweeps
+  use project-bug-hunting.
 ---
 
 # Find a Bug: Uncertainty-First Defect Investigation

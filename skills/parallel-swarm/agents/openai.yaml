@@ -1,0 +1,4 @@
+interface:
+  display_name: "parallel-swarm"
+  short_description: "Fan out parallel workers across slices or races and return one report"
+  default_prompt: "Use $parallel-swarm to partition this task across concurrent workers with self-contained briefs and return one consolidated status and issue report."

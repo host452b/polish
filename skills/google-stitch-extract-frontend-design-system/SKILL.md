@@ -1,6 +1,6 @@
 ---
 name: google-stitch-extract-frontend-design-system
-description: Use when an existing frontend repository needs its visual language, design tokens, styling inconsistencies, component patterns, or responsive rules documented directly from source code, including when the application cannot build or run.
+description: Use when an existing frontend repository needs its visual language, design tokens, styling inconsistencies, component patterns, or responsive rules documented directly from source code, even when it cannot build or run. For setting or reviewing visual direction use google-stitch-frontend-taste-design.
 ---
 
 # Extract Frontend Design System

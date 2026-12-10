@@ -1,6 +1,12 @@
 ---
 name: mattpocock-codebase-design
-description: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
+description: >-
+  Use when designing or improving module interfaces, sketching types, signatures,
+  and module boundaries before coding (/architect), finding deepening
+  opportunities, deciding seam placement, or applying boundary and data-shape
+  discipline. For collaborative design specs and plans use
+  superpowers-brainstorming; for domain glossaries and ADRs use
+  mattpocock-domain-modeling.
 ---
 
 # Codebase Design
@@ -63,6 +69,16 @@ When designing an interface, ask:
 - **The deletion test.** Imagine deleting the module. If complexity vanishes, it was a pass-through. If complexity reappears across N callers, it was earning its keep.
 - **The interface is the test surface.** Callers and tests cross the same seam. If you want to test *past* the interface, the module is probably the wrong shape.
 - **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a seam unless something actually varies across it.
+
+## Pre-code design discipline
+
+Apply these structural checks before writing implementation logic across modules:
+
+- **Sketch two shapes before coding:** Trace every system a change touches, sketch at least two distinct designs (types, signatures, module boundaries), and choose the one where **each piece of state has one owner**, **each task has one way to do it**, and **callers need to know least**. Redesign instead of patching when workarounds repeat.
+- **Subtract before you add:** Sequence removal before construction — delete dead code, obsolete flags, and speculative validators/guards around the touched area first, then build on the simpler base.
+- **Foundational thinking (data shapes first):** Define core types and data structures around dominant access patterns before writing logic ("DRY the structure, not every line"). Before sharing state across concurrent actors, ask what happens if another actor mutates it concurrently — if the answer is not "nothing", isolate it. Scaffold shared types, tests, and CI first.
+- **Boundary discipline:** Validate, parse raw inputs into domain types, and isolate transport/framework types at outer system boundaries (CLI args, config files, network/external APIs). Inside the boundary, trust the types and keep business logic in pure functions called by a thin shell. Run two tests: *Is this data crossing an external boundary right now?* (if not, drop redundant validation) and *Can this be a pure function called by a thin shell?* (if yes, extract it).
+- **Consolidate decisions (Laziness Protocol):** Put each recurring decision behind one source of truth and pass a simple flag downstream instead of duplicating branches; prefer the smallest clear diff over boilerplate.
 
 ## Designing for testability
 

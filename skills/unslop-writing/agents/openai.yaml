@@ -1,0 +1,4 @@
+interface:
+  display_name: "unslop-writing"
+  short_description: "Strip AI writing tells, filler, and buzzwords from English or Chinese prose"
+  default_prompt: "Use $unslop-writing to remove AI tells, buzzwords, and filler from this draft while preserving its facts and tone."

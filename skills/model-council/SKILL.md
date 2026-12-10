@@ -1,7 +1,12 @@
 ---
 name: model-council
 description: >-
-  Use when the user asks for Model Council, wants a synthesized multi-model discussion or second opinion, asks how multiple models answer a contested question, or faces a niche/obscure long-tail domain needing cross-model knowledge-distribution relay (多模型讨论综合结果、询问多个模型看法、冷门领域跨模型知识分布接力). For architecting multi-agent codebases use orchestrating-multi-agent-workflows; for payoff/tail math use analyzing-risk-decisions.
+  Use when the user asks for Model Council, wants a synthesized multi-model
+  discussion or second opinion, runs a multi-model code/design arena with
+  cross-judge grafting (/arena), or faces a niche long-tail domain needing
+  cross-model knowledge relay (多模型讨论、赛马嫁接、冷门领域知识接力). For
+  architecting multi-agent codebases use orchestrating-multi-agent-workflows;
+  for parallel slice coverage use parallel-swarm.
 ---
 
 # Model Council (Fusion-Enhanced Multi-Model Synthesis & Knowledge Relay)
@@ -15,6 +20,7 @@ Run an epistemically independent multi-model council that fuses **Model Council*
    - **Track A — Judgment & Trade-off Council (`judgment`):** Ambiguous architecture, strategy, or risk calls where smart specialists disagree and *judgment is the deliverable*.
    - **Track B — Multi-Model Inquiry (`comparison`):** User explicitly asks how different models answer or weigh in on a prompt, wanting both per-model stances and a synthesized verdict.
    - **Track C — Niche Knowledge-Distribution Relay (`niche_relay`):** Obscure hardware/firmware quirks, rare protocols/RFCs, legacy internals, or cross-disciplinary long-tail domains where no single model holds the full pretraining tail—extract `1/N` partial recalls blindly, verify against primary artifacts, and relay verified fragments across seams.
+   - **Track D — Artifact Arena & Grafting (`arena`):** Non-trivial code, API, architecture, or spec deliverables where one attempt risks locking in the wrong shape—fan out competing candidates in isolated worktrees/directories, score blindly with a cross-vendor judge against a private rubric, pick the strongest base, graft winning ideas from losers by hand, and verify by running real checks.
 
 Load **only** the matching reference section when needed:
 
@@ -23,8 +29,9 @@ Load **only** the matching reference section when needed:
 | **Paradigm Architecture & Trade-offs** | Explaining or applying mutual coverage across Model Council, Multiagent, and Devin Fusion | [1-three-paradigm-synthesis](references/paradigm-synthesis-and-schemas.md#1-three-paradigm-synthesis) |
 | **Seat, Relay & Chair Prompts** | Constructing blind Round-1 prompts, Round-1.5 niche knowledge relays, or Fusion handoff briefs | [2-prompt-contracts-and-niche-relay](references/paradigm-synthesis-and-schemas.md#2-prompt-contracts-and-niche-relay) |
 | **CLI Dispatch & Ledger JSON Schemas** | Running `scripts/council_runner.py` `dispatch` or `ledger` with custom JSON payloads | [3-runner-schemas-and-cli-backends](references/paradigm-synthesis-and-schemas.md#3-runner-schemas-and-cli-backends) |
+| **Artifact Arena & Grafting Workflow** | Active track is Track D (`arena`): parallel candidate generation, blind cross-vendor judge, Pick, Graft, and Verify | [arena-grafting.md](references/arena-grafting.md) |
 
-*Completion criterion:* Fast-path eligibility and active track (`judgment` | `comparison` | `niche_relay`) locked before probing seats.
+*Completion criterion:* Fast-path eligibility and active track (`judgment` | `comparison` | `niche_relay` | `arena`) locked before probing seats.
 
 ## 1. Environment Probe, Seat Selection & Consent Gate
 
@@ -99,4 +106,4 @@ Respond in the user's language with these exact sections in order (keep internal
    - **Fault Lines & Disagreements (核心分歧与冲突拆解):** Where seats diverged, the underlying assumption or evidence split, and how reality checks resolved or bounded it.
    - **Unique `1/N` Surfaces & Knowledge Relay (独有盲区点亮与知识分布接力):** Minority anchors rescued from majority-vote erasure and cross-model long-tail pieces stitched together, each tagged `[VERIFIED]`, `[PLAUSIBLE — NEEDS CHECK]`, or `[FALSIFIED — EXCLUDED]`.
 3. **Per-Seat Snapshot (各席位独立摘要, concise):** Compact table or bullets of `Seat / Model Family | Core Stance | Unique Anchor Contributed | Key Blind Spot / Caveat` (expand full per-model answers when Track B `comparison` is requested).
-4. **Fusion Execution Brief (落地执行契约, include whenever code/action/verification follows):** Spec-grade `Lead -> Sidekick` brief with **Hard Constraints**, **Ordered Alternatives Ladder** (*"Try alternatives in this order and keep the first that passes"*), and **Observable Acceptance Check**.
+4. **Fusion Execution Brief (落地执行契约, include whenever code/action/verification follows):** Spec-grade `Lead -> Sidekick` brief with **Hard Constraints**, **Ordered Alternatives Ladder** (*"Try alternatives in this order and keep the first that passes"*), and **Observable Acceptance Check**. (When running **Track D `arena`**, deliver the synthesized artifact plus the Synthesis Note defined in [references/arena-grafting.md](references/arena-grafting.md).)

@@ -1,6 +1,11 @@
 ---
 name: consistent-term-translation-polish-guard
-description: Use when translating between English and Chinese, producing bilingual professional content, or polishing an existing translation that contains technical terms, proper names, industry jargon, or acronyms, and terminology must remain consistent within or across documents.
+description: >-
+  Use when translating between English and Chinese, producing bilingual
+  professional content, or polishing an existing translation with technical
+  terms, proper names, jargon, or acronyms where terminology must stay
+  consistent. For removing AI prose tells from human-facing docs without
+  translation use unslop-writing.
 ---
 
 # consistent-term-translation-polish-guard

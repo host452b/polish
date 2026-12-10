@@ -23,6 +23,19 @@ Paths are relative to the indicated GitHub repository at its original adaptation
 | `benchmark-checklist` | `cursor/plugins` | `pstack/skills/benchmark-checklist` |
 | `before-git-push` | `cursor/plugins` | `pstack/skills/blast-radius` |
 | `project-bug-hunting` | `cursor/plugins` | `pstack/skills/create-verification-skill` |
+| `deslop-code` | `cursor/plugins` | `cursor-team-kit/skills/deslop`, `pstack/skills/no-comments`, `pstack/agents/comment-sicko.md` |
+| `unslop-writing` | `cursor/plugins` | `pstack/skills/unslop` |
+| `session-ketchup` | `cursor/plugins` | `pstack/skills/ketchup` |
+| `metric-hillclimb` | `cursor/plugins` | `pstack/skills/poteto-mode/playbooks/hillclimb.md` |
+| `parallel-swarm` | `cursor/plugins` | `pstack/skills/swarm` |
+| `codebase-onboarding` | `cursor/plugins` | `pstack/skills/how`, `pstack/skills/why` |
+| `model-council` (supplement) | `cursor/plugins` | `pstack/skills/arena` |
+| `designing-agent-tools-mcp` (supplement) | `cursor/plugins` | `cli-for-agent/skills/cli-for-agents`, `pstack/skills/create-verification-skill` |
+| `mattpocock-codebase-design` (supplement) | `cursor/plugins` | `pstack/skills/architect`, `pstack/skills/principle-*` |
+| `superpowers-brainstorming` (supplement) | `cursor/plugins` | `pstack/skills/principle-subtract-before-you-add`, `pstack/skills/principle-foundational-thinking` |
+| `superpowers-systematic-debugging` (supplement) | `cursor/plugins` | `pstack/skills/principle-fix-root-causes` |
+| `superpowers-verification-before-completion` (supplement) | `cursor/plugins` | `pstack/skills/principle-prove-it-works` |
+| `i-have-adhd-actionable-output` (supplement) | `cursor/plugins` | `pstack/skills/bro` |
 | `mattpocock-domain-modeling` | `mattpocock/skills` | `skills/engineering/domain-modeling` |
 | `mattpocock-codebase-design` | `mattpocock/skills` | `skills/engineering/codebase-design` |
 | `mattpocock-grilling` | `mattpocock/skills` | `skills/productivity/grilling` |
@@ -76,3 +89,5 @@ Exercise the changed behavior and run the repository checks in [AGENTS.md](../AG
 ## Applied updates
 
 The initial baselines are the commits in the third-party notices.
+
+- **2026-12-10 (`cursor/plugins` @ `86f7cdeff476dad1196e2edc7137488e68b97788`):** Added six portable skills (`deslop-code`, `unslop-writing`, `session-ketchup`, `metric-hillclimb`, `parallel-swarm`, `codebase-onboarding`) and eight selective supplements across `model-council` (Track D `arena`), `before-git-push` (full `blast-radius` proof ladder & grep blind spots), `designing-agent-tools-mcp` (`cli-for-agents` + verification control-CLI guide), `mattpocock-codebase-design` (`/architect` + design principles), `superpowers-brainstorming` (`subtract-before-you-add` + `foundational-thinking`), `superpowers-systematic-debugging` (`fix-root-causes` + `defense-in-depth` scope note), `superpowers-verification-before-completion` (`prove-it-works`), and `i-have-adhd-actionable-output` (`/bro`). Verified with JSON tool checks, `quick_validate.py` (48/48), `validate_superpowers_port.py`, `validate_google_stitch_port.py`, `audit_skills.py`, `model-council` unit tests (8/8), and `git diff --check` (`validate_plugin.py` not present on this machine).

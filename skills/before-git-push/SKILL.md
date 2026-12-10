@@ -1,6 +1,11 @@
 ---
 name: before-git-push
-description: Use before running git push, or when the user asks to push / ship / deploy / 上线 / 推送 changes that could reach production — a final risk gate to catch what is most likely to break prod before code leaves the local machine. Triggers - "push this / ship it / ready to push? / 可以 push 了吗 / 上线前检查 / 这次改动能推吗", pre-push review, pre-release gate, production safety, don't break prod, rollback readiness, feature toggle.
+description: >-
+  Use when about to run git push, ship, or deploy changes to production, or
+  when assessing a diff's blast radius before merge (上线前检查、爆炸半径评估、可以 push 了吗).
+  Returns a diff-grounded PUSH or HOLD verdict. For cleaning AI code slop use
+  deslop-code; for standards/spec review use mattpocock-code-review; for
+  pre-claim command verification use superpowers-verification-before-completion.
 metadata:
   language: bilingual
 ---
@@ -33,13 +38,13 @@ metadata:
 **Inspect the real diff first：** staged 与 unstaged 的 diff（`git diff`、`git diff --staged`），以及相对远端尚未推送的 commits 及其 diff（`git log @{u}..HEAD`、`git diff @{u}..HEAD`）。If you can't read the diff, say so and ask for it — do not review from imagination.
 
 1. **Risk intuition（风险直觉）** — the single line or piece of logic you are **least confident about** (file + line / function), and why it worries you.
-2. **Assumptions & blind spots（假设与盲区）** — the unverified assumptions this change relies on, the blind spots you can't see, and uncovered edge cases (null / concurrency / timeout / oversized input / retry).
+2. **Assumptions, safety fact & grep blind spots（核心安全前提与盲区）** — name the **1–2 load-bearing facts** this change is safe because of (plus unverified assumptions and uncovered edge cases: null / concurrency / timeout / oversized input / retry). Look **where grep stops**: pinned dependency source and local patches, async/teardown timing, JSON/DB/wire formats, cross-language consumers, feature flags, and callers three hops downstream (see [references/blast-radius-proof.md](references/blast-radius-proof.md)).
 3. **User impact（用户视角）** — after upgrade, can existing users hit errors, wrong behavior, or confusion from data compatibility (cache 缓存、DB schema / migration、persisted format、API contract) or changed habits? Assess each.
 4. **Failure path（失败路径）** — if this reaches production right now, the failure path most likely to be broken through; rank by "most likely × largest blast radius", and state the trigger condition and the user-visible impact.
 5. **Circuit breaker（熔断准备）** — for the most dangerous part above, is a rollback ready? Is there a feature toggle / kill switch to disable it instantly? If not, flag it as a pre-release gap.
-6. **Missing checks（缺失的关键检查）** — the one critical check still owed before shipping (tests / monitoring & alerting / canary / migration rehearsal / performance validation). Write "none" if there is truly no gap; skip inapplicable dimensions — don't pad the list.
+6. **Missing checks & proof level（缺失检查与实跑证明）** — the one critical check still owed before shipping (tests / monitoring & alerting / canary / migration rehearsal / performance validation). Push each core safety fact from step 2 as far down the **L1–L5 proof ladder** (`L1 Asserted` -> `L2 Cited` -> `L3 Traced` -> `L4 Executed` -> `L5 App-Reproduced`) as is cheap, state which level it reached (or `unproven`), and cite the command and observed output. For a compatibility-sensitive change, trace and exercise one real consumer across the affected boundary (saved config, serialized data, or omitted CLI flag). Write "none" if there is truly no gap; skip inapplicable dimensions — don't pad the list.
 
-For a compatibility-sensitive change, use step 6 to test the assumption that would change the verdict. Trace one real consumer across the affected boundary, including saved configuration, serialized data or an omitted CLI argument when relevant. Run the cheapest representative check available and cite its command and observed result. If the check cannot run, name the unverified assumption and its effect on the verdict. Example: after changing a CLI default, exercise an existing caller that omits the flag with its previous configuration.
+For a broad or high-stakes diff where single-pass review may miss cross-cutting breakage, run a cross-model check with `model-council` before issuing `PUSH`.
 
 ## 反向验证 Self-Contrast（防止误判为 "safe"）
 
@@ -47,10 +52,11 @@ After a draft verdict, actively list **3 pieces of evidence that could overturn 
 
 ## 输出契约 Output Contract
 
-- First give the step 1–6 conclusions (每条 1–3 句，标出对应 file / line).
+- First give the step 1–6 conclusions (每条 1–3 句，标出对应 file / line), stating the **core safety fact(s)** and their reached **proof level (`L1–L5` or `unproven`)**.
+- List **Cleared（已核查排除）** separately: plausible risks you checked and ruled out, with one-line evidence.
 - Then the 3 self-contrast evidence items with confidence scores.
 - Finally the overall verdict — put `PUSH` or `HOLD` between markers, e.g. `▶︎▶︎HOLD▶︎▶︎` or `▶︎▶︎PUSH▶︎▶︎`; otherwise the output is invalid.
-- **On HOLD**, name in one line the first thing to fix before release.
+- **On HOLD**, name in one line the first thing to fix or prove before release (including the cheapest repro script/command).
 
 ## 常见错误（Rationalization → Reality）
 
@@ -79,4 +85,4 @@ After a draft verdict, actively list **3 pieces of evidence that could overturn 
 
 Before `git push` (or anything that ships code to prod), run a final human-style **risk gate** as a senior release engineer / SRE. **Start from the real diff** (`git diff`, `git diff --staged`, `git log @{u}..HEAD`, `git diff @{u}..HEAD`) — if you can't see it, ask; never review from imagination. When unsure, say so and prefer **HOLD** over a blind **PUSH**. This is review, not execution: it outputs a verdict + reasoning; a human decides whether to push, and the skill never runs `git push` for you.
 
-Walk six steps: (1) **risk intuition** — the one line you're least sure about and why; (2) unverified **assumptions**, **blind spots**, uncovered **edge cases**; (3) **user impact** — can existing users break/confuse after upgrade via data compatibility (cache, DB schema/migration, persisted format, API contract) or changed habits; (4) the most likely + highest-impact **failure path** if this hits prod now; (5) **circuit breaker** — is rollback ready and is there a feature toggle to kill it instantly; (6) the one **missing pre-release check** still owed, including the real-consumer evidence for a decisive compatibility assumption. Then run **self-contrast**: list 3 pieces of evidence that could overturn "safe to ship" (score 1–5) and downgrade if any is credible. End with `PUSH`/`HOLD` inside markers, e.g. `▶︎▶︎HOLD▶︎▶︎`; on HOLD, name the first thing to fix.
+Walk six steps: (1) **risk intuition** — the one line you're least sure about and why; (2) **core safety facts & grep blind spots** — name the 1–2 load-bearing facts the change is safe because of, plus unverified assumptions, pinned dependency source, async/teardown timing, wire/DB/JSON formats, and callers three hops downstream (see `references/blast-radius-proof.md`); (3) **user impact** — can existing users break/confuse after upgrade via data compatibility (cache, DB schema/migration, persisted format, API contract) or changed habits; (4) the most likely + highest-impact **failure path** if this hits prod now; (5) **circuit breaker** — is rollback ready and is there a feature toggle to kill it instantly; (6) **missing checks & proof level** — push each core safety fact down the L1–L5 proof ladder (`L1 Asserted` -> `L5 App-Reproduced`), run the cheapest representative real-consumer check, and list checked-and-safe items separately under **Cleared**. Then run **self-contrast**: list 3 pieces of evidence that could overturn "safe to ship" (score 1–5) and downgrade if any is credible. End with `PUSH`/`HOLD` inside markers, e.g. `▶︎▶︎HOLD▶︎▶︎`; on HOLD, name the first thing to fix or prove.

@@ -1,6 +1,11 @@
 ---
 name: mattpocock-code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: >-
+  Use when reviewing a branch, PR, or work-in-progress diff since a fixed point
+  (commit, branch, tag, or merge-base) along two read-only axes — Standards
+  (repo rules and code smells) and Spec (originating issue requirements). For
+  cleaning AI code slop in-place use deslop-code; for pre-push production risk
+  and blast-radius gating use before-git-push.
 ---
 
 Two-axis review of the diff between `HEAD` and a fixed point the user supplies:

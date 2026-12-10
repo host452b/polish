@@ -1,6 +1,11 @@
 ---
 name: superpowers-brainstorming
-description: "Use when turning a feature or change idea into an approved written design spec and implementation plan through step-by-step collaborative refinement before coding. For rapid multi-question stress-testing of rough ideas or decisions without writing a spec first, use mattpocock-grilling."
+description: >-
+  Use when turning a feature or change idea into an approved written design spec
+  and implementation plan through step-by-step collaborative refinement before
+  coding. For rapid frontier stress-testing without writing a spec use
+  mattpocock-grilling; for code-level module interfaces, types, and seams
+  (/architect) use mattpocock-codebase-design.
 ---
 
 # Brainstorming Ideas Into Designs
@@ -84,7 +89,7 @@ digraph brainstorming {
 - Once you believe you understand what you're building, present the design
 - Scale each section to its complexity: a few sentences if straightforward, up to 200-300 words if nuanced
 - Ask after each section whether it looks right so far
-- Cover: architecture, components, data flow, error handling, testing
+- Cover: architecture, core data structures and type shapes (get data structures right before logic), state ownership and concurrency isolation (if concurrent mutation by another actor is not harmless, isolate it), components, data flow, error handling, scaffold-first sequencing, and testing
 - Be ready to go back and clarify if something doesn't make sense
 
 **Design for isolation and clarity:**
@@ -97,6 +102,7 @@ digraph brainstorming {
 **Working in existing codebases:**
 
 - Explore the current structure before proposing changes. Follow existing patterns.
+- **Subtract before you add:** Before designing additions, explicitly identify dead code, obsolete flags, and speculative validators/guards around the touchpoints so removal happens before construction and new features land on a simpler base.
 - Where existing code has problems that affect the work (e.g., a file that's grown too large, unclear boundaries, tangled responsibilities), include targeted improvements as part of the design - the way a good developer improves code they're working in.
 - Don't propose unrelated refactoring. Stay focused on what serves the current goal.
 

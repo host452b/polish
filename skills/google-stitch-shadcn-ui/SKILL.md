@@ -1,6 +1,6 @@
 ---
 name: google-stitch-shadcn-ui
-description: Use when implementing or reviewing a React interface with shadcn/ui and it needs coherent theming, component composition, variants, accessibility, interaction states, responsive behavior, or visual consistency.
+description: Use when implementing or reviewing a React interface with shadcn/ui needing coherent theming, component composition, variants, accessibility, or responsive consistency. For clarifying vague UI requests into a brief use google-stitch-frontend-brief-enhancer; for overall visual direction use google-stitch-frontend-taste-design.
 ---
 
 # shadcn/ui Interface Integration
