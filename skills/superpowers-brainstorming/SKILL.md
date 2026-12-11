@@ -3,9 +3,8 @@ name: superpowers-brainstorming
 description: >-
   Use when turning a feature or change idea into an approved written design spec
   and implementation plan through step-by-step collaborative refinement before
-  coding. For rapid frontier stress-testing without writing a spec use
-  mattpocock-grilling; for code-level module interfaces, types, and seams
-  (/architect) use mattpocock-codebase-design.
+  coding. For code-level module interfaces, types, and seams (/architect) use
+  mattpocock-codebase-design.
 ---
 
 # Brainstorming Ideas Into Designs

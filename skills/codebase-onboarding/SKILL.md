@@ -4,8 +4,7 @@ description: >-
   Use when onboarding to an unfamiliar or legacy codebase to trace how a
   subsystem runs end-to-end, decide module ownership or layering, or dig through
   git commits and PR/MR history to explain why code was written that way
-  (/how, /why, 接手旧项目、梳理调用链、考古历史设计原因). For external docs research
-  saved as repo notes use mattpocock-research; for engineering blind-spot audits
+  (/how, /why, 接手旧项目、梳理调用链、考古历史设计原因). For engineering blind-spot audits
   use find-blind-spots.
 ---
 

@@ -16,9 +16,6 @@ Paths are relative to the indicated GitHub repository at its original adaptation
 | `superpowers-verification-before-completion` | `obra/superpowers` | `skills/verification-before-completion` |
 | `superpowers-writing-skills` | `obra/superpowers` | `skills/writing-skills` |
 | `google-stitch-frontend-taste-design` | `google-labs-code/stitch-skills` | `plugins/stitch-utilities/skills/taste-design` |
-| `google-stitch-extract-frontend-design-system` | `google-labs-code/stitch-skills` | `plugins/stitch-design/skills/extract-design-md` |
-| `google-stitch-frontend-brief-enhancer` | `google-labs-code/stitch-skills` | `plugins/stitch-utilities/skills/enhance-prompt` |
-| `google-stitch-shadcn-ui` | `google-labs-code/stitch-skills` | `plugins/stitch-build/skills/shadcn-ui` |
 | `i-have-adhd-actionable-output` | `ayghri/i-have-adhd` | `skills/i-have-adhd` |
 | `benchmark-checklist` | `cursor/plugins` | `pstack/skills/benchmark-checklist` |
 | `before-git-push` | `cursor/plugins` | `pstack/skills/blast-radius` |
@@ -36,13 +33,7 @@ Paths are relative to the indicated GitHub repository at its original adaptation
 | `superpowers-systematic-debugging` (supplement) | `cursor/plugins` | `pstack/skills/principle-fix-root-causes` |
 | `superpowers-verification-before-completion` (supplement) | `cursor/plugins` | `pstack/skills/principle-prove-it-works` |
 | `i-have-adhd-actionable-output` (supplement) | `cursor/plugins` | `pstack/skills/bro` |
-| `mattpocock-domain-modeling` | `mattpocock/skills` | `skills/engineering/domain-modeling` |
 | `mattpocock-codebase-design` | `mattpocock/skills` | `skills/engineering/codebase-design` |
-| `mattpocock-grilling` | `mattpocock/skills` | `skills/productivity/grilling` |
-| `mattpocock-prototype` | `mattpocock/skills` | `skills/engineering/prototype` |
-| `mattpocock-research` | `mattpocock/skills` | `skills/engineering/research` |
-| `mattpocock-code-review` | `mattpocock/skills` | `skills/engineering/code-review` |
-| `mattpocock-wizard` | `mattpocock/skills` | `skills/engineering/wizard` |
 | `mattpocock-writing-for-agents` | `mattpocock/skills` | `skills/productivity/writing-for-agents` |
 | `find-a-bug` (supplement) | `mattpocock/skills` | `skills/engineering/diagnosing-bugs` |
 | `superpowers-test-driven-development` (supplement) | `mattpocock/skills` | `skills/engineering/tdd` |
@@ -78,7 +69,7 @@ Summarize the base and tip, relevant upstream commit links, what changed for use
 | Selective port | Only specific commits or hunks fit. Name each selected change, prerequisites, and the changes to leave upstream. |
 | Skip | The history shows no relevant change, equivalent local behavior, a reverted change, or an incompatibility. Give the specific reason. |
 
-Check Superpowers' prefixed names, explicit routing boundaries, standalone handoffs, and the 30-second regression-commit follow-up on `superpowers-systematic-debugging`; Matt Pocock skills' prefixed names, explicit routing boundaries, and `mattpocock-grilling` spec handoff; Stitch's independence from hosted services; and the ADHD skill's task-scoped presentation rules. Use the actual local diff to support the recommendation.
+Check Superpowers' prefixed names, explicit routing boundaries, standalone handoffs, and the 30-second regression-commit follow-up on `superpowers-systematic-debugging`; Matt Pocock skills' prefixed names and explicit routing boundaries; Stitch's independence from hosted services; and the ADHD skill's task-scoped presentation rules. Use the actual local diff to support the recommendation.
 
 ## Apply and record
 

@@ -4,9 +4,8 @@ description: >-
   Use when designing or improving module interfaces, sketching types, signatures,
   and module boundaries before coding (/architect), finding deepening
   opportunities, deciding seam placement, or applying boundary and data-shape
-  discipline. For collaborative design specs and plans use
-  superpowers-brainstorming; for domain glossaries and ADRs use
-  mattpocock-domain-modeling.
+  discipline. For collaborative design specs and implementation plans use
+  superpowers-brainstorming.
 ---
 
 # Codebase Design

@@ -35,22 +35,13 @@ Currently included:
 - `git-commit-message` - drafts and reviews commit messages using separate GitLab and GitHub conventions, with repository rules taking precedence.
 - `i-have-adhd-actionable-output` - makes answers and handoffs easier to act on — including plain-language, jargon-free restatements (`/bro`) — while preserving completeness, evidence, and agent autonomy.
 - `google-stitch-frontend-taste-design` - establishes or reviews evidence-backed frontend visual direction without generic AI styling or fabricated product content.
-- `google-stitch-extract-frontend-design-system` - extracts a portable `DESIGN.md` from frontend source even when the app cannot build or run.
-- `google-stitch-frontend-brief-enhancer` - turns vague UI requests into bounded, implementation-ready briefs with explicit assumptions and acceptance criteria.
-- `google-stitch-shadcn-ui` - implements or reviews coherent, accessible, responsive shadcn/ui interfaces using the project's real tokens and primitives.
 - `superpowers-using-git-worktrees` - creates or reuses an isolated workspace before feature work or plan execution.
 - `superpowers-brainstorming` - refines an idea step by step into an approved written design spec and implementation plan before coding begins.
 - `superpowers-test-driven-development` - enforces the red-green-refactor cycle (plus pre-agreed seams and vertical slicing) for feature and bug-fix work.
 - `superpowers-systematic-debugging` - investigates surfaced bugs from logs, stack traces, or issue symptoms before proposing fixes, with a 30s non-blocking regression-commit lookup.
 - `superpowers-verification-before-completion` - requires fresh evidence before success claims.
 - `superpowers-writing-skills` - TDD-verifies and pressure-tests `SKILL.md` files against rationalizations using subagent scenarios.
-- `mattpocock-domain-modeling` - builds and sharpens a project's domain model, `GLOSSARY.md`, and ADRs.
-- `mattpocock-codebase-design` - provides shared deep-module vocabulary (`module`, `interface`, `depth`, `seam`, `adapter`) and deepening / design-it-twice guides.
-- `mattpocock-grilling` - stress-tests a plan, decision, or rough idea in frontier-based rounds of design-tree questions, with optional handoff to spec planning.
-- `mattpocock-prototype` - builds throwaway logic or UI prototypes to answer concrete design questions fast.
-- `mattpocock-research` - delegates primary-source research to a background agent and captures cited Markdown notes in the repo.
-- `mattpocock-code-review` - reviews changes since a fixed point in parallel along two separate axes: Standards and Spec.
-- `mattpocock-wizard` - generates an interactive bash wizard for manual setup, credential, or migration steps only a human can perform.
+- `mattpocock-codebase-design` - provides shared deep-module vocabulary (`module`, `interface`, `depth`, `seam`, `adapter`), pre-code `/architect` & boundary discipline, and deepening / design-it-twice guides.
 - `mattpocock-writing-for-agents` - reference for structuring, sharpening, and pruning agent-consumed documents (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`).
 - `auditing-agent-skills` - scans and surgically polishes `SKILL.md` / `AGENTS.md` packages across plain-YAML hazards, SDO shortcuts, `#anchors`, cross-skill DAG cycles, repeated prose rules (`D9`), vague completion / reversible confirmation nags (`D8`/`D10`), and provable `--verify-against` baseline checks (`scripts/audit_skills.py`).
 - `architecting-agent-context` - designs stateless LLM API loops, KV/Prompt Cache prefix invariance, provider thinking-block continuations, code-maintained Status Bars (`scripts/estimate_status_bar_cache_cost.py`), and 5-tier compression vs. subagent isolation.
@@ -63,33 +54,32 @@ Currently included:
 
 ## Portfolio Orthogonality & Routing
 
-![polish v0.7.0 48-skill routing and domain ownership Sankey diagram](docs/assets/skill-routing-sankey.svg)
+![polish 39-skill routing and domain ownership Sankey diagram](docs/assets/skill-routing-sankey.svg)
 
 | Metric | Value | Notes |
 | --- | --- | --- |
-| Total skills | **48** | Total `description` footprint: **16,290 chars** (avg **339 chars/skill**); **48/48** start with `Use when`, **0** exceed 500 chars |
-| Functional orthogonality | **~89%** (~11% adjacent boundary touch) | Zero duplicate workflows; adjacent skills differ in stage, target boundary, and output contract |
-| Adjacent-pair trigger routing | **35 / 35 two-way (70 / 70 directed, 100%)** | Every identified competing or adjacent pair carries bidirectional boundary pointers in `description` |
-| Standalone single-domain tools | **4 / 48 (8.3%)** | Zero core domain overlap (`file-singlify`, `synthesizing-time-series-chronicles`, `mattpocock-wizard`, `mattpocock-research`) |
-| Stage-separated & complementary clusters | **44 / 48 (91.7%)** | Exact cluster breakdown (sum = 44): Debugging (3), Cleanup/Review/Verification/Release (5), Ideation/Modeling/Design (5), Execution/Worktrees (2), Benchmarking/Optimization (2), Critique/Blind-Spots/Council/Swarm/Onboarding/Risk (6), Writing/Translation/Prompting/Formatting/Catch-Up (5), Frontend UI (4), Agent Docs/Skill Governance (3), and AI Agent/Harness Engineering & Session Continuity (9) |
+| Total skills | **39** | Total `description` footprint: **13,219 chars** (avg **339 chars/skill**); **39/39** start with `Use when`, **0** exceed 500 chars |
+| Functional orthogonality | **~91%** (~9% adjacent boundary touch) | Zero duplicate workflows; adjacent skills differ in stage, target boundary, and output contract |
+| Adjacent-pair trigger routing | **26 / 26 two-way (52 / 52 directed, 100%)** | Every identified competing or adjacent pair carries bidirectional boundary pointers in `description` |
+| Standalone single-domain tools | **3 / 39 (7.7%)** | Zero core domain overlap (`file-singlify`, `synthesizing-time-series-chronicles`, `google-stitch-frontend-taste-design`) |
+| Stage-separated & complementary clusters | **36 / 39 (92.3%)** | Exact cluster breakdown (sum = 36): Design & Architecture (2), Execution/Worktrees (2), Debugging (3), Cleanup/Verification/Release (4), Benchmarking/Optimization (2), Critique/Blind-Spots/Council/Swarm/Onboarding/Risk (6), Writing/Translation/Prompting/Formatting/Catch-Up (5), Agent Docs/Skill Governance (3), and AI Agent/Harness Engineering & Session Continuity (9) |
 
 Key routing boundaries across adjacent skills:
 
-- **Code cleanup, review & release gate**: strip AI code slop, filler comments, and unsafe suppressions in-place → `deslop-code`; read-only Standards + Spec diff review → `mattpocock-code-review`; pre-push production risk & L1–L5 blast-radius gate (`PUSH`/`HOLD`) → `before-git-push`.
+- **Code cleanup, verification & release gate**: strip AI code slop, filler comments, and unsafe suppressions in-place → `deslop-code`; fresh command evidence before claiming completion → `superpowers-verification-before-completion`; pre-push production risk & L1–L5 blast-radius gate (`PUSH`/`HOLD`) → `before-git-push`.
 - **Benchmarking & iterative optimization**: audit a single measured performance claim → `benchmark-checklist`; run frozen-harness hypothesis-measure-keep/revert optimization loops → `metric-hillclimb`.
 - **Session continuity & plain-language output**: ongoing-chat read-only catch-up + pending human decision bundling (`/ketchup`) → `session-ketchup`; cross-window/cross-tool/post-reboot session pickup → `takeover-agent-sessions`; concise actionable formatting or jargon-free restatement (`/bro`) → `i-have-adhd-actionable-output`; human prose AI-tell removal → `unslop-writing`.
-- **Codebase understanding vs. external research**: read-only subsystem call chains (`/how`) and git/PR history archaeology (`/why`) → `codebase-onboarding`; background primary-source external docs research written to repo notes → `mattpocock-research`; engineering/ops blind-spot discovery → `find-blind-spots`.
+- **Codebase understanding vs. blind-spot audits**: read-only subsystem call chains (`/how`) and git/PR history archaeology (`/why`) → `codebase-onboarding`; unfamiliar technical domain idioms and engineering/ops blind-spot discovery → `find-blind-spots`.
 - **Multi-agent execution vs. multi-model council vs. system architecture**: concurrent slice coverage / worker races in this chat (`/swarm`) → `parallel-swarm`; live cross-model debate, niche knowledge relay, or artifact arena & grafting (`/arena`) → `model-council`; designing multi-agent software architectures & control planes → `orchestrating-multi-agent-workflows`.
-
 - **Debugging**: surfaced logs/errors/issues → `superpowers-systematic-debugging`; exploratory repo-reading & uncertainty-gated defect audit → `find-a-bug`; full-repo C++/Python 7-contract sweep → `project-bug-hunting`.
-- **Ideation**: rapid multi-question frontier stress-test → `mattpocock-grilling`; step-by-step convergence into a committed design spec & plan → `superpowers-brainstorming`.
+- **Design & architecture**: step-by-step convergence into a committed design spec & plan → `superpowers-brainstorming`; code-level deep-module interfaces, types, seams (`/architect`), and boundary discipline → `mattpocock-codebase-design`.
 - **Critique, blind spots, multi-model council & risk math**: product loops, market/business assumptions, and qualitative non-code critique → `yc-rejection-simulator`; unfamiliar codebase idioms, framework conventions, and engineering/ops blind spots → `find-blind-spots`; live cross-model discussion/comparison, high-stakes judgment synthesis, or obscure/long-tail knowledge-distribution relay → `model-council`; quantitative payoffs, tail constraints, CARA utility, and break-even / reservation-price / $R^*$ inversion → `analyzing-risk-decisions`.
 - **Agent authoring & skill governance**: prose hierarchy, context pointers, and `AGENTS.md`/`CLAUDE.md` pruning → `mattpocock-writing-for-agents`; deterministic compiler linting (`#anchors`, YAML hazards, DAG cycles, script paths, `model-scaffolding`), 4-layer benefit funnel diagnosis, and minimal-diff surgical polishing of `SKILL.md`/`AGENTS.md` → `auditing-agent-skills`; subagent pressure-testing and loophole hardening → `superpowers-writing-skills`.
 - **AI Agent & Harness engineering**: prompt/KV-cache/status-bar/compression layout → `architecting-agent-context`; ACI tool schemas, MCP security, and active discovery → `designing-agent-tools-mcp`; AST fragility scanning (`scan_agent_repo.py`), anti-fabrication, watchdogs, idempotency, and neutral failover → `hardening-agent-harness`; multi-agent codebase topologies, Loop/MEA verification, VFS locks, and A2A (vs. live question deliberation in `model-council`) → `orchestrating-multi-agent-workflows`; dual-layer user memory, Contextual/Hybrid RAG, `RAPTOR`/`GraphRAG`, and index ACLs → `architecting-agent-memory-rag`; Unified Event Ingress, fast/slow voice, Computer Use grounding, and GenUI/RLS → `engineering-async-realtime-agents`; `Pass^k`, paired McNemar/bootstrap stats, prefix regressions, and post-training/evolution routing → `evaluating-evolving-agents`.
 
 ## Upstream maintenance
 
-In a checkout of this repository, ask your agent to run `update-and-sync` to review all documented upstream adaptations, or specify a skill, e.g. `update-and-sync google-stitch-shadcn-ui`. The [maintenance workflow](docs/update-and-sync.md) traces upstream commits and recommends a full sync, selected changes, or skipping the update.
+In a checkout of this repository, ask your agent to run `update-and-sync` to review all documented upstream adaptations, or specify a skill, e.g. `update-and-sync google-stitch-frontend-taste-design`. The [maintenance workflow](docs/update-and-sync.md) traces upstream commits and recommends a full sync, selected changes, or skipping the update.
 
 ## Install
 
@@ -284,29 +274,23 @@ Run it right before `git push`, opening a PR, or shipping. Acting as a senior re
 
 See [skills/before-git-push/SKILL.md](skills/before-git-push/SKILL.md).
 
-### Google Stitch frontend quality workflow
+### Google Stitch frontend taste workflow
 
-The four `google-stitch-*` skills are adapted from
-[`google-labs-code/stitch-skills`](https://github.com/google-labs-code/stitch-skills),
-but have no runtime Stitch service, MCP, project, screen, or upload dependency.
-They work as independent skills and can optionally compose through repository
-artifacts:
-
-1. `google-stitch-frontend-taste-design` establishes or reviews visual direction and can produce `DESIGN.md`.
-2. `google-stitch-extract-frontend-design-system` recovers an existing repository's visual language into `DESIGN.md`.
-3. `google-stitch-frontend-brief-enhancer` combines a UI request with available design evidence to produce an implementation brief.
-4. `google-stitch-shadcn-ui` applies the design contract and brief when implementing or reviewing a React interface.
-
-The skills keep confirmed facts, reversible assumptions, and unresolved
-decisions separate. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the
-pinned source revision and Apache-2.0 attribution.
+`google-stitch-frontend-taste-design` is adapted from
+[`google-labs-code/stitch-skills`](https://github.com/google-labs-code/stitch-skills)
+with no runtime Stitch service, MCP, project, screen, or upload dependency. It
+establishes or reviews frontend visual direction, pairs qualitative heuristics
+with quantitative checks (`references/quantitative-checks.md`), and can produce
+a portable `DESIGN.md` while keeping confirmed facts, reversible assumptions,
+and unresolved decisions separate. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+for the pinned source revision and Apache-2.0 attribution.
 
 ### Prefixed Superpowers workflow
 
 The six `superpowers-*` skills form a complementary workflow:
 
 1. `superpowers-using-git-worktrees` creates or reuses an isolated workspace.
-2. `superpowers-brainstorming` refines an idea step by step into a committed design spec and implementation plan (looking up codebase facts itself rather than asking the user, and complementing `mattpocock-grilling`).
+2. `superpowers-brainstorming` refines an idea step by step into a committed design spec and implementation plan (looking up codebase facts itself rather than asking the user).
 3. `superpowers-test-driven-development` drives implementation from a failing test.
 4. `superpowers-systematic-debugging` investigates surfaced bugs from logs, stack traces, or issue symptoms, then prompts with a 30-second non-blocking default to trace the introducing regression commit.
 5. `superpowers-verification-before-completion` checks fresh evidence before any success claim.
@@ -316,16 +300,10 @@ These skills are adapted from [`obra/superpowers`](https://github.com/obra/super
 
 ### Prefixed Matt Pocock engineering & agent-writing skills
 
-The eight `mattpocock-*` skills are adapted from [`mattpocock/skills`](https://github.com/mattpocock/skills) as standalone, prefixed skills:
+Two selected `mattpocock-*` skills are adapted from [`mattpocock/skills`](https://github.com/mattpocock/skills) as standalone, prefixed skills:
 
-1. `mattpocock-domain-modeling` sharpens project terminology, maintains `GLOSSARY.md` inline, and records ADRs sparingly.
-2. `mattpocock-codebase-design` fixes shared deep-module vocabulary (`module`, `interface`, `depth`, `seam`, `adapter`) with `DEEPENING.md` and `DESIGN-IT-TWICE.md`.
-3. `mattpocock-grilling` interviews through a design tree in frontier rounds until no silent assumptions remain.
-4. `mattpocock-prototype` builds throwaway logic (`LOGIC.md`) or multi-variant UI (`UI.md`) prototypes to settle design questions quickly.
-5. `mattpocock-research` investigates primary sources via a background agent and writes cited Markdown notes to the repository.
-6. `mattpocock-code-review` runs parallel Standards (repo rules + Fowler smell baseline) and Spec reviews since any fixed Git ref, detecting trackers without requiring `setup-matt-pocock-skills`.
-7. `mattpocock-wizard` builds an interactive bash wizard from `template.sh` for manual human-only setup or cutover steps.
-8. `mattpocock-writing-for-agents` documents context pointers, information hierarchy, completion criteria, leading words, and pruning for `SKILL.md`, `AGENTS.md`, and `CLAUDE.md`.
+1. `mattpocock-codebase-design` fixes shared deep-module vocabulary (`module`, `interface`, `depth`, `seam`, `adapter`), pre-code `/architect` and boundary discipline, plus `DEEPENING.md` and `DESIGN-IT-TWICE.md`.
+2. `mattpocock-writing-for-agents` documents context pointers, information hierarchy, completion criteria, leading words, and pruning for `SKILL.md`, `AGENTS.md`, and `CLAUDE.md`.
 
 In addition, selective high-signal supplements were cherry-picked into existing skills without duplicating triggers:
 
@@ -465,19 +443,8 @@ polish/
 │   └── references/           # L1-L5 blast-radius proof ladder & grep blind spots
 ├── skills/google-stitch-frontend-taste-design/
 │   ├── SKILL.md              # contextual visual-direction workflow
-│   ├── references/           # detailed taste heuristics
+│   ├── references/           # detailed taste heuristics & quantitative checks
 │   └── assets/DESIGN.md      # portable design-contract template
-├── skills/google-stitch-extract-frontend-design-system/
-│   ├── SKILL.md              # source-only design-system extraction
-│   └── references/           # framework guides + output template
-├── skills/google-stitch-frontend-brief-enhancer/
-│   ├── SKILL.md              # vague request to implementation brief
-│   └── references/           # UI vocabulary + brief template
-├── skills/google-stitch-shadcn-ui/
-│   ├── SKILL.md              # shadcn/ui implementation workflow
-│   ├── references/           # setup, catalog, customization, migration
-│   ├── examples/             # complete form-composition example
-│   └── scripts/              # deterministic setup checker
 ├── skills/superpowers-using-git-worktrees/
 │   └── SKILL.md              # isolated-workspace setup workflow
 ├── skills/superpowers-brainstorming/
@@ -491,27 +458,8 @@ polish/
 │   └── SKILL.md              # red-green-refactor workflow
 ├── skills/superpowers-writing-skills/
 │   └── SKILL.md              # test-driven skill authoring workflow
-├── skills/mattpocock-domain-modeling/
-│   ├── SKILL.md              # domain modeling, GLOSSARY.md, and ADR workflow
-│   └── agents/openai.yaml
 ├── skills/mattpocock-codebase-design/
-│   ├── SKILL.md              # deep-module vocabulary, deepening, design-it-twice
-│   └── agents/openai.yaml
-├── skills/mattpocock-grilling/
-│   ├── SKILL.md              # round-based design-tree interrogation
-│   └── agents/openai.yaml
-├── skills/mattpocock-prototype/
-│   ├── SKILL.md              # throwaway logic/UI prototyping
-│   └── agents/openai.yaml
-├── skills/mattpocock-research/
-│   ├── SKILL.md              # primary-source background research
-│   └── agents/openai.yaml
-├── skills/mattpocock-code-review/
-│   ├── SKILL.md              # parallel Standards + Spec diff review
-│   └── agents/openai.yaml
-├── skills/mattpocock-wizard/
-│   ├── SKILL.md              # interactive human-step bash wizard generator
-│   ├── template.sh           # reusable wizard shell library
+│   ├── SKILL.md              # deep-module vocabulary, /architect discipline, deepening
 │   └── agents/openai.yaml
 ├── skills/mattpocock-writing-for-agents/
 │   ├── SKILL.md              # writing reference for agent-consumed docs
@@ -612,22 +560,13 @@ When adding skills, keep each skill name stable under `skills/<skill-name>/`. Th
 - `git-commit-message` - 按 GitLab / GitHub 各自规范生成和检查提交信息，优先遵守目标仓库规则。
 - `i-have-adhd-actionable-output` - 让答案和交接更易执行（含 `/bro` 去术语说人话复述），同时保留完整信息、证据边界和 agent 自主完成工作的能力。
 - `google-stitch-frontend-taste-design` - 建立或审查有证据支撑的前端视觉方向，避免泛化的 AI 风格和虚构产品内容。
-- `google-stitch-extract-frontend-design-system` - 即使项目无法构建或运行，也能从前端源码提取可移植的 `DESIGN.md`。
-- `google-stitch-frontend-brief-enhancer` - 把模糊 UI 需求转换为边界清晰、假设透明且可验收的实施 Brief。
-- `google-stitch-shadcn-ui` - 基于项目真实 token 与 primitives 实现或审查一致、无障碍、响应式的 shadcn/ui 界面。
 - `superpowers-using-git-worktrees` - 在功能开发或执行计划前创建或复用隔离工作区。
 - `superpowers-brainstorming` - 在写代码前一步一问把想法收敛为已批准的设计规格（spec）与实施计划。
 - `superpowers-test-driven-development` - 用 red-green-refactor（含预确认 seam 与垂直切片指南）约束功能与 bugfix 实现。
 - `superpowers-systematic-debugging` - 面向已出现报错日志、堆栈或 Issue 现象的根因调试，确认根因后支持 30 秒倒数无阻塞查找 regression commit。
 - `superpowers-verification-before-completion` - 在声称成功前要求最新验证证据。
 - `superpowers-writing-skills` - 用子 agent 压力测试与 TDD 纪律检验并加固 `SKILL.md` 防绕过能力。
-- `mattpocock-domain-modeling` - 构建并打磨项目领域模型、`GLOSSARY.md` 词汇表与 ADR。
-- `mattpocock-codebase-design` - 提供深模块设计共享词汇（`module`、`interface`、`depth`、`seam`、`adapter`）及深化与多方案对比指南。
-- `mattpocock-grilling` - 按设计树分轮批量拷问方案、决策与想法以消除隐含假设，收敛后可按需衔接正式 spec。
-- `mattpocock-prototype` - 快速构建抛弃型逻辑或 UI 原型以验证设计问题。
-- `mattpocock-research` - 用后台 agent 基于一手资料调研并沉淀带引用的 Markdown 笔记。
-- `mattpocock-code-review` - 基于指定 Git 基准并行执行 Standards 与 Spec 双轴评审。
-- `mattpocock-wizard` - 为必须人工执行的配置、凭证或迁移步骤生成交互式 bash 向导脚本。
+- `mattpocock-codebase-design` - 提供深模块设计共享词汇（`module`、`interface`、`depth`、`seam`、`adapter`）、写前 `/architect` 与边界纪律，以及深化和多方案对比指南。
 - `mattpocock-writing-for-agents` - 面向 agent 文档（`SKILL.md`、`AGENTS.md`、`CLAUDE.md`）的结构、指针与精简写作参考。
 - `auditing-agent-skills` - 扫描并以最小 Diff 改善 `SKILL.md` / `AGENTS.md`：覆盖 YAML 裸冒号、描述剧透、`#anchor` 锚点、跨技能 DAG 环路、重复文字规则转结构（`D9`）、模糊完成条件与可逆确认打扰（`D8`/`D10`），以及基于真实产物的 `--verify-against` 防放宽闭环验证（附 `scripts/audit_skills.py`）。
 - `architecting-agent-context` - 设计无状态消息循环、KV Cache 前缀不变性、各厂商思考块续接协议、代码状态栏成本计算（`scripts/estimate_status_bar_cache_cost.py`）与五层压缩/子 Agent 隔离。
@@ -640,33 +579,32 @@ When adding skills, keep each skill name stable under `skills/<skill-name>/`. Th
 
 ## 技能正交度与路由总览
 
-![polish v0.7.0 48 个 Skill 路由与事务归属桑基图](docs/assets/skill-routing-sankey.svg)
+![polish 39 个 Skill 路由与事务归属桑基图](docs/assets/skill-routing-sankey.svg)
 
 | 指标 | 当前数值 | 解读 |
 | --- | --- | --- |
-| Skill 总数 | **48** | 全部 `description` 合计 **16,290 字符**（均值 **339 字符/个**）；**48/48** 均以 `Use when` 开头，**0** 个超过 500 字符 |
-| 功能正交率（方法论/产出不重复） | **~89%**（约 11% 相邻阶段轻度接壤） | 全仓零重复造轮子；相邻 skill 在阶段、作用对象与输出契约上明确分界 |
-| 相邻簇触发双向路由覆盖 | **35 / 35 双向闭合（70 / 70 有向指针，100%）** | 全仓 35 对真实相邻或潜在竞争 skill 均已在 `description` 中建立双向互排指针 |
-| 绝对独立单点工具（0% 重叠） | **4 / 48（8.3%）** | 作用对象完全独立（`file-singlify`、`synthesizing-time-series-chronicles`、`mattpocock-wizard`、`mattpocock-research`） |
-| 按阶段/切面正交协作簇 | **44 / 48（91.7%）** | 精确加总 = 44：缺陷排查(3)、清理/评审/验证/发布(5)、构思/建模/架构设计(5)、开发执行与工作区(2)、基准与指标爬坡(2)、挑刺/盲区/多模型会诊/并发蜂群/代码考古/概率决策(6)、写作/翻译/提示词/排版/进度同步(5)、前端 UI(4)、Agent 文档与 Skill 治理(3)、AI Agent/Harness 工程与跨会话续接(9) |
+| Skill 总数 | **39** | 全部 `description` 合计 **13,219 字符**（均值 **339 字符/个**）；**39/39** 均以 `Use when` 开头，**0** 个超过 500 字符 |
+| 功能正交率（方法论/产出不重复） | **~91%**（约 9% 相邻阶段轻度接壤） | 全仓零重复造轮子；相邻 skill 在阶段、作用对象与输出契约上明确分界 |
+| 相邻簇触发双向路由覆盖 | **26 / 26 双向闭合（52 / 52 有向指针，100%）** | 全仓 26 对真实相邻或潜在竞争 skill 均已在 `description` 中建立双向互排指针 |
+| 绝对独立单点工具（0% 重叠） | **3 / 39（7.7%）** | 作用对象完全独立（`file-singlify`、`synthesizing-time-series-chronicles`、`google-stitch-frontend-taste-design`） |
+| 按阶段/切面正交协作簇 | **36 / 39（92.3%）** | 精确加总 = 36：设计与架构(2)、开发执行与工作区(2)、缺陷排查(3)、清理/验证/发布(4)、基准与指标爬坡(2)、挑刺/盲区/多模型会诊/并发蜂群/代码考古/概率决策(6)、写作/翻译/提示词/排版/进度同步(5)、Agent 文档与 Skill 治理(3)、AI Agent/Harness 工程与跨会话续接(9) |
 
 相邻 skill 的核心分流规则：
 
-- **代码清理、评审与发布三阶段分流**：提交前直接动手清 AI 代码垃圾、废话注释与危险抑制项 → `deslop-code`；只读 Standards + Spec 双轴评审 → `mattpocock-code-review`；上线前风险与 L1–L5 爆炸半径门禁（`PUSH`/`HOLD`） → `before-git-push`。
+- **代码清理、验证与发布三阶段分流**：提交前直接动手清 AI 代码垃圾、废话注释与危险抑制项 → `deslop-code`；宣称完成前的最新命令实跑证据铁律 → `superpowers-verification-before-completion`；上线前风险与 L1–L5 爆炸半径门禁（`PUSH`/`HOLD`） → `before-git-push`。
 - **基准核查与迭代优化分工**：审单次性能测试数据是否可信 → `benchmark-checklist`；冻结压测 harness 持续迭代爬坡与 keep/revert → `metric-hillclimb`。
 - **会话续接与表达整理分工**：当前会话挂机回来只读对齐进度+打包待拍板事项（`/ketchup`） → `session-ketchup`；跨窗口/跨工具/重启后接盘外部历史会话 → `takeover-agent-sessions`；结构化提炼或去术语说人话（`/bro`） → `i-have-adhd-actionable-output`；面向人类文档去 AI 腔与黑话 → `unslop-writing`。
-- **旧项目理解 vs 外部调研**：梳理现有代码调用链（`/how`）与考古 git/PR 决策史（`/why`） → `codebase-onboarding`；后台查外部一手资料并落盘仓库笔记 → `mattpocock-research`；查不熟领域的工程盲点 → `find-blind-spots`。
+- **旧项目理解 vs 工程盲点**：梳理现有代码调用链（`/how`）与考古 git/PR 决策史（`/why`） → `codebase-onboarding`；查不熟技术栈的代码习惯与上线盲点 → `find-blind-spots`。
 - **并发执行 vs 多模型会诊 vs 架构设计**：当前会话立刻分片/竞速并发执行并收单表（`/swarm`） → `parallel-swarm`；多模型盲审讨论、冷门知识接力或产物赛马嫁接（`/arena`） → `model-council`；设计多 Agent 应用架构与控制面 → `orchestrating-multi-agent-workflows`。
-
 - **缺陷排查三层分流**：有报错日志 / Issue 现象 → `superpowers-systematic-debugging`；从读 repo 出发按工程管理学/不确定性门禁做探索性找 bug → `find-a-bug`；C++/Python 全仓 7 类契约盘点 → `project-bug-hunting`。
-- **方案推敲双模式**：早期想法设计树分轮高密度拷问 → `mattpocock-grilling`；一步一问收敛并落盘正式设计 spec 与实施计划 → `superpowers-brainstorming`（两者互通长板）。
+- **设计与架构双模式**：一步一问收敛并落盘正式设计 spec 与实施计划 → `superpowers-brainstorming`；代码级深模块接口、类型/seam 草图（`/architect`）与边界纪律 → `mattpocock-codebase-design`。
 - **挑刺、盲点、多模型会诊与概率决策分工**：产品闭环、市场/商业假设与定性非代码决策挑刺 → `yc-rejection-simulator`；陌生领域代码习惯（idioms）、框架潜规则、行业工程惯例与架构上线盲区 → `find-blind-spots`；需要多模型讨论综合结论、询问多个模型意见，或冷门长尾领域跨模型知识分布接力 → `model-council`；明确含成本/损失分布、尾部风险约束、CARA 效用与回本概率/保留价格/$R^*$ 切换边界反推 → `analyzing-risk-decisions`。
 - **Agent 文档与 Skill 治理分工**：文档信息架构、上下文指针与 `AGENTS.md`/`CLAUDE.md` 编写精简 → `mattpocock-writing-for-agents`；对现有 `SKILL.md`/`AGENTS.md` 做 YAML/`#anchor`/DAG/路径静态编译扫描、四层收益漏斗诊断与最小 Diff 外科手术改善 → `auditing-agent-skills`；子 agent 压力测试与防借口加固 → `superpowers-writing-skills`。
 - **AI Agent 与 Harness 工程七件套分工**：上下文/KV Cache/状态栏/压缩 → `architecting-agent-context`；ACI 工具/参数保真/MCP/主动发现 → `designing-agent-tools-mcp`；AST 仓库脆弱扫描（`scan_agent_repo.py`）与五支柱防造假/看门狗/死循环熔断/幂等/中立接管 → `hardening-agent-harness`；多 Agent 代码拓扑/Loop 互审/原子抢锁/四区文件系统/A2A（区别于面向具体问题执行多模型会诊的 `model-council`） → `orchestrating-multi-agent-workflows`；双层用户记忆、混合/上下文感知 RAG、`RAPTOR`/`GraphRAG` 与检索层权限 → `architecting-agent-memory-rag`；统一事件接入层、快慢双脑语音、Computer Use 视觉定位与生成式 UI+RLS → `engineering-async-realtime-agents`；`Pass^k`/配对统计检验/首错前缀回归/后训练与自进化分流 → `evaluating-evolving-agents`。
 
 ## 上游维护
 
-在本仓库里对 agent 说 `update-and-sync`，即可检查所有有明确开源上游的 skill；也可以指定一个，例如 `update-and-sync google-stitch-shadcn-ui`。默认汇总相关提交并给出同步建议；需要落地时可以直接说「分析并应用合适的更新」。详见[上游维护流程](docs/update-and-sync.md)。
+在本仓库里对 agent 说 `update-and-sync`，即可检查所有有明确开源上游的 skill；也可以指定一个，例如 `update-and-sync google-stitch-frontend-taste-design`。默认汇总相关提交并给出同步建议；需要落地时可以直接说「分析并应用合适的更新」。详见[上游维护流程](docs/update-and-sync.md)。
 
 ## 安装
 
@@ -862,27 +800,18 @@ Claude Code 中使用 `/polish:find-blind-spots`。
 
 详见 [skills/before-git-push/SKILL.md](skills/before-git-push/SKILL.md)。
 
-### Google Stitch 前端质量工作流
+### Google Stitch 前端审美工作流
 
-四个 `google-stitch-*` skills 适配自
+`google-stitch-frontend-taste-design` 适配自
 [`google-labs-code/stitch-skills`](https://github.com/google-labs-code/stitch-skills)，
-但运行时不依赖 Stitch 服务、MCP、project、screen 或上传链。它们可以独立使用，
-也可以通过仓库中的 artifact 组合：
-
-1. `google-stitch-frontend-taste-design` 建立或审查视觉方向，并可生成 `DESIGN.md`。
-2. `google-stitch-extract-frontend-design-system` 从已有仓库恢复视觉语言并写入 `DESIGN.md`。
-3. `google-stitch-frontend-brief-enhancer` 结合 UI 需求与设计证据，产出实施 Brief。
-4. `google-stitch-shadcn-ui` 在 React 实现或审查中应用设计契约与 Brief。
-
-这些 skills 会区分已确认事实、可逆假设与待决问题。固定的来源版本和 Apache-2.0
-归属信息见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+运行时不依赖 Stitch 服务、MCP、project、screen 或上传链。用于建立或审查前端视觉方向，配套定量检查基线（`references/quantitative-checks.md`），并可生成可移植的 `DESIGN.md`，严格区分已确认事实、可逆假设与待决问题。固定的来源版本和 Apache-2.0 归属信息见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ### Prefixed Superpowers 工作流
 
 六个 `superpowers-*` skills 组成一套互补工作流：
 
 1. `superpowers-using-git-worktrees` 创建或复用隔离工作区。
-2. `superpowers-brainstorming` 一步一问把想法收敛为正式设计规格（spec）并衔接到实施计划（自行查证代码事实，只把取舍交给用户，与 `mattpocock-grilling` 互补）。
+2. `superpowers-brainstorming` 一步一问把想法收敛为正式设计规格（spec）并衔接到实施计划（自行查证代码事实，只把取舍交给用户）。
 3. `superpowers-test-driven-development` 从失败测试开始驱动实现。
 4. `superpowers-systematic-debugging` 面向已给定的报错日志、堆栈或 Issue 现象调查根因，确认根因后支持 30 秒倒数无阻塞继续定位 regression commit。
 5. `superpowers-verification-before-completion` 在任何成功声明前检查最新证据。
@@ -892,16 +821,10 @@ Claude Code 中使用 `/polish:find-blind-spots`。
 
 ### Prefixed Matt Pocock 工程与 Agent 写作 Skills
 
-八个 `mattpocock-*` skills 适配自 [`mattpocock/skills`](https://github.com/mattpocock/skills)，以独立、带前缀的形式运行：
+精选两个 `mattpocock-*` skills 适配自 [`mattpocock/skills`](https://github.com/mattpocock/skills)，以独立、带前缀的形式运行：
 
-1. `mattpocock-domain-modeling` 澄清项目领域术语、即时维护 `GLOSSARY.md`，并克制地记录 ADR。
-2. `mattpocock-codebase-design` 统一深模块设计词汇（`module`、`interface`、`depth`、`seam`、`adapter`），附 `DEEPENING.md` 与 `DESIGN-IT-TWICE.md`。
-3. `mattpocock-grilling` 按设计树 frontier 分轮追问，直到没有隐含假设。
-4. `mattpocock-prototype` 用抛弃型逻辑原型（`LOGIC.md`）或多变体 UI 原型（`UI.md`）快速验证设计问题。
-5. `mattpocock-research` 派发后台 agent 查证一手资料，并在仓库内沉淀带来源引用的 Markdown 笔记。
-6. `mattpocock-code-review` 针对任意 Git 基准并行运行 Standards（仓库规范 + Fowler 代码坏味道基线）与 Spec 双轴评审，自动探测仓库/CLI 追踪方式，不依赖 `setup-matt-pocock-skills`。
-7. `mattpocock-wizard` 基于 `template.sh` 生成交互式 bash 向导，引导人工完成只能手动执行的配置或切换步骤。
-8. `mattpocock-writing-for-agents` 总结给 agent 消费文档（`SKILL.md`、`AGENTS.md`、`CLAUDE.md`）的指针、信息层级、完成条件、引导词与精简原则。
+1. `mattpocock-codebase-design` 统一深模块设计词汇（`module`、`interface`、`depth`、`seam`、`adapter`）、写前 `/architect` 与边界纪律，附 `DEEPENING.md` 与 `DESIGN-IT-TWICE.md`。
+2. `mattpocock-writing-for-agents` 总结给 agent 消费文档（`SKILL.md`、`AGENTS.md`、`CLAUDE.md`）的指针、信息层级、完成条件、引导词与精简原则。
 
 此外，在不引入重复触发的前提下，向现有 skills 隔离式补充了三组精选参考：
 
@@ -1036,19 +959,8 @@ polish/
 │   └── references/           # L1-L5 爆炸半径证明阶梯与 grep 盲区清单
 ├── skills/google-stitch-frontend-taste-design/
 │   ├── SKILL.md              # 基于上下文的视觉方向工作流
-│   ├── references/           # 详细审美规则
+│   ├── references/           # 详细审美规则与定量检查基线
 │   └── assets/DESIGN.md      # 可移植设计契约模板
-├── skills/google-stitch-extract-frontend-design-system/
-│   ├── SKILL.md              # 只读源码的设计系统提取
-│   └── references/           # 框架指南 + 输出模板
-├── skills/google-stitch-frontend-brief-enhancer/
-│   ├── SKILL.md              # 模糊需求转实施 Brief
-│   └── references/           # UI 词汇 + Brief 模板
-├── skills/google-stitch-shadcn-ui/
-│   ├── SKILL.md              # shadcn/ui 实现工作流
-│   ├── references/           # 设置、目录、定制、迁移指南
-│   ├── examples/             # 完整表单组合示例
-│   └── scripts/              # 确定性设置检查器
 ├── skills/superpowers-using-git-worktrees/
 │   └── SKILL.md              # 隔离工作区设置流程
 ├── skills/superpowers-brainstorming/
@@ -1062,27 +974,8 @@ polish/
 │   └── SKILL.md              # red-green-refactor 工作流
 ├── skills/superpowers-writing-skills/
 │   └── SKILL.md              # 测试驱动的 skill 编写流程
-├── skills/mattpocock-domain-modeling/
-│   ├── SKILL.md              # 领域建模、GLOSSARY.md 与 ADR 流程
-│   └── agents/openai.yaml
 ├── skills/mattpocock-codebase-design/
-│   ├── SKILL.md              # 深模块词汇、深化与多方案对比
-│   └── agents/openai.yaml
-├── skills/mattpocock-grilling/
-│   ├── SKILL.md              # 设计树分轮拷问
-│   └── agents/openai.yaml
-├── skills/mattpocock-prototype/
-│   ├── SKILL.md              # 抛弃型逻辑/UI 原型验证
-│   └── agents/openai.yaml
-├── skills/mattpocock-research/
-│   ├── SKILL.md              # 后台一手资料调研
-│   └── agents/openai.yaml
-├── skills/mattpocock-code-review/
-│   ├── SKILL.md              # Standards + Spec 双轴并行评审
-│   └── agents/openai.yaml
-├── skills/mattpocock-wizard/
-│   ├── SKILL.md              # 人工步骤交互式 bash 向导生成
-│   ├── template.sh           # 可复用向导脚本库
+│   ├── SKILL.md              # 深模块词汇、/architect 纪律与深化指南
 │   └── agents/openai.yaml
 ├── skills/mattpocock-writing-for-agents/
 │   ├── SKILL.md              # 面向 agent 文档的写作参考

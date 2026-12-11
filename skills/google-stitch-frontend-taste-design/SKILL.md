@@ -1,6 +1,6 @@
 ---
 name: google-stitch-frontend-taste-design
-description: Use when creating or reviewing frontend visual direction against generic AI styling, weak hierarchy, incoherent color, or poor typography. For clarifying vague UI requests into a brief use google-stitch-frontend-brief-enhancer; for extracting tokens from source use google-stitch-extract-frontend-design-system; for shadcn/ui code use google-stitch-shadcn-ui.
+description: Use when creating or reviewing frontend visual direction and the interface risks generic AI styling, weak hierarchy, incoherent color, repetitive layouts, poor typography, or decorative motion without purpose.
 ---
 
 # Frontend Taste Design

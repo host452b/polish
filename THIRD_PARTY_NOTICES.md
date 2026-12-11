@@ -65,17 +65,14 @@ SOFTWARE.
 
 ## Google Stitch frontend skills
 
-The following skills are adapted from
+The following skill is adapted from
 [`google-labs-code/stitch-skills`](https://github.com/google-labs-code/stitch-skills)
 at commit `3f64079d75d025bc5890c73669f27c26a2d80b31`:
 
 - `google-stitch-frontend-taste-design`
-- `google-stitch-extract-frontend-design-system`
-- `google-stitch-frontend-brief-enhancer`
-- `google-stitch-shadcn-ui`
 
-The adaptations remove runtime dependencies on Google Stitch services and
-rename, restructure, and revise the source material for portable agent use.
+The adaptation removes runtime dependencies on Google Stitch services and
+renames, restructures, and revises the source material for portable agent use.
 
 Copyright 2026 Google LLC
 
@@ -163,13 +160,7 @@ The following skills and selective supplements are adapted from
 [`mattpocock/skills`](https://github.com/mattpocock/skills) at commit
 `d65391149dbb5fe76478e76fa8d5122b2aa5a70e`:
 
-- `mattpocock-domain-modeling` (`skills/engineering/domain-modeling`)
 - `mattpocock-codebase-design` (`skills/engineering/codebase-design`)
-- `mattpocock-grilling` (`skills/productivity/grilling`)
-- `mattpocock-prototype` (`skills/engineering/prototype`)
-- `mattpocock-research` (`skills/engineering/research`)
-- `mattpocock-code-review` (`skills/engineering/code-review`) — adapted to detect repository issue trackers without requiring `/setup-matt-pocock-skills`
-- `mattpocock-wizard` (`skills/engineering/wizard`)
 - `mattpocock-writing-for-agents` (`skills/productivity/writing-for-agents`)
 
 Selective cherry-picked supplements from the same commit:
