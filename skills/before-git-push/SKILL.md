@@ -4,8 +4,8 @@ description: >-
   Use when about to run git push, ship, or deploy changes to production, or
   when assessing a diff's blast radius before merge (上线前检查、爆炸半径评估、可以 push 了吗).
   Returns a diff-grounded PUSH or HOLD verdict. For cleaning AI code slop use
-  deslop-code; for standards/spec review use mattpocock-code-review; for
-  pre-claim command verification use superpowers-verification-before-completion.
+  deslop-code; for pre-claim command verification use
+  superpowers-verification-before-completion.
 metadata:
   language: bilingual
 ---

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate docs/assets/skill-routing-sankey.svg from the live 48-skill portfolio.
+"""Generate docs/assets/skill-routing-sankey.svg from the live 39-skill portfolio.
 
 Verifies exact 1-to-1 coverage against skills/*/SKILL.md on disk so the SVG
 diagram can never drift silently from the repository.
@@ -25,15 +25,12 @@ PORTFOLIO = [
         "border": "#BFDBFE",
         "clusters": [
             {
-                "title_en": "Ideation, Modeling & Architecture",
-                "title_zh": "构思、领域建模与架构设计",
-                "route_note": "grilling ↔ brainstorming ↔ codebase-design ↔ domain",
+                "title_en": "Design & Architecture",
+                "title_zh": "方案设计与深模块架构",
+                "route_note": "brainstorming ↔ codebase-design (/architect)",
                 "skills": [
-                    ("mattpocock-grilling", "设计树多轮拷问 / 思路压测", ""),
                     ("superpowers-brainstorming", "协作收敛 Spec 与实施计划", "UPG"),
                     ("mattpocock-codebase-design", "深模块接口 / /architect 边界纪律", "UPG"),
-                    ("mattpocock-domain-modeling", "领域术语 / GLOSSARY.md / ADR", ""),
-                    ("mattpocock-prototype", "抛弃型逻辑与 UI 原型验证", ""),
                 ],
             },
             {
@@ -43,17 +40,6 @@ PORTFOLIO = [
                 "skills": [
                     ("superpowers-test-driven-development", "红绿重构 / Seam 与垂直切片", ""),
                     ("superpowers-using-git-worktrees", "隔离 Git Worktree 工作区", ""),
-                ],
-            },
-            {
-                "title_en": "Frontend UI (Stitch)",
-                "title_zh": "前端界面设计到组件流水线",
-                "route_note": "brief ↔ taste ↔ extract ↔ shadcn/ui",
-                "skills": [
-                    ("google-stitch-frontend-brief-enhancer", "模糊 UI 需求转可执行 Brief", ""),
-                    ("google-stitch-extract-frontend-design-system", "源码只读提取 DESIGN.md", ""),
-                    ("google-stitch-frontend-taste-design", "前端视觉审美方向 / 去 AI 脸", ""),
-                    ("google-stitch-shadcn-ui", "shadcn/ui 主题与无障碍组件", ""),
                 ],
             },
         ],
@@ -77,12 +63,11 @@ PORTFOLIO = [
                 ],
             },
             {
-                "title_en": "Cleanup, Review & Release",
-                "title_zh": "清理、评审、验证与发布门禁",
-                "route_note": "deslop ↔ code-review ↔ verify ↔ before-git-push",
+                "title_en": "Cleanup, Verify & Release",
+                "title_zh": "清理、实跑验证与发布门禁",
+                "route_note": "deslop ↔ verify ↔ before-git-push",
                 "skills": [
                     ("deslop-code", "分支去噪 / 删废话注释与抑制项", "NEW"),
-                    ("mattpocock-code-review", "只读双轴评审（Standards + Spec）", ""),
                     ("superpowers-verification-before-completion", "宣称完成前强制实跑证据闸门", "UPG"),
                     ("before-git-push", "上线风控 / L1–L5 爆炸半径门禁", "UPG"),
                     ("git-commit-message", "GitLab / GitHub 规范提交信息", ""),
@@ -181,15 +166,14 @@ PORTFOLIO = [
             {
                 "title_en": "Standalone Utilities",
                 "title_zh": "绝对独立单点工具（0% 域重叠）",
-                "route_note": "file-singlify / chronicles / wizard / research",
+                "route_note": "taste-design · file-singlify · chronicles",
                 "color_override": "#475569",
                 "tint_override": "#F8FAFC",
                 "border_override": "#CBD5E1",
                 "skills": [
+                    ("google-stitch-frontend-taste-design", "前端视觉审美方向 / 去 AI 脸", ""),
                     ("file-singlify", "磁盘 / 目录重复文件扫描与单副本化", ""),
                     ("synthesizing-time-series-chronicles", "时间序列桑基图 / 活体编年史 PDF", ""),
-                    ("mattpocock-wizard", "人工手动配置 / 凭证交互式 Bash 向导", ""),
-                    ("mattpocock-research", "外部一手资料后台调研与笔记落盘", ""),
                 ],
             },
         ],
@@ -344,7 +328,7 @@ def render_svg() -> str:
     out: list[str] = []
     out.append(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
-        f'aria-label="polish v0.7.0 48-skill routing and domain ownership Sankey diagram">'
+        f'aria-label="polish 39-skill routing and domain ownership Sankey diagram">'
     )
     out.append(
         """  <defs>
@@ -377,10 +361,10 @@ def render_svg() -> str:
     out.append(f'  <rect x="0" y="0" width="{W}" height="88" fill="#F8FAFC" rx="12"/>')
     out.append(f'  <rect x="0" y="76" width="{W}" height="12" fill="#F8FAFC"/>')
     out.append(f'  <line x1="0" y1="88" x2="{W}" y2="88" stroke="#E2E8F0" stroke-width="1"/>')
-    out.append('  <text x="36" y="38" class="sans title">polish v0.7.0 — Skill Routing &amp; Domain Ownership Sankey</text>')
+    out.append('  <text x="36" y="38" class="sans title">polish — Skill Routing &amp; Domain Ownership Sankey</text>')
     out.append(
-        '  <text x="36" y="64" class="sans subtitle">'
-        '48 Skills 事务归属与路由流向全景：5 大意图域 → 11 个正交路由簇 → 48 个原子 Skill（每条流带严格按技能数质量守恒，1 技能 = 22 px）'
+        f'  <text x="36" y="64" class="sans subtitle">'
+        f'{total_skills} Skills 事务归属与路由流向全景：{total_domains} 大意图域 → {total_clusters} 个正交路由簇 → {total_skills} 个原子 Skill（每条流带严格按技能数质量守恒，1 技能 = 22 px）'
         '</text>'
     )
 
@@ -388,8 +372,8 @@ def render_svg() -> str:
     kpis = [
         ("TOTAL SKILLS", f"{total_skills}", "#EFF6FF", "#2563EB"),
         ("TOPOLOGY", f"{total_domains} → {total_clusters} → {total_skills}", "#F0FDFA", "#0D9488"),
-        ("2-WAY ROUTING", "35/35 (100%)", "#F5F3FF", "#7C3AED"),
-        ("AUDIT", "0 ERR · 48/48 Use when", "#FFFBEB", "#B45309"),
+        ("2-WAY ROUTING", "26/26 (100%)", "#F5F3FF", "#7C3AED"),
+        ("AUDIT", f"0 ERR · {total_skills}/{total_skills} Use when", "#FFFBEB", "#B45309"),
     ]
     kx = W - 36
     for lbl, val, bg, fg in reversed(kpis):
@@ -401,9 +385,9 @@ def render_svg() -> str:
         kx -= 12
 
     # Column headers
-    out.append(f'  <text x="{C1_CARD_X}" y="114" class="sans col-hdr">1. User Intent Super-Domains / 事务大类 (5)</text>')
-    out.append(f'  <text x="{C2_BAR_L_X}" y="114" class="sans col-hdr">2. Orthogonal Routing Clusters / 正交路由簇 (11)</text>')
-    out.append(f'  <text x="{C3_BAR_X}" y="114" class="sans col-hdr">3. Canonical Skills &amp; Owned Responsibilities / 48 个 Skill 与掌管事务</text>')
+    out.append(f'  <text x="{C1_CARD_X}" y="114" class="sans col-hdr">1. User Intent Super-Domains / 事务大类 ({total_domains})</text>')
+    out.append(f'  <text x="{C2_BAR_L_X}" y="114" class="sans col-hdr">2. Orthogonal Routing Clusters / 正交路由簇 ({total_clusters})</text>')
+    out.append(f'  <text x="{C3_BAR_X}" y="114" class="sans col-hdr">3. Canonical Skills &amp; Owned Responsibilities / {total_skills} 个 Skill 与掌管事务</text>')
 
     # Layer 1: Ribbons (render behind cards/bars)
     out.append('  <g id="ribbons">')
@@ -565,7 +549,7 @@ def render_svg() -> str:
 
     out.append(
         f'  <text x="{W - 36}" y="{fy}" text-anchor="end" class="sans footer">'
-        'Generated deterministically from skills/*/SKILL.md via scripts/generate_skill_routing_sankey.py · Flow conserved: 48 → 48 → 48'
+        f'Generated deterministically from skills/*/SKILL.md via scripts/generate_skill_routing_sankey.py · Flow conserved: {total_skills} → {total_skills} → {total_skills}'
         '</text>'
     )
 

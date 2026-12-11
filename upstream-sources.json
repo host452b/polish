@@ -11,53 +11,11 @@
       "synced_at": "2026-11-25",
       "entries": [
         {
-          "skill": "mattpocock-domain-modeling",
-          "local_path": "skills/mattpocock-domain-modeling",
-          "upstream_path": "skills/engineering/domain-modeling",
-          "mode": "adapted",
-          "notes": "Prefixed skill name and normalized agents/openai.yaml display_name to lowercase kebab-case."
-        },
-        {
           "skill": "mattpocock-codebase-design",
           "local_path": "skills/mattpocock-codebase-design",
           "upstream_path": "skills/engineering/codebase-design",
           "mode": "adapted",
           "notes": "Prefixed skill name and normalized agents/openai.yaml display_name to lowercase kebab-case."
-        },
-        {
-          "skill": "mattpocock-grilling",
-          "local_path": "skills/mattpocock-grilling",
-          "upstream_path": "skills/productivity/grilling",
-          "mode": "adapted",
-          "notes": "Prefixed skill name, normalized display_name, narrowed trigger vs superpowers-brainstorming, and added optional post-frontier spec handoff."
-        },
-        {
-          "skill": "mattpocock-prototype",
-          "local_path": "skills/mattpocock-prototype",
-          "upstream_path": "skills/engineering/prototype",
-          "mode": "adapted",
-          "notes": "Prefixed skill name and normalized agents/openai.yaml display_name to lowercase kebab-case."
-        },
-        {
-          "skill": "mattpocock-research",
-          "local_path": "skills/mattpocock-research",
-          "upstream_path": "skills/engineering/research",
-          "mode": "adapted",
-          "notes": "Prefixed skill name and normalized agents/openai.yaml display_name to lowercase kebab-case."
-        },
-        {
-          "skill": "mattpocock-code-review",
-          "local_path": "skills/mattpocock-code-review",
-          "upstream_path": "skills/engineering/code-review",
-          "mode": "adapted",
-          "notes": "Prefixed skill name, normalized display_name, and replaced hard /setup-matt-pocock-skills tracker dependency with portable repo/CLI detection."
-        },
-        {
-          "skill": "mattpocock-wizard",
-          "local_path": "skills/mattpocock-wizard",
-          "upstream_path": "skills/engineering/wizard",
-          "mode": "adapted",
-          "notes": "Prefixed skill name, normalized display_name, and updated template.sh header skill reference."
         },
         {
           "skill": "mattpocock-writing-for-agents",
@@ -124,7 +82,7 @@
           "local_path": "skills/superpowers-brainstorming",
           "upstream_path": "skills/brainstorming",
           "mode": "adapted",
-          "notes": "Separated trigger from mattpocock-grilling and incorporated codebase fact-lookup discipline."
+          "notes": "Incorporated codebase fact-lookup discipline and subtract-before-you-add/foundational checks."
         },
         {
           "skill": "superpowers-test-driven-development",
@@ -165,27 +123,6 @@
           "skill": "google-stitch-frontend-taste-design",
           "local_path": "skills/google-stitch-frontend-taste-design",
           "upstream_path": "plugins/stitch-utilities/skills/taste-design",
-          "mode": "adapted",
-          "notes": "Ported without runtime Stitch service dependencies."
-        },
-        {
-          "skill": "google-stitch-extract-frontend-design-system",
-          "local_path": "skills/google-stitch-extract-frontend-design-system",
-          "upstream_path": "plugins/stitch-design/skills/extract-design-md",
-          "mode": "adapted",
-          "notes": "Ported for source-only DESIGN.md extraction."
-        },
-        {
-          "skill": "google-stitch-frontend-brief-enhancer",
-          "local_path": "skills/google-stitch-frontend-brief-enhancer",
-          "upstream_path": "plugins/stitch-utilities/skills/enhance-prompt",
-          "mode": "adapted",
-          "notes": "Ported for bounded UI implementation briefs."
-        },
-        {
-          "skill": "google-stitch-shadcn-ui",
-          "local_path": "skills/google-stitch-shadcn-ui",
-          "upstream_path": "plugins/stitch-build/skills/shadcn-ui",
           "mode": "adapted",
           "notes": "Ported without runtime Stitch service dependencies."
         }
