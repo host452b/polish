@@ -1,4 +1,4 @@
 interface:
   display_name: "yc-rejection-simulator"
   short_description: "Simulate a YC rejection or challenge a business decision"
-  default_prompt: "用 $yc-rejection-simulator 评审这份方案。首句直指关键问题，根据原文给出模拟结论和一个能改变判断的测试。"
+  default_prompt: "用 $yc-rejection-simulator 评审这份方案。第一句就说你最怀疑什么。用中文写判断和语气，专名、术语和指标用英文。给一个能改变判断的测试。"

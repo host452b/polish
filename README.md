@@ -195,6 +195,8 @@ See [the skill](skills/consistent-term-translation-polish-guard/SKILL.md).
 
 Paste a startup idea, pitch, business plan, or YC application, or attach the document. The first sentence names the main flaw, evidence gap, or remaining risk. The independent simulation gives up to three objections and one test that could change the verdict. It does not predict admission.
 
+Chinese replies use short Chinese sentences for judgments and questions. They keep English names, technical terms, and precise metric labels.
+
 The reviewer focuses on one question that could change the decision. For an idea, it asks about a real incident. For a prototype, it compares the same task with the current workaround. For a live product, it examines what users actually do.
 
 - For a short review, try `Use $yc-rejection-simulator to critique this pitch.`
@@ -722,6 +724,8 @@ ln -s "$(pwd)/polish/skills/prompt-polish" ~/.config/devin/skills/prompt-polish
 ### `yc-rejection-simulator`
 
 直接粘贴创业想法、路演材料、商业计划或 YC 申请，也可以上传附件。独立模拟评审会在首句点明核心问题、证据缺口或最大风险，给出最多三条有据可查的质疑和一个能改变判断的测试。它不预测录取结果。
+
+中文回答用短句说清判断和感受。专名、术语和指标用英文。比如，“你给的是 p50 latency。我担心有些用户还得等很久。你测过 p95 latency 吗？”
 
 评审会选一个足以改变判断的问题追问。只有想法时，问最近发生的具体经历。有原型时，对比同一个任务用新旧办法怎么做。已有用户时，追问他们实际做了什么。
 
