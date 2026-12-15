@@ -1,5 +1,5 @@
 > Adapted from `hyperframes/references/format.md` in heygen-com/hyperframes at `b07954d2dac349ef13dd17a6084c40c128396a3d`.
-> These upstream excerpts retain their wording except for the documented local changes.
+> Local changes: prefixed media routing and removal of an unbundled motion-reference pointer.
 > Use the pinned CLI command in [heygen-hyperframes-cli](../../heygen-hyperframes-cli/SKILL.md) for all CLI examples.
 
 # Composition format
@@ -82,7 +82,7 @@ The detail behind the contract in `SKILL.md`. Full references: `npx hyperframes 
 | `data-track-kind`                              | `graphics` or `captions` on scene hosts (video and audio come from the tag)                         |
 | `data-composition-src`, `data-variable-values` | Mount a scene file; per-mount variable values (a JSON object)                                       |
 | `data-media-start`                             | Offset into the source media (a trim)                                                               |
-| `data-playback-rate`                           | Constant speed, 0.1–10; speech 0.85–1.15 (`motion.md`)                                              |
+| `data-playback-rate`                           | Constant speed, 0.1–10; speech 0.85–1.15                                              |
 | `data-has-audio="true"`                        | A `<video>` keeps its own sound; a timed `<video>` with neither this nor `muted` fails lint         |
 | `data-volume`, `data-fade-in`, `data-fade-out` | Gain (1 = 0 dB, up to 3.98 = +12 dB) and edge fades; envelopes use `data-automation` (`$heygen-media-use`) |
 | `data-link`, `data-sync-origin`                | A video and audio edited as one (see Linked clips)                                                  |

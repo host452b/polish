@@ -1,5 +1,5 @@
 > Adapted from `hyperframes/references/runtimes.md` in heygen-com/hyperframes at `b07954d2dac349ef13dd17a6084c40c128396a3d`.
-> These upstream excerpts retain their wording except for the documented local changes.
+> Local change: remove pointers to unbundled film and path-tracing references.
 > Use the pinned CLI command in [heygen-hyperframes-cli](../../heygen-hyperframes-cli/SKILL.md) for all CLI examples.
 
 # Animation runtimes
@@ -29,7 +29,7 @@ HyperFrames seeks each frame on its own, so motion must be a function of time, n
 
 A WAAPI animation already running when the runtime finds it is anchored at composition 0, and a `currentTime` set on it before then is not kept. Start it later with `delay`; a paused animation keeps the `currentTime` you set.
 
-Charts and map overlays: drive them from a GSAP tween's `onUpdate`, not the library's own transitions. A real place is shown on baked imagery, not drawn (`film.md` "Maps and real places"). Heavy setup (big meshes, shader compiles) registers a `window.__hf.buildReady["<key>"]` promise. Setup awaits library promises such as `renderer.compileAsync(...)`, never `requestAnimationFrame`, the clock, its own timers or `scheduler.yield()` (`path-tracing.md`).
+Charts and map overlays: drive them from a GSAP tween's `onUpdate`, not the library's own transitions. A real place is shown on baked imagery, not drawn. Heavy setup (big meshes, shader compiles) registers a `window.__hf.buildReady["<key>"]` promise. Setup awaits library promises such as `renderer.compileAsync(...)`, never `requestAnimationFrame`, the clock, its own timers or `scheduler.yield()`.
 
 For lottie-web, load the light build by default; a captured or downloaded animation is never played with expressions running. When layer effects are needed, load the full build and pass `rendererSettings: { runExpressions: false }`.
 

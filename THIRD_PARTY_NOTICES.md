@@ -318,3 +318,14 @@ It omits the upstream plugin launcher, telemetry instructions, automatic skill i
 at `19f67eb4da5a6f66466f2f57baf01909d137241f` under MIT. The skill includes the upstream copyright and license in its LICENSE file.
 Local changes add a source prefix and a timestamp-first narration workflow.
 See its PROVENANCE.md for details.
+
+## beltsh AI video generation
+
+`beltsh-ai-video-generation` adapts
+[beltsh/superpowers](https://github.com/beltsh/superpowers/tree/ca81c95c6d8ec8cf99ba5114a38b89090bcf75f9/tools/video/ai-video-generation)
+at `ca81c95c6d8ec8cf99ba5114a38b89090bcf75f9`. The upstream README and plugin metadata declare MIT.
+The source snapshot has no standalone LICENSE or copyright notice.
+The local LICENSE retains the declared MIT terms without an invented copyright attribution.
+The upstream plugin identifies inference.sh as author and links to `inference-sh/skills`.
+Local changes add the source prefix, separate model examples, and preserve existing teacher narration.
+The port omits automatic skill installation and the broad Bash permission field.

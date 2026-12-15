@@ -12,6 +12,7 @@ Each skill uses one lowercase kebab-case name for its directory, `SKILL.md` fron
 
 Currently included:
 
+- `beltsh-ai-video-generation` - generates optional video clips through inference.sh models and the belt CLI.
 - `heygen-hyperframes` - adapts HeyGen's deterministic HTML composition contract.
 - `heygen-hyperframes-cli` - checks, previews, renders, and diagnoses HyperFrames projects.
 - `heygen-media-use` - places existing media and mixes audio without generating teacher narration.
@@ -152,7 +153,8 @@ Use plugin install when you want the whole collection as it grows. Use manual sy
 ### Narrated English video production
 
 The `heygen-` and `elevenlabs-` prefixes identify the upstream sources.
-The four external skills are selective adaptations from two repositories.
+The core four external skills are selective adaptations from two repositories.
+`beltsh-ai-video-generation` adds optional cloud video generation from a third repository.
 `english-course-director` supplies the local teaching rules.
 
 | Task | Skill |
@@ -162,14 +164,24 @@ The four external skills are selective adaptations from two repositories.
 | Existing assets, mixing, and ducking | `heygen-media-use` |
 | Narration and actual audio alignment | `elevenlabs-text-to-speech` |
 | Teaching decisions and acceptance gates | `english-course-director` |
+| Optional cloud video generation | `beltsh-ai-video-generation` |
 
 Invoke `$english-course-director` to produce a lesson from textbook images.
 Use `/polish:english-course-director` in Claude Code.
-Install the five skills together when using individual skill installation:
+Install the five core skills together when using individual skill installation:
 
 ```bash
 npx skills add host452b/polish --skill heygen-hyperframes --skill heygen-hyperframes-cli --skill heygen-media-use --skill elevenlabs-text-to-speech --skill english-course-director
 ```
+
+Add the optional generator when the task requires generated footage:
+
+```bash
+npx skills add host452b/polish --skill beltsh-ai-video-generation
+```
+
+The generator requires the belt CLI, inference.sh authentication, and an authorized generation budget.
+It does not replace HyperFrames rendering or ElevenLabs teacher narration.
 
 The CLI skill pins HyperFrames independently from the polish plugin version.
 Local rendering needs Node.js 22.19+, FFmpeg, and FFprobe.
@@ -584,6 +596,7 @@ When adding skills, keep each skill name stable under `skills/<skill-name>/`. Th
 
 当前包含：
 
+- `beltsh-ai-video-generation` - 通过 inference.sh 的 belt CLI 按需生成视频素材，不替换课程旁白或教材原图。
 - `heygen-hyperframes` - 移植 HeyGen 的 HTML 场景与确定性渲染契约。
 - `heygen-hyperframes-cli` - HyperFrames 检查、预览、渲染与故障恢复。
 - `heygen-media-use` - 复用已有素材与混音，不生成或替换教师旁白。
@@ -724,6 +737,7 @@ ln -s "$(pwd)/polish/skills/prompt-polish" ~/.config/devin/skills/prompt-polish
 ### 英语教学视频制作
 
 `heygen-` 与 `elevenlabs-` 前缀表明来源。首版移植两个上游仓库中的四个外部 Skill，另加本地业务 Skill `english-course-director`。
+可选的 `beltsh-ai-video-generation` 来自第三个仓库 `beltsh/superpowers`，负责云端素材生成。
 
 | 职责 | Skill |
 | --- | --- |
@@ -732,9 +746,11 @@ ln -s "$(pwd)/polish/skills/prompt-polish" ~/.config/devin/skills/prompt-polish
 | 已有素材、混音与音量闪避 | `heygen-media-use` |
 | 旁白生成及实际音频对齐 | `elevenlabs-text-to-speech` |
 | 教学规则与三项验收 | `english-course-director` |
+| 按需云端视频生成 | `beltsh-ai-video-generation` |
 
 使用 `$english-course-director` 从教材图片制作课程；Claude Code 使用 `/polish:english-course-director`。
-按单个 Skill 安装时，需同时安装上表五项；完整插件已包含这五项。
+按单个 Skill 安装时，需同时安装五个核心项；`beltsh-ai-video-generation` 按需追加。完整插件包含这六项。
+可选生成器需要 belt CLI、inference.sh 登录和已授权的生成预算，不替换本地渲染或教师旁白。
 HyperFrames CLI 独立固定版本，本地渲染要求 Node.js 22.19+、FFmpeg 和 FFprobe。
 ElevenLabs 合成需要已有授权的 API Key、音色与预算。
 时间轴流程使用带时间戳接口，普通音频合成示例不会自动返回对齐数据。

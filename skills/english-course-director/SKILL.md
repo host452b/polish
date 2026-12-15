@@ -26,6 +26,10 @@ Read [pronunciation](references/pronunciation.md) when spoken forms are ambiguou
 - Use the actual narration alignment as the master clock.
 - Preserve editable scene sources and original assets.
 
+Use [beltsh-ai-video-generation](../beltsh-ai-video-generation/SKILL.md) only when the lesson requires generated footage.
+If that optional skill is unavailable, report the missing capability when generated footage is necessary.
+Keep textbook illustrations and teacher narration under the production rules above.
+
 Use supplied samples as the visual benchmark.
 Read [visual identity](references/visual-identity.md) when establishing the course style.
 For a longer lesson, validate a representative 15–30 second segment before expanding the remaining scenes.

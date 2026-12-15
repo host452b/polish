@@ -8,6 +8,7 @@ Paths are relative to the indicated GitHub repository at its original adaptation
 
 | Local skill | Original repository | Skill directory |
 | --- | --- | --- |
+| `beltsh-ai-video-generation` | `beltsh/superpowers` | `tools/video/ai-video-generation` |
 | `heygen-hyperframes` | `heygen-com/hyperframes` | `skills/hyperframes` |
 | `heygen-hyperframes-cli` | `heygen-com/hyperframes` | `skills/hyperframes-cli` |
 | `heygen-media-use` | `heygen-com/hyperframes` | `skills/media-use` |
@@ -90,3 +91,7 @@ The initial baselines are the commits in the third-party notices.
 - **2026-12-15:** Added `heygen-hyperframes`, `heygen-hyperframes-cli`, `heygen-media-use`, and `elevenlabs-text-to-speech`. See `upstream-sources.json` for source SHAs. These selective adaptations retain the composition, CLI-checking, mixing, and synthesis references listed in each PROVENANCE.md. Preserve local prefixes, sibling links, the independent CLI pin, narration ownership, and timestamp-first timing during updates. Do not restore upstream telemetry, automatic installation, or paid generation routing. `english-course-director` is a local skill and has no upstream mapping.
 
   Verification: 44 skills passed `quick_validate.py`. Five JSON manifests parsed. Naming and 42 local links passed checks. New local rules passed STE lint. HyperFrames 0.10.45 completed init, doctor, browser check, and a two-second render under temporary Node 22.19. FFprobe confirmed H.264/AAC at 640×360 and 30 fps. FFmpeg decoded the MP4 without errors. The documented `validate_plugin.py` is absent on this machine. Manifest paths and versions passed direct checks instead. ElevenLabs synthesis was not called.
+
+- **2026-12-15 (`beltsh/superpowers` @ `ca81c95c6d8ec8cf99ba5114a38b89090bcf75f9`):** Added `beltsh-ai-video-generation` with model examples and source attribution. Preserve optional cloud generation, live schema checks, existing narration, and local rendering boundaries during updates. Review fixes also remove automatic onboarding from the ElevenLabs installation reference.
+
+  Verification: 45 skills passed `quick_validate.py`. Five JSON manifests and 50 local links passed checks. New local rules passed STE lint. belt 1.30.15 help confirmed app discovery, schema inspection, generation, task status, and download commands. No authentication or paid generation was attempted. Review also removed three unbundled reference pointers and corrected the doctor Node.js requirement. The documented plugin validator remains unavailable.

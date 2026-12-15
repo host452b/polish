@@ -15,3 +15,5 @@
 
 - `references/doctor-browser.md`
 - `references/lint-validate-inspect.md`
+
+Review aligned the doctor reference with the CLI requirement of Node.js 22.19 or later.

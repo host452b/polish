@@ -16,3 +16,5 @@
 - `references/streaming.md`
 - `references/upstream-tts.md`
 - `references/voice-settings.md`
+
+The installation reference also replaces automatic onboarding with existing credentials or user setup.

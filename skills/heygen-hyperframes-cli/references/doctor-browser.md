@@ -1,5 +1,5 @@
 > Adapted from `hyperframes-cli/references/doctor-browser.md` in heygen-com/hyperframes at `b07954d2dac349ef13dd17a6084c40c128396a3d`.
-> These upstream excerpts retain their wording except for the documented local changes.
+> Local change: align the Node.js requirement with the pinned CLI requirement of 22.19 or later.
 > Use the pinned CLI command in [heygen-hyperframes-cli](../../heygen-hyperframes-cli/SKILL.md) for all CLI examples.
 
 # doctor, browser
@@ -16,7 +16,7 @@ npx hyperframes doctor --json     # CI / agent output (always exit 0; gate on pa
 Runs independent checks and reports each as ok/warn/fail:
 
 - **Version** — installed CLI vs latest on npm (hints upgrade when stale)
-- **Node.js** — ≥ 22 required
+- **Node.js** — ≥ 22.19 required
 - **CPU**, **Memory**, **Disk** — host resources
 - **Environment** — env vars that affect the renderer
 - **FFmpeg** / **FFprobe** — found, version, codecs

@@ -1,5 +1,5 @@
 > Upstream reference excerpt from elevenlabs/skills at `19f67eb4da5a6f66466f2f57baf01909d137241f`.
-> Local change: the unavailable setup-api-key skill pointer uses provider documentation.
+> Local changes: use existing credentials and replace automatic onboarding with user setup.
 
 # Installation
 
@@ -106,12 +106,10 @@ elevenlabs text-to-speech convert --voice-id JBFqnCBsd6RMkjVDRZzb \
 
 ## Getting an API Key
 
-Run `npx -y @elevenlabs/cli@latest onboard init` from the app's folder and follow what it prints: it signs the user in and stores a key for the project. For an existing key that stopped working or was issued by an administrator, consult the ElevenLabs API key documentation. To do it by hand instead:
-
-1. Sign up at [elevenlabs.io](https://elevenlabs.io)
-2. Go to [API Keys](https://elevenlabs.io/app/settings/api-keys)
-3. Click **Create API Key**
-4. Copy and store securely
+Use an existing project credential through `ELEVENLABS_API_KEY`.
+If it is unavailable, ask the user to complete provider setup.
+The user can manage credentials at [API Keys](https://elevenlabs.io/app/settings/api-keys).
+Do not run account onboarding or create keys automatically.
 
 ## Environment Variables
 

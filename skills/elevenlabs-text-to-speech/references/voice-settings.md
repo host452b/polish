@@ -1,5 +1,4 @@
 > Upstream reference excerpt from elevenlabs/skills at `19f67eb4da5a6f66466f2f57baf01909d137241f`.
-> Local change: the unavailable setup-api-key skill pointer uses provider documentation.
 
 # Voice Settings
 

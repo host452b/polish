@@ -1,0 +1,3 @@
+interface:
+  display_name: "beltsh-ai-video-generation"
+  short_description: "Generate video clips through the inference.sh belt CLI"

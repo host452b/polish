@@ -435,6 +435,23 @@
           "notes": "Selective port with source prefix. See local PROVENANCE.md for retained resources and intentional changes."
         }
       ]
+    },
+    {
+      "id": "beltsh-superpowers",
+      "repo": "beltsh/superpowers",
+      "url": "https://github.com/beltsh/superpowers",
+      "license": "MIT",
+      "commit": "ca81c95c6d8ec8cf99ba5114a38b89090bcf75f9",
+      "synced_at": "2026-12-15",
+      "entries": [
+        {
+          "skill": "beltsh-ai-video-generation",
+          "local_path": "skills/beltsh-ai-video-generation",
+          "upstream_path": "tools/video/ai-video-generation",
+          "mode": "adapted",
+          "notes": "Source-prefixed port with model examples. MIT declared in upstream README and plugin metadata; no standalone license file. See PROVENANCE.md."
+        }
+      ]
     }
   ]
 }

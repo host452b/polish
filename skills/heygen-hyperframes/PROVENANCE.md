@@ -15,3 +15,5 @@
 
 - `references/format.md`
 - `references/runtimes.md`
+
+Review removed dangling pointers to unbundled motion, film, and path-tracing references.
