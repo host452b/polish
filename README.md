@@ -193,13 +193,16 @@ See [the skill](skills/consistent-term-translation-polish-guard/SKILL.md).
 
 ### `yc-rejection-simulator`
 
-Submit a startup idea, pitch, business plan, or YC application for a sharp independent simulation. The skill distinguishes `explicit`, `inference`, and `missing` evidence bases, selects `reject`, `insufficient_evidence`, or `continue`, and gives at most three grounded objections plus one concrete validation test. New evidence can weaken or withdraw earlier objections. It does not represent YC or predict admission outcomes.
+Paste a startup idea, pitch, business plan, or YC application, or attach the document. The first sentence names the main flaw, evidence gap, or remaining risk. The independent simulation gives up to three objections and one test that could change the verdict. It does not predict admission.
 
-The self-contained skill uses Chinese action instructions and English professional concepts, criteria, and output fields. It runs in one response without external services or agent orchestration.
+The reviewer focuses on one question that could change the decision. For an idea, it asks about a real incident. For a prototype, it compares the same task with the current workaround. For a live product, it examines what users actually do.
 
-Example: `Use $yc-rejection-simulator to critique this startup application. Be sharp, ground every objection in the material, and identify one test that would change the verdict.` In Claude Code, invoke `/polish:yc-rejection-simulator`.
+- For a short review, try `Use $yc-rejection-simulator to critique this pitch.`
+- Ask to `show the evidence` for the strongest case, each objection, and what could change the verdict.
+- Add `include scores` for separate Problem and Solution scores on a 0–100 scale.
+- Ask for `draw the unicorn vision` to replace the review with three acts about initial adoption, expansion, and scale.
 
-Additional trigger: use it as a sharp devil's-advocate sounding board for product ideas, product loops, market/buyer assumptions, business models, and non-code strategic decisions when you want help poking holes in the logic. Unfamiliar codebase idioms and engineering/architecture blind spots belong to `find-blind-spots`.
+In Claude Code, use `/polish:yc-rejection-simulator`. The skill also critiques product loops, market assumptions, and non-code decisions. Use `find-blind-spots` for engineering or architecture questions.
 
 See [the skill](skills/yc-rejection-simulator/SKILL.md).
 
@@ -718,13 +721,16 @@ ln -s "$(pwd)/polish/skills/prompt-polish" ~/.config/devin/skills/prompt-polish
 
 ### `yc-rejection-simulator`
 
-提交 startup idea、pitch、business plan 或 YC application，即可获得尖锐的 independent simulation。区分 `explicit`、`inference`、`missing` 三种 evidence basis，选择 `reject`、`insufficient_evidence` 或 `continue`，给出最多三个有依据的 objections 和一个具体 validation test。补充证据后会减弱或撤回原质疑；不代表 YC，也不预测录取结果。
+直接粘贴创业想法、路演材料、商业计划或 YC 申请，也可以上传附件。独立模拟评审会在首句点明核心问题、证据缺口或最大风险，给出最多三条有据可查的质疑和一个能改变判断的测试。它不预测录取结果。
 
-操作指引用中文，professional concepts、review criteria 和 output fields 使用英文。主流程集中在一个 `SKILL.md`，一次 response 完成，无需外部服务或多个 agents。
+评审会选一个足以改变判断的问题追问。只有想法时，问最近发生的具体经历。有原型时，对比同一个任务用新旧办法怎么做。已有用户时，追问他们实际做了什么。
 
-示例：`使用 $yc-rejection-simulator 评审这份 startup application，反馈要尖锐，每条 objection 都要对应材料，并给出一个能改变 verdict 的 validation test。` Claude Code 中使用 `/polish:yc-rejection-simulator`。
+- `用 $yc-rejection-simulator 挑一下这份方案的毛病。` 默认得到精简短评。
+- 加上 `展开依据`，查看最强成立理由、逐条质疑的证据和能推翻质疑的结果。
+- 加上 `带评分`，文末会分别给出 Problem 和 Solution 两项评分（0–100）及依据。
+- 指定 `反向推演`，则跳过拒信，用三幕写出从窄切口到意外扩张、再到规模化的可能路径。
 
-额外触发：当用户想对自己的产品想法、产品逻辑闭环、市场/用户假设、商业方案或非代码决策挑刺、反省（需要尖锐反方边界人协助补齐闭环）时也可使用；陌生技术领域的代码习惯、框架潜规则与工程架构盲区则交由 `find-blind-spots`。
+Claude Code 中使用 `/polish:yc-rejection-simulator`。也可用它审视产品闭环、市场假设与非代码决策。工程和架构盲区交给 `find-blind-spots`。
 
 见 [skill 正文](skills/yc-rejection-simulator/SKILL.md)。
 
