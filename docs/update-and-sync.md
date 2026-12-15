@@ -8,6 +8,11 @@ Paths are relative to the indicated GitHub repository at its original adaptation
 
 | Local skill | Original repository | Skill directory |
 | --- | --- | --- |
+| `beltsh-ai-video-generation` | `beltsh/superpowers` | `tools/video/ai-video-generation` |
+| `heygen-hyperframes` | `heygen-com/hyperframes` | `skills/hyperframes` |
+| `heygen-hyperframes-cli` | `heygen-com/hyperframes` | `skills/hyperframes-cli` |
+| `heygen-media-use` | `heygen-com/hyperframes` | `skills/media-use` |
+| `elevenlabs-text-to-speech` | `elevenlabs/skills` | `text-to-speech` |
 | `prompt-polish` | `cursor/plugins` | `pstack/skills/sharpen` |
 | `superpowers-brainstorming` | `obra/superpowers` | `skills/brainstorming` |
 | `superpowers-systematic-debugging` | `obra/superpowers` | `skills/systematic-debugging` |
@@ -82,3 +87,11 @@ Exercise the changed behavior and run the repository checks in [AGENTS.md](../AG
 The initial baselines are the commits in the third-party notices.
 
 - **2026-12-10 (`cursor/plugins` @ `86f7cdeff476dad1196e2edc7137488e68b97788`):** Added six portable skills (`deslop-code`, `unslop-writing`, `session-ketchup`, `metric-hillclimb`, `parallel-swarm`, `codebase-onboarding`) and eight selective supplements across `model-council` (Track D `arena`), `before-git-push` (full `blast-radius` proof ladder & grep blind spots), `designing-agent-tools-mcp` (`cli-for-agents` + verification control-CLI guide), `mattpocock-codebase-design` (`/architect` + design principles), `superpowers-brainstorming` (`subtract-before-you-add` + `foundational-thinking`), `superpowers-systematic-debugging` (`fix-root-causes` + `defense-in-depth` scope note), `superpowers-verification-before-completion` (`prove-it-works`), and `i-have-adhd-actionable-output` (`/bro`). Verified with JSON tool checks, `quick_validate.py` (48/48), `validate_superpowers_port.py`, `validate_google_stitch_port.py`, `audit_skills.py`, `model-council` unit tests (8/8), and `git diff --check` (`validate_plugin.py` not present on this machine).
+
+- **2026-12-15:** Added `heygen-hyperframes`, `heygen-hyperframes-cli`, `heygen-media-use`, and `elevenlabs-text-to-speech`. See `upstream-sources.json` for source SHAs. These selective adaptations retain the composition, CLI-checking, mixing, and synthesis references listed in each PROVENANCE.md. Preserve local prefixes, sibling links, the independent CLI pin, narration ownership, and timestamp-first timing during updates. Do not restore upstream telemetry, automatic installation, or paid generation routing. `english-course-director` is a local skill and has no upstream mapping.
+
+  Verification: 44 skills passed `quick_validate.py`. Five JSON manifests parsed. Naming and 42 local links passed checks. New local rules passed STE lint. HyperFrames 0.10.45 completed init, doctor, browser check, and a two-second render under temporary Node 22.19. FFprobe confirmed H.264/AAC at 640×360 and 30 fps. FFmpeg decoded the MP4 without errors. The documented `validate_plugin.py` is absent on this machine. Manifest paths and versions passed direct checks instead. ElevenLabs synthesis was not called.
+
+- **2026-12-15 (`beltsh/superpowers` @ `ca81c95c6d8ec8cf99ba5114a38b89090bcf75f9`):** Added `beltsh-ai-video-generation` with model examples and source attribution. Preserve optional cloud generation, live schema checks, existing narration, and local rendering boundaries during updates. Review fixes also remove automatic onboarding from the ElevenLabs installation reference.
+
+  Verification: 45 skills passed `quick_validate.py`. Five JSON manifests and 50 local links passed checks. New local rules passed STE lint. belt 1.30.15 help confirmed app discovery, schema inspection, generation, task status, and download commands. No authentication or paid generation was attempted. Review also removed three unbundled reference pointers and corrected the doctor Node.js requirement. The documented plugin validator remains unavailable.

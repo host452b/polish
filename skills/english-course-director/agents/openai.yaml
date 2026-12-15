@@ -1,0 +1,3 @@
+interface:
+  display_name: "english-course-director"
+  short_description: "Produce English lessons from textbook images"

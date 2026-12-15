@@ -301,3 +301,31 @@ a copy of the License at `http://www.apache.org/licenses/LICENSE-2.0`.
 Unless required by applicable law or agreed to in writing, software distributed
 under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
 CONDITIONS OF ANY KIND, either express or implied.
+
+## HeyGen HyperFrames
+
+`heygen-hyperframes`, `heygen-hyperframes-cli`, and `heygen-media-use` selectively adapt
+[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/b07954d2dac349ef13dd17a6084c40c128396a3d)
+at `b07954d2dac349ef13dd17a6084c40c128396a3d`. Each skill includes the upstream Apache-2.0 license.
+Local PROVENANCE.md files identify selected directories and changes.
+The port retains composition, CLI checking, and mixing contracts.
+It omits the upstream plugin launcher, telemetry instructions, automatic skill installation, and paid media generation.
+
+## ElevenLabs text to speech
+
+`elevenlabs-text-to-speech` adapts
+[elevenlabs/skills](https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/text-to-speech)
+at `19f67eb4da5a6f66466f2f57baf01909d137241f` under MIT. The skill includes the upstream copyright and license in its LICENSE file.
+Local changes add a source prefix and a timestamp-first narration workflow.
+See its PROVENANCE.md for details.
+
+## beltsh AI video generation
+
+`beltsh-ai-video-generation` adapts
+[beltsh/superpowers](https://github.com/beltsh/superpowers/tree/ca81c95c6d8ec8cf99ba5114a38b89090bcf75f9/tools/video/ai-video-generation)
+at `ca81c95c6d8ec8cf99ba5114a38b89090bcf75f9`. The upstream README and plugin metadata declare MIT.
+The source snapshot has no standalone LICENSE or copyright notice.
+The local LICENSE retains the declared MIT terms without an invented copyright attribution.
+The upstream plugin identifies inference.sh as author and links to `inference-sh/skills`.
+Local changes add the source prefix, separate model examples, and preserve existing teacher narration.
+The port omits automatic skill installation and the broad Bash permission field.
