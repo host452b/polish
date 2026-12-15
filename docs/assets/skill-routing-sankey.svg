@@ -1,427 +1,558 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1820 1562" width="1820" height="1562" role="img" aria-label="polish 45-entry routing and domain ownership Sankey diagram">
-  <defs>
-    <style>
-      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
-      .title { font-size: 24px; font-weight: 700; fill: #0F172A; letter-spacing: -0.3px; }
-      .subtitle { font-size: 13px; fill: #475569; }
-      .col-hdr { font-size: 11.5px; font-weight: 700; fill: #64748B; letter-spacing: 0.7px; text-transform: uppercase; }
-      .dom-en { font-size: 14px; font-weight: 700; fill: #0F172A; }
-      .dom-zh { font-size: 12px; fill: #475569; }
-      .cl-en { font-size: 13px; font-weight: 700; fill: #0F172A; }
-      .cl-zh { font-size: 11.5px; fill: #334155; }
-      .cl-route { font-size: 10px; fill: #64748B; }
-      .sk-name { font-size: 12.2px; font-weight: 600; fill: #0F172A; }
-      .sk-role { font-size: 11.8px; fill: #475569; }
-      .pill-txt { font-size: 10.5px; font-weight: 700; }
-      .kpi-lbl { font-size: 11px; fill: #64748B; font-weight: 600; }
-      .kpi-val { font-size: 12.5px; fill: #0F172A; font-weight: 700; }
-      .footer { font-size: 11px; fill: #64748B; }
-    </style>
-  </defs>
-  <rect x="0" y="0" width="1820" height="1562" fill="#FFFFFF" rx="12"/>
-  <rect x="0.5" y="0.5" width="1819" height="1561" fill="none" stroke="#E2E8F0" stroke-width="1" rx="12"/>
-  <rect x="0" y="0" width="1820" height="88" fill="#F8FAFC" rx="12"/>
-  <rect x="0" y="76" width="1820" height="12" fill="#F8FAFC"/>
-  <line x1="0" y1="88" x2="1820" y2="88" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="36" y="38" class="sans title">polish — Skill Routing &amp; Domain Ownership Sankey</text>
-  <text x="36" y="64" class="sans subtitle">5 个领域 → 11 个任务组 → 45 个入口。标记显示 Codex 调用策略。</text>
-  <rect x="1618" y="20" width="166" height="48" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-opacity="0.25"/>
-  <text x="1630" y="38" class="sans kpi-lbl" fill="#B45309">LEGACY</text>
-  <text x="1630" y="57" class="sans kpi-val">4</text>
-  <rect x="1440" y="20" width="166" height="48" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-opacity="0.25"/>
-  <text x="1452" y="38" class="sans kpi-lbl" fill="#7C3AED">ON DEMAND</text>
-  <text x="1452" y="57" class="sans kpi-val">4</text>
-  <rect x="1262" y="20" width="166" height="48" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-opacity="0.25"/>
-  <text x="1274" y="38" class="sans kpi-lbl" fill="#0D9488">IMPLICIT</text>
-  <text x="1274" y="57" class="sans kpi-val">37</text>
-  <rect x="1084" y="20" width="166" height="48" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-opacity="0.25"/>
-  <text x="1096" y="38" class="sans kpi-lbl" fill="#2563EB">TOTAL SKILLS</text>
-  <text x="1096" y="57" class="sans kpi-val">45</text>
-  <text x="36" y="114" class="sans col-hdr">1. User Intent Super-Domains / 事务大类 (5)</text>
-  <text x="468" y="114" class="sans col-hdr">2. Task Groups / 任务组 (11)</text>
-  <text x="1020" y="114" class="sans col-hdr">3. Skill Entries &amp; Responsibilities / 45 个 Skill 与掌管事务</text>
-  <g id="ribbons">
-    <path d="M 296.0,149.0 C 382.0,149.0 382.0,138.5 468.0,138.5 L 468.0,182.5 C 382.0,182.5 382.0,193.0 296.0,193.0 Z" fill="#2563EB" fill-opacity="0.20" stroke="#2563EB" stroke-opacity="0.32" stroke-width="0.6"/>
-    <path d="M 862.0,138.5 C 941.0,138.5 941.0,136.0 1020.0,136.0 L 1020.0,158.0 C 941.0,158.0 941.0,160.5 862.0,160.5 Z" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,160.5 C 941.0,160.5 941.0,163.0 1020.0,163.0 L 1020.0,185.0 C 941.0,185.0 941.0,182.5 862.0,182.5 Z" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 296.0,193.0 C 382.0,193.0 382.0,203.5 468.0,203.5 L 468.0,247.5 C 382.0,247.5 382.0,237.0 296.0,237.0 Z" fill="#2563EB" fill-opacity="0.20" stroke="#2563EB" stroke-opacity="0.32" stroke-width="0.6"/>
-    <path d="M 862.0,203.5 C 941.0,203.5 941.0,201.0 1020.0,201.0 L 1020.0,223.0 C 941.0,223.0 941.0,225.5 862.0,225.5 Z" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,225.5 C 941.0,225.5 941.0,228.0 1020.0,228.0 L 1020.0,250.0 C 941.0,250.0 941.0,247.5 862.0,247.5 Z" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 296.0,305.0 C 382.0,305.0 382.0,279.0 468.0,279.0 L 468.0,345.0 C 382.0,345.0 382.0,371.0 296.0,371.0 Z" fill="#0D9488" fill-opacity="0.20" stroke="#0D9488" stroke-opacity="0.32" stroke-width="0.6"/>
-    <path d="M 862.0,279.0 C 941.0,279.0 941.0,274.0 1020.0,274.0 L 1020.0,296.0 C 941.0,296.0 941.0,301.0 862.0,301.0 Z" fill="#0D9488" fill-opacity="0.16" stroke="#0D9488" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,301.0 C 941.0,301.0 941.0,301.0 1020.0,301.0 L 1020.0,323.0 C 941.0,323.0 941.0,323.0 862.0,323.0 Z" fill="#0D9488" fill-opacity="0.16" stroke="#0D9488" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,323.0 C 941.0,323.0 941.0,328.0 1020.0,328.0 L 1020.0,350.0 C 941.0,350.0 941.0,345.0 862.0,345.0 Z" fill="#0D9488" fill-opacity="0.16" stroke="#0D9488" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 296.0,371.0 C 382.0,371.0 382.0,373.5 468.0,373.5 L 468.0,461.5 C 382.0,461.5 382.0,459.0 296.0,459.0 Z" fill="#0D9488" fill-opacity="0.20" stroke="#0D9488" stroke-opacity="0.32" stroke-width="0.6"/>
-    <path d="M 862.0,373.5 C 941.0,373.5 941.0,366.0 1020.0,366.0 L 1020.0,388.0 C 941.0,388.0 941.0,395.5 862.0,395.5 Z" fill="#0D9488" fill-opacity="0.16" stroke="#0D9488" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,395.5 C 941.0,395.5 941.0,393.0 1020.0,393.0 L 1020.0,415.0 C 941.0,415.0 941.0,417.5 862.0,417.5 Z" fill="#0D9488" fill-opacity="0.16" stroke="#0D9488" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,417.5 C 941.0,417.5 941.0,420.0 1020.0,420.0 L 1020.0,442.0 C 941.0,442.0 941.0,439.5 862.0,439.5 Z" fill="#0D9488" fill-opacity="0.16" stroke="#0D9488" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,439.5 C 941.0,439.5 941.0,447.0 1020.0,447.0 L 1020.0,469.0 C 941.0,469.0 941.0,461.5 862.0,461.5 Z" fill="#0D9488" fill-opacity="0.16" stroke="#0D9488" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 296.0,459.0 C 382.0,459.0 382.0,487.5 468.0,487.5 L 468.0,531.5 C 382.0,531.5 382.0,503.0 296.0,503.0 Z" fill="#0D9488" fill-opacity="0.20" stroke="#0D9488" stroke-opacity="0.32" stroke-width="0.6"/>
-    <path d="M 862.0,487.5 C 941.0,487.5 941.0,485.0 1020.0,485.0 L 1020.0,507.0 C 941.0,507.0 941.0,509.5 862.0,509.5 Z" fill="#0D9488" fill-opacity="0.16" stroke="#0D9488" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,509.5 C 941.0,509.5 941.0,512.0 1020.0,512.0 L 1020.0,534.0 C 941.0,534.0 941.0,531.5 862.0,531.5 Z" fill="#0D9488" fill-opacity="0.16" stroke="#0D9488" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 296.0,570.5 C 382.0,570.5 382.0,570.5 468.0,570.5 L 468.0,702.5 C 382.0,702.5 382.0,702.5 296.0,702.5 Z" fill="#7C3AED" fill-opacity="0.20" stroke="#7C3AED" stroke-opacity="0.32" stroke-width="0.6"/>
-    <path d="M 862.0,570.5 C 941.0,570.5 941.0,558.0 1020.0,558.0 L 1020.0,580.0 C 941.0,580.0 941.0,592.5 862.0,592.5 Z" fill="#7C3AED" fill-opacity="0.16" stroke="#7C3AED" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,592.5 C 941.0,592.5 941.0,585.0 1020.0,585.0 L 1020.0,607.0 C 941.0,607.0 941.0,614.5 862.0,614.5 Z" fill="#7C3AED" fill-opacity="0.16" stroke="#7C3AED" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,614.5 C 941.0,614.5 941.0,612.0 1020.0,612.0 L 1020.0,634.0 C 941.0,634.0 941.0,636.5 862.0,636.5 Z" fill="#7C3AED" fill-opacity="0.16" stroke="#7C3AED" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,636.5 C 941.0,636.5 941.0,639.0 1020.0,639.0 L 1020.0,661.0 C 941.0,661.0 941.0,658.5 862.0,658.5 Z" fill="#7C3AED" fill-opacity="0.16" stroke="#7C3AED" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,658.5 C 941.0,658.5 941.0,666.0 1020.0,666.0 L 1020.0,688.0 C 941.0,688.0 941.0,680.5 862.0,680.5 Z" fill="#7C3AED" fill-opacity="0.16" stroke="#7C3AED" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,680.5 C 941.0,680.5 941.0,693.0 1020.0,693.0 L 1020.0,715.0 C 941.0,715.0 941.0,702.5 862.0,702.5 Z" fill="#7C3AED" fill-opacity="0.16" stroke="#7C3AED" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 296.0,749.0 C 382.0,749.0 382.0,749.0 468.0,749.0 L 468.0,859.0 C 382.0,859.0 382.0,859.0 296.0,859.0 Z" fill="#D97706" fill-opacity="0.20" stroke="#D97706" stroke-opacity="0.32" stroke-width="0.6"/>
-    <path d="M 862.0,749.0 C 941.0,749.0 941.0,739.0 1020.0,739.0 L 1020.0,761.0 C 941.0,761.0 941.0,771.0 862.0,771.0 Z" fill="#D97706" fill-opacity="0.16" stroke="#D97706" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,771.0 C 941.0,771.0 941.0,766.0 1020.0,766.0 L 1020.0,788.0 C 941.0,788.0 941.0,793.0 862.0,793.0 Z" fill="#D97706" fill-opacity="0.16" stroke="#D97706" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,793.0 C 941.0,793.0 941.0,793.0 1020.0,793.0 L 1020.0,815.0 C 941.0,815.0 941.0,815.0 862.0,815.0 Z" fill="#D97706" fill-opacity="0.16" stroke="#D97706" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,815.0 C 941.0,815.0 941.0,820.0 1020.0,820.0 L 1020.0,842.0 C 941.0,842.0 941.0,837.0 862.0,837.0 Z" fill="#D97706" fill-opacity="0.16" stroke="#D97706" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,837.0 C 941.0,837.0 941.0,847.0 1020.0,847.0 L 1020.0,869.0 C 941.0,869.0 941.0,859.0 862.0,859.0 Z" fill="#D97706" fill-opacity="0.16" stroke="#D97706" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 296.0,959.5 C 382.0,959.5 382.0,898.0 468.0,898.0 L 468.0,964.0 C 382.0,964.0 382.0,1025.5 296.0,1025.5 Z" fill="#E11D48" fill-opacity="0.20" stroke="#E11D48" stroke-opacity="0.32" stroke-width="0.6"/>
-    <path d="M 862.0,898.0 C 941.0,898.0 941.0,893.0 1020.0,893.0 L 1020.0,915.0 C 941.0,915.0 941.0,920.0 862.0,920.0 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,920.0 C 941.0,920.0 941.0,920.0 1020.0,920.0 L 1020.0,942.0 C 941.0,942.0 941.0,942.0 862.0,942.0 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,942.0 C 941.0,942.0 941.0,947.0 1020.0,947.0 L 1020.0,969.0 C 941.0,969.0 941.0,964.0 862.0,964.0 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 296.0,1025.5 C 382.0,1025.5 382.0,1005.0 468.0,1005.0 L 468.0,1203.0 C 382.0,1203.0 382.0,1223.5 296.0,1223.5 Z" fill="#E11D48" fill-opacity="0.20" stroke="#E11D48" stroke-opacity="0.32" stroke-width="0.6"/>
-    <path d="M 862.0,1005.0 C 941.0,1005.0 941.0,985.0 1020.0,985.0 L 1020.0,1007.0 C 941.0,1007.0 941.0,1027.0 862.0,1027.0 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1027.0 C 941.0,1027.0 941.0,1012.0 1020.0,1012.0 L 1020.0,1034.0 C 941.0,1034.0 941.0,1049.0 862.0,1049.0 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1049.0 C 941.0,1049.0 941.0,1039.0 1020.0,1039.0 L 1020.0,1061.0 C 941.0,1061.0 941.0,1071.0 862.0,1071.0 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1071.0 C 941.0,1071.0 941.0,1066.0 1020.0,1066.0 L 1020.0,1088.0 C 941.0,1088.0 941.0,1093.0 862.0,1093.0 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1093.0 C 941.0,1093.0 941.0,1093.0 1020.0,1093.0 L 1020.0,1115.0 C 941.0,1115.0 941.0,1115.0 862.0,1115.0 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1115.0 C 941.0,1115.0 941.0,1120.0 1020.0,1120.0 L 1020.0,1142.0 C 941.0,1142.0 941.0,1137.0 862.0,1137.0 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1137.0 C 941.0,1137.0 941.0,1147.0 1020.0,1147.0 L 1020.0,1169.0 C 941.0,1169.0 941.0,1159.0 862.0,1159.0 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1159.0 C 941.0,1159.0 941.0,1174.0 1020.0,1174.0 L 1020.0,1196.0 C 941.0,1196.0 941.0,1181.0 862.0,1181.0 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1181.0 C 941.0,1181.0 941.0,1201.0 1020.0,1201.0 L 1020.0,1223.0 C 941.0,1223.0 941.0,1203.0 862.0,1203.0 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 296.0,1223.5 C 382.0,1223.5 382.0,1251.5 468.0,1251.5 L 468.0,1383.5 C 382.0,1383.5 382.0,1355.5 296.0,1355.5 Z" fill="#E11D48" fill-opacity="0.20" stroke="#E11D48" stroke-opacity="0.32" stroke-width="0.6"/>
-    <path d="M 862.0,1251.5 C 941.0,1251.5 941.0,1239.0 1020.0,1239.0 L 1020.0,1261.0 C 941.0,1261.0 941.0,1273.5 862.0,1273.5 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1273.5 C 941.0,1273.5 941.0,1266.0 1020.0,1266.0 L 1020.0,1288.0 C 941.0,1288.0 941.0,1295.5 862.0,1295.5 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1295.5 C 941.0,1295.5 941.0,1293.0 1020.0,1293.0 L 1020.0,1315.0 C 941.0,1315.0 941.0,1317.5 862.0,1317.5 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1317.5 C 941.0,1317.5 941.0,1320.0 1020.0,1320.0 L 1020.0,1342.0 C 941.0,1342.0 941.0,1339.5 862.0,1339.5 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1339.5 C 941.0,1339.5 941.0,1347.0 1020.0,1347.0 L 1020.0,1369.0 C 941.0,1369.0 941.0,1361.5 862.0,1361.5 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1361.5 C 941.0,1361.5 941.0,1374.0 1020.0,1374.0 L 1020.0,1396.0 C 941.0,1396.0 941.0,1383.5 862.0,1383.5 Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 296.0,1355.5 C 382.0,1355.5 382.0,1417.0 468.0,1417.0 L 468.0,1483.0 C 382.0,1483.0 382.0,1421.5 296.0,1421.5 Z" fill="#475569" fill-opacity="0.20" stroke="#475569" stroke-opacity="0.32" stroke-width="0.6"/>
-    <path d="M 862.0,1417.0 C 941.0,1417.0 941.0,1412.0 1020.0,1412.0 L 1020.0,1434.0 C 941.0,1434.0 941.0,1439.0 862.0,1439.0 Z" fill="#475569" fill-opacity="0.16" stroke="#475569" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1439.0 C 941.0,1439.0 941.0,1439.0 1020.0,1439.0 L 1020.0,1461.0 C 941.0,1461.0 941.0,1461.0 862.0,1461.0 Z" fill="#475569" fill-opacity="0.16" stroke="#475569" stroke-opacity="0.28" stroke-width="0.5"/>
-    <path d="M 862.0,1461.0 C 941.0,1461.0 941.0,1466.0 1020.0,1466.0 L 1020.0,1488.0 C 941.0,1488.0 941.0,1483.0 862.0,1483.0 Z" fill="#475569" fill-opacity="0.16" stroke="#475569" stroke-opacity="0.28" stroke-width="0.5"/>
-  </g>
-  <g id="domains">
-    <rect x="36" y="149.0" width="246" height="88.0" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-    <rect x="282" y="149.0" width="14" height="88.0" rx="4" fill="#2563EB"/>
-    <text x="50" y="183.0" class="sans dom-en">Build &amp; Design</text>
-    <text x="50" y="203.0" class="sans dom-zh">设计与开发</text>
-    <rect x="50" y="213.0" width="66" height="20" rx="10" fill="#2563EB"/>
-    <text x="83" y="227.0" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">4 skills</text>
-    <rect x="36" y="305.0" width="246" height="198.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
-    <rect x="282" y="305.0" width="14" height="198.0" rx="4" fill="#0D9488"/>
-    <text x="50" y="394.0" class="sans dom-en">Debug, Clean &amp; Ship</text>
-    <text x="50" y="414.0" class="sans dom-zh">排错、清理与发布</text>
-    <rect x="50" y="424.0" width="66" height="20" rx="10" fill="#0D9488"/>
-    <text x="83" y="438.0" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">9 skills</text>
-    <rect x="36" y="570.5" width="246" height="132.0" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>
-    <rect x="282" y="570.5" width="14" height="132.0" rx="4" fill="#7C3AED"/>
-    <text x="50" y="626.5" class="sans dom-en">Analyze, Council &amp; Onboard</text>
-    <text x="50" y="646.5" class="sans dom-zh">研判、会诊与考古</text>
-    <rect x="50" y="656.5" width="66" height="20" rx="10" fill="#7C3AED"/>
-    <text x="83" y="670.5" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">6 skills</text>
-    <rect x="36" y="749.0" width="246" height="110.0" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
-    <rect x="282" y="749.0" width="14" height="110.0" rx="4" fill="#D97706"/>
-    <text x="50" y="794.0" class="sans dom-en">Write, Translate &amp; Catch Up</text>
-    <text x="50" y="814.0" class="sans dom-zh">写作、表达与同步</text>
-    <rect x="50" y="824.0" width="66" height="20" rx="10" fill="#D97706"/>
-    <text x="83" y="838.0" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">5 skills</text>
-    <rect x="36" y="959.5" width="246" height="462.0" rx="8" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
-    <rect x="282" y="959.5" width="14" height="462.0" rx="4" fill="#E11D48"/>
-    <text x="50" y="1180.5" class="sans dom-en">Agent Engineering &amp; Utilities</text>
-    <text x="50" y="1200.5" class="sans dom-zh">Agent 工程与独立工具</text>
-    <rect x="50" y="1210.5" width="66" height="20" rx="10" fill="#E11D48"/>
-    <text x="83" y="1224.5" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">21 skills</text>
-  </g>
-  <g id="clusters">
-    <rect x="468" y="138.5" width="12" height="44.0" rx="3" fill="#2563EB"/>
-    <rect x="480" y="133.5" width="370" height="54.0" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-    <rect x="850" y="138.5" width="12" height="44.0" rx="3" fill="#2563EB"/>
-    <rect x="808" y="150.5" width="32" height="20" rx="10" fill="#2563EB"/>
-    <text x="824" y="164.5" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">2</text>
-    <text x="492" y="155.5" class="sans cl-en">Design &amp; Architecture</text>
-    <text x="492" y="173.5" class="sans cl-zh">方案设计与深模块架构</text>
-    <rect x="468" y="203.5" width="12" height="44.0" rx="3" fill="#2563EB"/>
-    <rect x="480" y="198.5" width="370" height="54.0" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-    <rect x="850" y="203.5" width="12" height="44.0" rx="3" fill="#2563EB"/>
-    <rect x="808" y="215.5" width="32" height="20" rx="10" fill="#2563EB"/>
-    <text x="824" y="229.5" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">2</text>
-    <text x="492" y="220.5" class="sans cl-en">Execution &amp; Worktrees</text>
-    <text x="492" y="238.5" class="sans cl-zh">开发执行与隔离工作区</text>
-    <rect x="468" y="279.0" width="12" height="66.0" rx="3" fill="#0D9488"/>
-    <rect x="480" y="279.0" width="370" height="66.0" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
-    <rect x="850" y="279.0" width="12" height="66.0" rx="3" fill="#0D9488"/>
-    <rect x="808" y="302.0" width="32" height="20" rx="10" fill="#0D9488"/>
-    <text x="824" y="316.0" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">3</text>
-    <text x="492" y="298.0" class="sans cl-en">Debugging (3-Tier)</text>
-    <text x="492" y="316.0" class="sans cl-zh">缺陷排查三层分流</text>
-    <text x="492" y="333.0" class="mono cl-route">symptom ↔ exploratory ↔ C++/Py contracts</text>
-    <rect x="468" y="373.5" width="12" height="88.0" rx="3" fill="#0D9488"/>
-    <rect x="480" y="373.5" width="370" height="88.0" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
-    <rect x="850" y="373.5" width="12" height="88.0" rx="3" fill="#0D9488"/>
-    <rect x="808" y="407.5" width="32" height="20" rx="10" fill="#0D9488"/>
-    <text x="824" y="421.5" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">4</text>
-    <text x="492" y="403.5" class="sans cl-en">Cleanup, Verify &amp; Release</text>
-    <text x="492" y="421.5" class="sans cl-zh">清理、实跑验证与发布门禁</text>
-    <text x="492" y="438.5" class="mono cl-route">deslop ↔ verify ↔ before-git-push</text>
-    <rect x="468" y="487.5" width="12" height="44.0" rx="3" fill="#0D9488"/>
-    <rect x="480" y="482.5" width="370" height="54.0" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
-    <rect x="850" y="487.5" width="12" height="44.0" rx="3" fill="#0D9488"/>
-    <rect x="808" y="499.5" width="32" height="20" rx="10" fill="#0D9488"/>
-    <text x="824" y="513.5" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">2</text>
-    <text x="492" y="504.5" class="sans cl-en">Benchmark &amp; Optimization</text>
-    <text x="492" y="522.5" class="sans cl-zh">基准核查与指标爬坡</text>
-    <rect x="468" y="570.5" width="12" height="132.0" rx="3" fill="#7C3AED"/>
-    <rect x="480" y="570.5" width="370" height="132.0" rx="6" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>
-    <rect x="850" y="570.5" width="12" height="132.0" rx="3" fill="#7C3AED"/>
-    <rect x="808" y="626.5" width="32" height="20" rx="10" fill="#7C3AED"/>
-    <text x="824" y="640.5" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">6</text>
-    <text x="492" y="622.5" class="sans cl-en">Critique, Council, Swarm &amp; Onboarding</text>
-    <text x="492" y="640.5" class="sans cl-zh">挑刺、盲区、多模型、蜂群与代码考古</text>
-    <text x="492" y="657.5" class="mono cl-route">yc ↔ blind-spots ↔ onboarding; council ↔ swarm</text>
-    <rect x="468" y="749.0" width="12" height="110.0" rx="3" fill="#D97706"/>
-    <rect x="480" y="749.0" width="370" height="110.0" rx="6" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
-    <rect x="850" y="749.0" width="12" height="110.0" rx="3" fill="#D97706"/>
-    <rect x="808" y="794.0" width="32" height="20" rx="10" fill="#D97706"/>
-    <text x="824" y="808.0" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">5</text>
-    <text x="492" y="790.0" class="sans cl-en">Writing, Translation &amp; Catch-Up</text>
-    <text x="492" y="808.0" class="sans cl-zh">提示词、术语翻译、去 AI 味与进度同步</text>
-    <text x="492" y="825.0" class="mono cl-route">unslop ↔ adhd(/bro) ↔ ketchup ↔ takeover</text>
-    <rect x="468" y="898.0" width="12" height="66.0" rx="3" fill="#E11D48"/>
-    <rect x="480" y="898.0" width="370" height="66.0" rx="6" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
-    <rect x="850" y="898.0" width="12" height="66.0" rx="3" fill="#E11D48"/>
-    <rect x="808" y="921.0" width="32" height="20" rx="10" fill="#E11D48"/>
-    <text x="824" y="935.0" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">3</text>
-    <text x="492" y="917.0" class="sans cl-en">Agent Docs &amp; Skill Governance</text>
-    <text x="492" y="935.0" class="sans cl-zh">Agent 文档与 Skill 治理</text>
-    <text x="492" y="952.0" class="mono cl-route">writing-for-agents ↔ auditing ↔ writing-skills</text>
-    <rect x="468" y="1005.0" width="12" height="198.0" rx="3" fill="#E11D48"/>
-    <rect x="480" y="1005.0" width="370" height="198.0" rx="6" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
-    <rect x="850" y="1005.0" width="12" height="198.0" rx="3" fill="#E11D48"/>
-    <rect x="808" y="1094.0" width="32" height="20" rx="10" fill="#E11D48"/>
-    <text x="824" y="1108.0" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">9</text>
-    <text x="492" y="1090.0" class="sans cl-en">AI Agent, Harness &amp; Continuity</text>
-    <text x="492" y="1108.0" class="sans cl-zh">Agent 架构、Harness 加固与跨会话续接</text>
-    <text x="492" y="1125.0" class="mono cl-route">ctx · tools/CLI · harness · workflows · RAG · eval · todos</text>
-    <rect x="468" y="1251.5" width="12" height="132.0" rx="3" fill="#E11D48"/>
-    <rect x="480" y="1251.5" width="370" height="132.0" rx="6" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
-    <rect x="850" y="1251.5" width="12" height="132.0" rx="3" fill="#E11D48"/>
-    <rect x="808" y="1307.5" width="32" height="20" rx="10" fill="#E11D48"/>
-    <text x="824" y="1321.5" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">6</text>
-    <text x="492" y="1303.5" class="sans cl-en">Video Production</text>
-    <text x="492" y="1321.5" class="sans cl-zh">教学视频与素材</text>
-    <text x="492" y="1338.5" class="mono cl-route">direction · composition · render · mix · voice · footage</text>
-    <rect x="468" y="1417.0" width="12" height="66.0" rx="3" fill="#475569"/>
-    <rect x="480" y="1417.0" width="370" height="66.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
-    <rect x="850" y="1417.0" width="12" height="66.0" rx="3" fill="#475569"/>
-    <rect x="808" y="1440.0" width="32" height="20" rx="10" fill="#475569"/>
-    <text x="824" y="1454.0" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">3</text>
-    <text x="492" y="1436.0" class="sans cl-en">Standalone Utilities</text>
-    <text x="492" y="1454.0" class="sans cl-zh">专用工具</text>
-    <text x="492" y="1471.0" class="mono cl-route">taste-design · file-singlify · chronicles</text>
-  </g>
-  <g id="skills">
-    <rect x="1020" y="136.0" width="764" height="22.0" rx="4" fill="#EFF6FF" fill-opacity="0.55"/>
-    <rect x="1020" y="136.0" width="10" height="22.0" rx="3" fill="#2563EB"/>
-    <text x="1042" y="151.2" class="mono sk-name">superpowers-brainstorming</text>
-    <text x="1412" y="151.2" class="sans sk-role">协作收敛 Spec 与实施计划</text>
-    <rect x="1742" y="138.5" width="42" height="17" rx="8.5" fill="#059669"/>
-    <text x="1763" y="150.2" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">CALL</text>
-    <rect x="1020" y="163.0" width="764" height="22.0" rx="4" fill="#EFF6FF" fill-opacity="0.55"/>
-    <rect x="1020" y="163.0" width="10" height="22.0" rx="3" fill="#2563EB"/>
-    <text x="1042" y="178.2" class="mono sk-name">mattpocock-codebase-design</text>
-    <text x="1412" y="178.2" class="sans sk-role">深模块接口 / /architect 边界纪律</text>
-    <rect x="1020" y="201.0" width="764" height="22.0" rx="4" fill="#EFF6FF" fill-opacity="0.55"/>
-    <rect x="1020" y="201.0" width="10" height="22.0" rx="3" fill="#2563EB"/>
-    <text x="1042" y="216.2" class="mono sk-name">superpowers-test-driven-development</text>
-    <text x="1412" y="216.2" class="sans sk-role">红绿重构 / Seam 与垂直切片</text>
-    <rect x="1742" y="203.5" width="42" height="17" rx="8.5" fill="#059669"/>
-    <text x="1763" y="215.2" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">CALL</text>
-    <rect x="1020" y="228.0" width="764" height="22.0" rx="4" fill="#EFF6FF" fill-opacity="0.55"/>
-    <rect x="1020" y="228.0" width="10" height="22.0" rx="3" fill="#2563EB"/>
-    <text x="1042" y="243.2" class="mono sk-name">superpowers-using-git-worktrees</text>
-    <text x="1412" y="243.2" class="sans sk-role">隔离 Git Worktree 工作区</text>
-    <rect x="1742" y="230.5" width="42" height="17" rx="8.5" fill="#059669"/>
-    <text x="1763" y="242.2" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">CALL</text>
-    <rect x="1020" y="274.0" width="764" height="22.0" rx="4" fill="#F0FDFA" fill-opacity="0.55"/>
-    <rect x="1020" y="274.0" width="10" height="22.0" rx="3" fill="#0D9488"/>
-    <text x="1042" y="289.2" class="mono sk-name">superpowers-systematic-debugging</text>
-    <text x="1412" y="289.2" class="sans sk-role">有报错日志根因调试 / 30s 查回归</text>
-    <rect x="1020" y="301.0" width="764" height="22.0" rx="4" fill="#F0FDFA" fill-opacity="0.55"/>
-    <rect x="1020" y="301.0" width="10" height="22.0" rx="3" fill="#0D9488"/>
-    <text x="1042" y="316.2" class="mono sk-name">find-a-bug</text>
-    <text x="1412" y="316.2" class="sans sk-role">探索性找错 / 全仓七类契约检查</text>
-    <rect x="1020" y="328.0" width="764" height="22.0" rx="4" fill="#F0FDFA" fill-opacity="0.55"/>
-    <rect x="1020" y="328.0" width="10" height="22.0" rx="3" fill="#0D9488"/>
-    <text x="1042" y="343.2" class="mono sk-name">project-bug-hunting</text>
-    <text x="1412" y="343.2" class="sans sk-role">→ find-a-bug 全仓契约检查</text>
-    <rect x="1742" y="330.5" width="42" height="17" rx="8.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/>
-    <text x="1763" y="342.2" text-anchor="middle" class="sans pill-txt" fill="#1D4ED8">OLD</text>
-    <rect x="1020" y="366.0" width="764" height="22.0" rx="4" fill="#F0FDFA" fill-opacity="0.55"/>
-    <rect x="1020" y="366.0" width="10" height="22.0" rx="3" fill="#0D9488"/>
-    <text x="1042" y="381.2" class="mono sk-name">deslop-code</text>
-    <text x="1412" y="381.2" class="sans sk-role">分支去噪 / 删废话注释与抑制项</text>
-    <rect x="1020" y="393.0" width="764" height="22.0" rx="4" fill="#F0FDFA" fill-opacity="0.55"/>
-    <rect x="1020" y="393.0" width="10" height="22.0" rx="3" fill="#0D9488"/>
-    <text x="1042" y="408.2" class="mono sk-name">superpowers-verification-before-completion</text>
-    <text x="1412" y="408.2" class="sans sk-role">→ before-git-push 仅核验证据</text>
-    <rect x="1742" y="395.5" width="42" height="17" rx="8.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/>
-    <text x="1763" y="407.2" text-anchor="middle" class="sans pill-txt" fill="#1D4ED8">OLD</text>
-    <rect x="1020" y="420.0" width="764" height="22.0" rx="4" fill="#F0FDFA" fill-opacity="0.55"/>
-    <rect x="1020" y="420.0" width="10" height="22.0" rx="3" fill="#0D9488"/>
-    <text x="1042" y="435.2" class="mono sk-name">before-git-push</text>
-    <text x="1412" y="435.2" class="sans sk-role">上线风控 / L1–L5 爆炸半径门禁</text>
-    <rect x="1020" y="447.0" width="764" height="22.0" rx="4" fill="#F0FDFA" fill-opacity="0.55"/>
-    <rect x="1020" y="447.0" width="10" height="22.0" rx="3" fill="#0D9488"/>
-    <text x="1042" y="462.2" class="mono sk-name">git-commit-message</text>
-    <text x="1412" y="462.2" class="sans sk-role">GitLab / GitHub 规范提交信息</text>
-    <rect x="1020" y="485.0" width="764" height="22.0" rx="4" fill="#F0FDFA" fill-opacity="0.55"/>
-    <rect x="1020" y="485.0" width="10" height="22.0" rx="3" fill="#0D9488"/>
-    <text x="1042" y="500.2" class="mono sk-name">benchmark-checklist</text>
-    <text x="1412" y="500.2" class="sans sk-role">单次性能 / 吞吐声明可信度审计</text>
-    <rect x="1020" y="512.0" width="764" height="22.0" rx="4" fill="#F0FDFA" fill-opacity="0.55"/>
-    <rect x="1020" y="512.0" width="10" height="22.0" rx="3" fill="#0D9488"/>
-    <text x="1042" y="527.2" class="mono sk-name">metric-hillclimb</text>
-    <text x="1412" y="527.2" class="sans sk-role">冻结压测闭环迭代 / Keep-or-Revert</text>
-    <rect x="1020" y="558.0" width="764" height="22.0" rx="4" fill="#F5F3FF" fill-opacity="0.55"/>
-    <rect x="1020" y="558.0" width="10" height="22.0" rx="3" fill="#7C3AED"/>
-    <text x="1042" y="573.2" class="mono sk-name">yc-rejection-simulator</text>
-    <text x="1412" y="573.2" class="sans sk-role">产品闭环 / 商业与非代码决策挑刺</text>
-    <rect x="1020" y="585.0" width="764" height="22.0" rx="4" fill="#F5F3FF" fill-opacity="0.55"/>
-    <rect x="1020" y="585.0" width="10" height="22.0" rx="3" fill="#7C3AED"/>
-    <text x="1042" y="600.2" class="mono sk-name">find-blind-spots</text>
-    <text x="1412" y="600.2" class="sans sk-role">陌生领域代码习惯与上线盲点</text>
-    <rect x="1020" y="612.0" width="764" height="22.0" rx="4" fill="#F5F3FF" fill-opacity="0.55"/>
-    <rect x="1020" y="612.0" width="10" height="22.0" rx="3" fill="#7C3AED"/>
-    <text x="1042" y="627.2" class="mono sk-name">analyzing-risk-decisions</text>
-    <text x="1412" y="627.2" class="sans sk-role">概率决策 / CARA 效用与回本反推</text>
-    <rect x="1020" y="639.0" width="764" height="22.0" rx="4" fill="#F5F3FF" fill-opacity="0.55"/>
-    <rect x="1020" y="639.0" width="10" height="22.0" rx="3" fill="#7C3AED"/>
-    <text x="1042" y="654.2" class="mono sk-name">model-council</text>
-    <text x="1412" y="654.2" class="sans sk-role">多模型盲审 / 知识接力 / /arena 嫁接</text>
-    <rect x="1020" y="666.0" width="764" height="22.0" rx="4" fill="#F5F3FF" fill-opacity="0.55"/>
-    <rect x="1020" y="666.0" width="10" height="22.0" rx="3" fill="#7C3AED"/>
-    <text x="1042" y="681.2" class="mono sk-name">parallel-swarm</text>
-    <text x="1412" y="681.2" class="sans sk-role">同会话并发工蜂分片 / 竞速汇总</text>
-    <rect x="1020" y="693.0" width="764" height="22.0" rx="4" fill="#F5F3FF" fill-opacity="0.55"/>
-    <rect x="1020" y="693.0" width="10" height="22.0" rx="3" fill="#7C3AED"/>
-    <text x="1042" y="708.2" class="mono sk-name">codebase-onboarding</text>
-    <text x="1412" y="708.2" class="sans sk-role">/how 调用链梳理 + /why Git 考古</text>
-    <rect x="1020" y="739.0" width="764" height="22.0" rx="4" fill="#FFFBEB" fill-opacity="0.55"/>
-    <rect x="1020" y="739.0" width="10" height="22.0" rx="3" fill="#D97706"/>
-    <text x="1042" y="754.2" class="mono sk-name">prompt-polish</text>
-    <text x="1412" y="754.2" class="sans sk-role">原始问题改写双语高胜率提示词</text>
-    <rect x="1020" y="766.0" width="764" height="22.0" rx="4" fill="#FFFBEB" fill-opacity="0.55"/>
-    <rect x="1020" y="766.0" width="10" height="22.0" rx="3" fill="#D97706"/>
-    <text x="1042" y="781.2" class="mono sk-name">consistent-term-translation-polish-guard</text>
-    <text x="1412" y="781.2" class="sans sk-role">中英专业翻译与术语一致性锁表</text>
-    <rect x="1020" y="793.0" width="764" height="22.0" rx="4" fill="#FFFBEB" fill-opacity="0.55"/>
-    <rect x="1020" y="793.0" width="10" height="22.0" rx="3" fill="#D97706"/>
-    <text x="1042" y="808.2" class="mono sk-name">unslop-writing</text>
-    <text x="1412" y="808.2" class="sans sk-role">中英人类文档去 AI 腔与空洞黑话</text>
-    <rect x="1020" y="820.0" width="764" height="22.0" rx="4" fill="#FFFBEB" fill-opacity="0.55"/>
-    <rect x="1020" y="820.0" width="10" height="22.0" rx="3" fill="#D97706"/>
-    <text x="1042" y="835.2" class="mono sk-name">i-have-adhd-actionable-output</text>
-    <text x="1412" y="835.2" class="sans sk-role">简明回答 /bro 与当前进度 /ketchup</text>
-    <rect x="1020" y="847.0" width="764" height="22.0" rx="4" fill="#FFFBEB" fill-opacity="0.55"/>
-    <rect x="1020" y="847.0" width="10" height="22.0" rx="3" fill="#D97706"/>
-    <text x="1042" y="862.2" class="mono sk-name">session-ketchup</text>
-    <text x="1412" y="862.2" class="sans sk-role">→ i-have-adhd-actionable-output</text>
-    <rect x="1742" y="849.5" width="42" height="17" rx="8.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/>
-    <text x="1763" y="861.2" text-anchor="middle" class="sans pill-txt" fill="#1D4ED8">OLD</text>
-    <rect x="1020" y="893.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="893.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="908.2" class="mono sk-name">mattpocock-writing-for-agents</text>
-    <text x="1412" y="908.2" class="sans sk-role">AGENTS.md / SKILL.md 信息层级编写</text>
-    <rect x="1020" y="920.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="920.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="935.2" class="mono sk-name">auditing-agent-skills</text>
-    <text x="1412" y="935.2" class="sans sk-role">结构检查、修复与行为压测</text>
-    <rect x="1020" y="947.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="947.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="962.2" class="mono sk-name">superpowers-writing-skills</text>
-    <text x="1412" y="962.2" class="sans sk-role">→ auditing-agent-skills 行为压测</text>
-    <rect x="1742" y="949.5" width="42" height="17" rx="8.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/>
-    <text x="1763" y="961.2" text-anchor="middle" class="sans pill-txt" fill="#1D4ED8">OLD</text>
-    <rect x="1020" y="985.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="985.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1000.2" class="mono sk-name">architecting-agent-context</text>
-    <text x="1412" y="1000.2" class="sans sk-role">上下文窗口 / KV Cache / 状态栏压缩</text>
-    <rect x="1020" y="1012.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="1012.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1027.2" class="mono sk-name">designing-agent-tools-mcp</text>
-    <text x="1412" y="1027.2" class="sans sk-role">ACI 防呆 / Agent 友好 CLI / MCP 发现</text>
-    <rect x="1020" y="1039.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="1039.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1054.2" class="mono sk-name">hardening-agent-harness</text>
-    <text x="1412" y="1054.2" class="sans sk-role">Harness 五支柱加固与 AST 脆弱扫描</text>
-    <rect x="1020" y="1066.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="1066.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1081.2" class="mono sk-name">orchestrating-multi-agent-workflows</text>
-    <text x="1412" y="1081.2" class="sans sk-role">多 Agent 拓扑 / Loop / VFS / CAS / A2A</text>
-    <rect x="1020" y="1093.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="1093.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1108.2" class="mono sk-name">architecting-agent-memory-rag</text>
-    <text x="1412" y="1108.2" class="sans sk-role">双层用户记忆 / 混合 RAG / 租户 ACL</text>
-    <rect x="1020" y="1120.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="1120.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1135.2" class="mono sk-name">engineering-async-realtime-agents</text>
-    <text x="1412" y="1135.2" class="sans sk-role">统一事件接入 / 实时语音 / GUI / RLS</text>
-    <rect x="1020" y="1147.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="1147.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1162.2" class="mono sk-name">evaluating-evolving-agents</text>
-    <text x="1412" y="1162.2" class="sans sk-role">Pass^k / 配对显著性 / 后训练路由</text>
-    <rect x="1020" y="1174.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="1174.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1189.2" class="mono sk-name">managing-agent-todos</text>
-    <text x="1412" y="1189.2" class="sans sk-role">防漏项任务状态机 / MCP &amp; Hook 门禁</text>
-    <rect x="1020" y="1201.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="1201.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1216.2" class="mono sk-name">takeover-agent-sessions</text>
-    <text x="1412" y="1216.2" class="sans sk-role">跨工具 / 重启后会话雷达与接盘续做</text>
-    <rect x="1020" y="1239.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="1239.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1254.2" class="mono sk-name">english-course-director</text>
-    <text x="1412" y="1254.2" class="sans sk-role">英语教学编排与成片验收</text>
-    <rect x="1020" y="1266.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="1266.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1281.2" class="mono sk-name">heygen-hyperframes</text>
-    <text x="1412" y="1281.2" class="sans sk-role">场景合成与时间轴</text>
-    <rect x="1020" y="1293.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="1293.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1308.2" class="mono sk-name">heygen-hyperframes-cli</text>
-    <text x="1412" y="1308.2" class="sans sk-role">本地预览、检查与渲染</text>
-    <rect x="1020" y="1320.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="1320.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1335.2" class="mono sk-name">heygen-media-use</text>
-    <text x="1412" y="1335.2" class="sans sk-role">已有音轨与混音</text>
-    <rect x="1020" y="1347.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="1347.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1362.2" class="mono sk-name">elevenlabs-text-to-speech</text>
-    <text x="1412" y="1362.2" class="sans sk-role">教师旁白与对齐数据</text>
-    <rect x="1020" y="1374.0" width="764" height="22.0" rx="4" fill="#FFF1F2" fill-opacity="0.55"/>
-    <rect x="1020" y="1374.0" width="10" height="22.0" rx="3" fill="#E11D48"/>
-    <text x="1042" y="1389.2" class="mono sk-name">beltsh-ai-video-generation</text>
-    <text x="1412" y="1389.2" class="sans sk-role">授权后生成云端视频素材</text>
-    <rect x="1742" y="1376.5" width="42" height="17" rx="8.5" fill="#059669"/>
-    <text x="1763" y="1388.2" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">CALL</text>
-    <rect x="1020" y="1412.0" width="764" height="22.0" rx="4" fill="#F8FAFC" fill-opacity="0.55"/>
-    <rect x="1020" y="1412.0" width="10" height="22.0" rx="3" fill="#475569"/>
-    <text x="1042" y="1427.2" class="mono sk-name">google-stitch-frontend-taste-design</text>
-    <text x="1412" y="1427.2" class="sans sk-role">前端视觉审美方向 / 去 AI 脸</text>
-    <rect x="1020" y="1439.0" width="764" height="22.0" rx="4" fill="#F8FAFC" fill-opacity="0.55"/>
-    <rect x="1020" y="1439.0" width="10" height="22.0" rx="3" fill="#475569"/>
-    <text x="1042" y="1454.2" class="mono sk-name">file-singlify</text>
-    <text x="1412" y="1454.2" class="sans sk-role">磁盘 / 目录重复文件扫描与单副本化</text>
-    <rect x="1020" y="1466.0" width="764" height="22.0" rx="4" fill="#F8FAFC" fill-opacity="0.55"/>
-    <rect x="1020" y="1466.0" width="10" height="22.0" rx="3" fill="#475569"/>
-    <text x="1042" y="1481.2" class="mono sk-name">synthesizing-time-series-chronicles</text>
-    <text x="1412" y="1481.2" class="sans sk-role">时间序列桑基图 / 活体编年史 PDF</text>
-  </g>
-  <line x1="36" y1="1510" x2="1784" y2="1510" stroke="#E2E8F0" stroke-width="1"/>
-  <rect x="36" y="1520" width="42" height="17" rx="8.5" fill="#059669"/>
-  <text x="57" y="1532" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">CALL</text>
-  <text x="86" y="1532" class="sans footer">Explicit invocation</text>
-  <rect x="242" y="1520" width="42" height="17" rx="8.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/>
-  <text x="263" y="1532" text-anchor="middle" class="sans pill-txt" fill="#1D4ED8">OLD</text>
-  <text x="292" y="1532" class="sans footer">Legacy name, explicit invocation</text>
-  <text x="1784" y="1532" text-anchor="end" class="sans footer">Generated deterministically from skills/*/SKILL.md via scripts/generate_skill_routing_sankey.py · Flow conserved: 45 → 45 → 45</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 2510" width="1060" height="2510" role="img" aria-label="主技能分配，颜色表示类内任务占比">
+<style>text{font:16px system-ui,sans-serif;fill:#142f42}.mono{font:14px monospace}.small{font:13px system-ui,sans-serif;fill:#52647a}.pct{font-weight:700}</style>
+<rect width="100%" height="100%" rx="16" fill="white"/>
+<text x="20" y="38" style="font-size:24px;font-weight:700">任务如何分配到技能</text>
+<text x="20" y="67" class="small">示例分配 · 每项任务只计一个主技能 · 颜色表示类内占比，线宽按各类独立缩放</text>
+<circle cx="533" cy="60" r="6" fill="#ca4949"/><text x="545" y="65" class="small">&lt;10%</text>
+<circle cx="636" cy="60" r="6" fill="#df782b"/><text x="648" y="65" class="small">10–&lt;15%</text>
+<circle cx="739" cy="60" r="6" fill="#c79a12"/><text x="751" y="65" class="small">15–&lt;20%</text>
+<circle cx="842" cy="60" r="6" fill="#80a937"/><text x="854" y="65" class="small">20–&lt;30%</text>
+<circle cx="945" cy="60" r="6" fill="#008567"/><text x="957" y="65" class="small">≥30%</text>
+<g transform="translate(0 90)"><path stroke="#dde5ea" d="M18 0H1042"/>
+<text x="20" y="26" class="small">大类</text>
+<text x="233" y="26" class="small">作用域</text>
+<text x="538" y="26" class="small">主技能</text>
+<text x="913" y="26" class="small" text-anchor="end">任务数</text>
+<text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
+<text x="20" y="182.0" font-weight="700">缺陷与交付</text>
+<text x="20" y="205.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="133.875" width="7" height="106.25" fill="#28455b"/>
+<g class="scope" data-mid="85">
+<text x="233" y="83" font-weight="600">故障定位</text>
+<text x="233" y="101" class="scopeCount small">53 项</text>
+<rect class="scopeBar" x="219" y="56.84375" width="5" height="56.3125" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="56.84375" width="5" height="56.3125" fill="#7592a7"/>
+<g class="lane" data-name="superpowers-systematic-debugging" data-y="61">
+<title>定位已知故障的根因</title>
+<rect class="hit"  x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 150.875 C174 150.875 178 73.84375 219 73.84375 M334 73.84375 C420 73.84375 428 61 514 61" fill="none" stroke="#008567" stroke-opacity=".64" stroke-width="34.0"/>
+<rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#008567"/>
+<text x="538" y="66" class="mono" style="font-size:13.6px">superpowers-systematic-debugging</text>
+<text x="913" y="66" class="amount" text-anchor="end">32</text>
+<text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">32%</text>
+</g>
+<g class="lane" data-name="find-a-bug" data-y="109">
+<title>查找尚未暴露的缺陷</title>
+<rect class="hit"  x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 179.03125 C174 179.03125 178 102.0 219 102.0 M334 102.0 C420 102.0 428 109 514 109" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="22.3125"/>
+<rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#80a937"/>
+<text x="538" y="114" class="mono" style="font-size:14.0px">find-a-bug</text>
+<text x="913" y="114" class="amount" text-anchor="end">21</text>
+<text x="1025" y="114" class="pct" font-weight="700" text-anchor="end">21%</text>
+</g>
+</g>
+<g class="scope" data-mid="181">
+<text x="233" y="179" font-weight="600">性能验证</text>
+<text x="233" y="197" class="scopeCount small">19 项</text>
+<rect class="scopeBar" x="219" y="170.90625" width="5" height="20.1875" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="170.90625" width="5" height="20.1875" fill="#7592a7"/>
+<g class="lane" data-name="benchmark-checklist" data-y="157">
+<title>核对性能结论是否成立</title>
+<rect class="hit"  x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 196.5625 C174 196.5625 178 177.28125 219 177.28125 M334 177.28125 C420 177.28125 428 157 514 157" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="12.75"/>
+<rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="162" class="mono" style="font-size:14.0px">benchmark-checklist</text>
+<text x="913" y="162" class="amount" text-anchor="end">12</text>
+<text x="1025" y="162" class="pct" font-weight="700" text-anchor="end">12%</text>
+</g>
+<g class="lane" data-name="metric-hillclimb" data-y="205">
+<title>通过实验改善单个指标</title>
+<rect class="hit"  x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 206.65625 C174 206.65625 178 187.375 219 187.375 M334 187.375 C420 187.375 428 205 514 205" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="7.4375"/>
+<rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="210" class="mono" style="font-size:14.0px">metric-hillclimb</text>
+<text x="913" y="210" class="amount" text-anchor="end">7</text>
+<text x="1025" y="210" class="pct" font-weight="700" text-anchor="end">7%</text>
+</g>
+</g>
+<g class="scope" data-mid="277">
+<text x="233" y="275" font-weight="600">发布决策</text>
+<text x="233" y="293" class="scopeCount small">28 项</text>
+<rect class="scopeBar" x="219" y="262.125" width="5" height="29.75" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="262.125" width="5" height="29.75" fill="#7592a7"/>
+<g class="lane" data-name="git-commit-message" data-y="253">
+<title>根据变更写提交信息或 PR 标题</title>
+<rect class="hit"  x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 215.6875 C174 215.6875 178 267.4375 219 267.4375 M334 267.4375 C420 267.4375 428 253 514 253" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="10.625"/>
+<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="258" class="mono" style="font-size:14.0px">git-commit-message</text>
+<text x="913" y="258" class="amount" text-anchor="end">10</text>
+<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">10%</text>
+</g>
+<g class="lane" data-name="before-git-push" data-y="301">
+<title>评估发布风险或仅核验证据</title>
+<rect class="hit"  x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 230.5625 C174 230.5625 178 282.3125 219 282.3125 M334 282.3125 C420 282.3125 428 301 514 301" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="19.125"/>
+<rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="306" class="mono" style="font-size:14.0px">before-git-push</text>
+<text x="913" y="306" class="amount" text-anchor="end">18</text>
+<text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">18%</text>
+</g>
+</g>
+</g>
+<g transform="translate(0 448)"><path stroke="#dde5ea" d="M18 0H1042"/>
+<text x="20" y="26" class="small">大类</text>
+<text x="233" y="26" class="small">作用域</text>
+<text x="538" y="26" class="small">主技能</text>
+<text x="913" y="26" class="small" text-anchor="end">任务数</text>
+<text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
+<text x="20" y="206.0" font-weight="700">开发与设计</text>
+<text x="20" y="229.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="152.3793103448276" width="7" height="117.24137931034481" fill="#28455b"/>
+<g class="scope" data-mid="85">
+<text x="233" y="83" font-weight="600">理解与规划</text>
+<text x="233" y="101" class="scopeCount small">38 项</text>
+<rect class="scopeBar" x="219" y="62.724137931034484" width="5" height="44.55172413793103" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="62.724137931034484" width="5" height="44.55172413793103" fill="#7592a7"/>
+<g class="lane" data-name="codebase-onboarding" data-y="61">
+<title>读懂陌生仓库</title>
+<rect class="hit"  x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 169.3793103448276 C174 169.3793103448276 178 79.72413793103448 219 79.72413793103448 M334 79.72413793103448 C420 79.72413793103448 428 61 514 61" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="34.0"/>
+<rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#80a937"/>
+<text x="538" y="66" class="mono" style="font-size:14.0px">codebase-onboarding</text>
+<text x="913" y="66" class="amount" text-anchor="end">29</text>
+<text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">29%</text>
+</g>
+<g class="lane" data-name="superpowers-brainstorming" data-y="109">
+<title>确定功能设计和取舍</title>
+<rect class="hit"  x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 191.6551724137931 C174 191.6551724137931 178 102.0 219 102.0 M334 102.0 C420 102.0 428 109 514 109" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="10.551724137931034"/>
+<rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="114" class="mono" style="font-size:14.0px">superpowers-brainstorming</text>
+<text x="814" y="114" class="small">点名</text>
+<text x="913" y="114" class="amount" text-anchor="end">9</text>
+<text x="1025" y="114" class="pct" font-weight="700" text-anchor="end">9%</text>
+</g>
+</g>
+<g class="scope" data-mid="181">
+<text x="233" y="179" font-weight="600">边界与界面</text>
+<text x="233" y="197" class="scopeCount small">27 项</text>
+<rect class="scopeBar" x="219" y="165.17241379310346" width="5" height="31.6551724137931" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="165.17241379310346" width="5" height="31.6551724137931" fill="#7592a7"/>
+<g class="lane" data-name="mattpocock-codebase-design" data-y="157">
+<title>划分模块与接口</title>
+<rect class="hit"  x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 205.7241379310345 C174 205.7241379310345 178 173.96551724137933 219 173.96551724137933 M334 173.96551724137933 C420 173.96551724137933 428 157 514 157" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="17.586206896551722"/>
+<rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="162" class="mono" style="font-size:14.0px">mattpocock-codebase-design</text>
+<text x="913" y="162" class="amount" text-anchor="end">15</text>
+<text x="1025" y="162" class="pct" font-weight="700" text-anchor="end">15%</text>
+</g>
+<g class="lane" data-name="google-stitch-frontend-taste-design" data-y="205">
+<title>改善前端视觉层级</title>
+<rect class="hit"  x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 221.55172413793105 C174 221.55172413793105 178 189.79310344827587 219 189.79310344827587 M334 189.79310344827587 C420 189.79310344827587 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="14.068965517241377"/>
+<rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="210" class="mono" style="font-size:12.4px">google-stitch-frontend-taste-design</text>
+<text x="913" y="210" class="amount" text-anchor="end">12</text>
+<text x="1025" y="210" class="pct" font-weight="700" text-anchor="end">12%</text>
+</g>
+</g>
+<g class="scope" data-mid="301">
+<text x="233" y="299" font-weight="600">实现与隔离</text>
+<text x="233" y="317" class="scopeCount small">35 项</text>
+<rect class="scopeBar" x="219" y="280.48275862068965" width="5" height="41.03448275862068" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="280.48275862068965" width="5" height="41.03448275862068" fill="#7592a7"/>
+<g class="lane" data-name="deslop-code" data-y="253">
+<title>清理多余代码</title>
+<rect class="hit"  x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 240.3103448275862 C174 240.3103448275862 178 292.2068965517241 219 292.2068965517241 M334 292.2068965517241 C420 292.2068965517241 428 253 514 253" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="23.448275862068964"/>
+<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#80a937"/>
+<text x="538" y="258" class="mono" style="font-size:14.0px">deslop-code</text>
+<text x="913" y="258" class="amount" text-anchor="end">20</text>
+<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">20%</text>
+</g>
+<g class="lane" data-name="superpowers-test-driven-development" data-y="301">
+<title>用失败测试驱动实现</title>
+<rect class="hit"  x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 257.8965517241379 C174 257.8965517241379 178 309.7931034482759 219 309.7931034482759 M334 309.7931034482759 C420 309.7931034482759 428 301 514 301" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="11.724137931034482"/>
+<rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="306" class="mono" style="font-size:12.4px">superpowers-test-driven-development</text>
+<text x="814" y="306" class="small">点名</text>
+<text x="913" y="306" class="amount" text-anchor="end">10</text>
+<text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">10%</text>
+</g>
+<g class="lane" data-name="superpowers-using-git-worktrees" data-y="349">
+<title>隔离工作区</title>
+<rect class="hit"  x="510" y="329" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 266.6896551724138 C174 266.6896551724138 178 318.5862068965517 219 318.5862068965517 M334 318.5862068965517 C420 318.5862068965517 428 349 514 349" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="5.862068965517241"/>
+<rect class="mark" x="514" y="337" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="354" class="mono" style="font-size:14.0px">superpowers-using-git-worktrees</text>
+<text x="814" y="354" class="small">点名</text>
+<text x="913" y="354" class="amount" text-anchor="end">5</text>
+<text x="1025" y="354" class="pct" font-weight="700" text-anchor="end">5%</text>
+</g>
+</g>
+</g>
+<g transform="translate(0 854)"><path stroke="#dde5ea" d="M18 0H1042"/>
+<text x="20" y="26" class="small">大类</text>
+<text x="233" y="26" class="small">作用域</text>
+<text x="538" y="26" class="small">主技能</text>
+<text x="913" y="26" class="small" text-anchor="end">任务数</text>
+<text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
+<text x="20" y="182.0" font-weight="700">写作与会话</text>
+<text x="20" y="205.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="133.875" width="7" height="106.25" fill="#28455b"/>
+<g class="scope" data-mid="109">
+<text x="233" y="107" font-weight="600">语言处理</text>
+<text x="233" y="125" class="scopeCount small">72 项</text>
+<rect class="scopeBar" x="219" y="70.75" width="5" height="76.5" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="70.75" width="5" height="76.5" fill="#7592a7"/>
+<g class="lane" data-name="prompt-polish" data-y="61">
+<title>把原始问题改写成双语提示词</title>
+<rect class="hit"  x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 150.875 C174 150.875 178 87.75 219 87.75 M334 87.75 C420 87.75 428 61 514 61" fill="none" stroke="#008567" stroke-opacity=".64" stroke-width="34.0"/>
+<rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#008567"/>
+<text x="538" y="66" class="mono" style="font-size:14.0px">prompt-polish</text>
+<text x="913" y="66" class="amount" text-anchor="end">32</text>
+<text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">32%</text>
+</g>
+<g class="lane" data-name="consistent-term-translation-polish-guard" data-y="109">
+<title>统一中英译文的术语</title>
+<rect class="hit"  x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 176.375 C174 176.375 178 113.25 219 113.25 M334 113.25 C420 113.25 428 109 514 109" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="17.0"/>
+<rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="114" class="mono" style="font-size:10.9px">consistent-term-translation-polish-guard</text>
+<text x="913" y="114" class="amount" text-anchor="end">16</text>
+<text x="1025" y="114" class="pct" font-weight="700" text-anchor="end">16%</text>
+</g>
+<g class="lane" data-name="unslop-writing" data-y="157">
+<title>精简给人阅读的文字</title>
+<rect class="hit"  x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 197.625 C174 197.625 178 134.5 219 134.5 M334 134.5 C420 134.5 428 157 514 157" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="25.5"/>
+<rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#80a937"/>
+<text x="538" y="162" class="mono" style="font-size:14.0px">unslop-writing</text>
+<text x="913" y="162" class="amount" text-anchor="end">24</text>
+<text x="1025" y="162" class="pct" font-weight="700" text-anchor="end">24%</text>
+</g>
+</g>
+<g class="scope" data-mid="229">
+<text x="233" y="227" font-weight="600">会话进度</text>
+<text x="233" y="245" class="scopeCount small">22 项</text>
+<rect class="scopeBar" x="219" y="217.3125" width="5" height="23.375" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="217.3125" width="5" height="23.375" fill="#7592a7"/>
+<g class="lane" data-name="i-have-adhd-actionable-output" data-y="205">
+<title>简明回答或同步当前会话</title>
+<rect class="hit"  x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 217.8125 C174 217.8125 178 224.75 219 224.75 M334 224.75 C420 224.75 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="14.875"/>
+<rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="210" class="mono" style="font-size:14.0px">i-have-adhd-actionable-output</text>
+<text x="913" y="210" class="amount" text-anchor="end">14</text>
+<text x="1025" y="210" class="pct" font-weight="700" text-anchor="end">14%</text>
+</g>
+<g class="lane" data-name="takeover-agent-sessions" data-y="253">
+<title>接手续做其他会话</title>
+<rect class="hit"  x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 229.5 C174 229.5 178 236.4375 219 236.4375 M334 236.4375 C420 236.4375 428 253 514 253" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="8.5"/>
+<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="258" class="mono" style="font-size:14.0px">takeover-agent-sessions</text>
+<text x="913" y="258" class="amount" text-anchor="end">8</text>
+<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">8%</text>
+</g>
+</g>
+<g class="scope" data-mid="301">
+<text x="233" y="299" font-weight="600">文档编排</text>
+<text x="233" y="317" class="scopeCount small">6 项</text>
+<rect class="scopeBar" x="219" y="297.8125" width="5" height="6.375" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="297.8125" width="5" height="6.375" fill="#7592a7"/>
+<g class="lane" data-name="mattpocock-writing-for-agents" data-y="301">
+<title>组织智能体指令</title>
+<rect class="hit"  x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 236.9375 C174 236.9375 178 301.0 219 301.0 M334 301.0 C420 301.0 428 301 514 301" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="6.375"/>
+<rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="306" class="mono" style="font-size:14.0px">mattpocock-writing-for-agents</text>
+<text x="913" y="306" class="amount" text-anchor="end">6</text>
+<text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">6%</text>
+</g>
+</g>
+</g>
+<g transform="translate(0 1212)"><path stroke="#dde5ea" d="M18 0H1042"/>
+<text x="20" y="26" class="small">大类</text>
+<text x="233" y="26" class="small">作用域</text>
+<text x="538" y="26" class="small">主技能</text>
+<text x="913" y="26" class="small" text-anchor="end">任务数</text>
+<text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
+<text x="20" y="254.0" font-weight="700">智能体工程</text>
+<text x="20" y="277.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="193.6153846153846" width="7" height="130.76923076923077" fill="#28455b"/>
+<g class="scope" data-mid="85">
+<text x="233" y="83" font-weight="600">输入与记忆</text>
+<text x="233" y="101" class="scopeCount small">20 项</text>
+<rect class="scopeBar" x="219" y="71.92307692307692" width="5" height="26.153846153846153" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="71.92307692307692" width="5" height="26.153846153846153" fill="#7592a7"/>
+<g class="lane" data-name="architecting-agent-context" data-y="61">
+<title>管理上下文与缓存</title>
+<rect class="hit"  x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 201.46153846153845 C174 201.46153846153845 178 79.76923076923077 219 79.76923076923077 M334 79.76923076923077 C420 79.76923076923077 428 61 514 61" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="15.692307692307693"/>
+<rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="66" class="mono" style="font-size:14.0px">architecting-agent-context</text>
+<text x="913" y="66" class="amount" text-anchor="end">12</text>
+<text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">12%</text>
+</g>
+<g class="lane" data-name="architecting-agent-memory-rag" data-y="109">
+<title>设计长期记忆与检索</title>
+<rect class="hit"  x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 214.53846153846155 C174 214.53846153846155 178 92.84615384615384 219 92.84615384615384 M334 92.84615384615384 C420 92.84615384615384 428 109 514 109" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="10.461538461538462"/>
+<rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="114" class="mono" style="font-size:14.0px">architecting-agent-memory-rag</text>
+<text x="913" y="114" class="amount" text-anchor="end">8</text>
+<text x="1025" y="114" class="pct" font-weight="700" text-anchor="end">8%</text>
+</g>
+</g>
+<g class="scope" data-mid="205">
+<text x="233" y="203" font-weight="600">工具与运行时</text>
+<text x="233" y="221" class="scopeCount small">33 项</text>
+<rect class="scopeBar" x="219" y="183.42307692307693" width="5" height="43.15384615384615" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="183.42307692307693" width="5" height="43.15384615384615" fill="#7592a7"/>
+<g class="lane" data-name="designing-agent-tools-mcp" data-y="157">
+<title>设计适合智能体调用的工具</title>
+<rect class="hit"  x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 228.26923076923077 C174 228.26923076923077 178 191.92307692307693 219 191.92307692307693 M334 191.92307692307693 C420 191.92307692307693 428 157 514 157" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="17.0"/>
+<rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="162" class="mono" style="font-size:14.0px">designing-agent-tools-mcp</text>
+<text x="913" y="162" class="amount" text-anchor="end">13</text>
+<text x="1025" y="162" class="pct" font-weight="700" text-anchor="end">13%</text>
+</g>
+<g class="lane" data-name="engineering-async-realtime-agents" data-y="205">
+<title>处理异步事件和实时交互</title>
+<rect class="hit"  x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 240.03846153846155 C174 240.03846153846155 178 203.6923076923077 219 203.6923076923077 M334 203.6923076923077 C420 203.6923076923077 428 205 514 205" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="6.538461538461538"/>
+<rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="210" class="mono" style="font-size:13.2px">engineering-async-realtime-agents</text>
+<text x="913" y="210" class="amount" text-anchor="end">5</text>
+<text x="1025" y="210" class="pct" font-weight="700" text-anchor="end">5%</text>
+</g>
+<g class="lane" data-name="hardening-agent-harness" data-y="253">
+<title>修复智能体运行时脆弱点</title>
+<rect class="hit"  x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 253.11538461538464 C174 253.11538461538464 178 216.7692307692308 219 216.7692307692308 M334 216.7692307692308 C420 216.7692307692308 428 253 514 253" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="19.615384615384617"/>
+<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="258" class="mono" style="font-size:14.0px">hardening-agent-harness</text>
+<text x="913" y="258" class="amount" text-anchor="end">15</text>
+<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">15%</text>
+</g>
+</g>
+<g class="scope" data-mid="325">
+<text x="233" y="323" font-weight="600">任务编排</text>
+<text x="233" y="341" class="scopeCount small">11 项</text>
+<rect class="scopeBar" x="219" y="317.8076923076923" width="5" height="14.384615384615385" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="317.8076923076923" width="5" height="14.384615384615385" fill="#7592a7"/>
+<g class="lane" data-name="orchestrating-multi-agent-workflows" data-y="301">
+<title>决定是否采用多智能体架构</title>
+<rect class="hit"  x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 267.50000000000006 C174 267.50000000000006 178 322.3846153846154 219 322.3846153846154 M334 322.3846153846154 C420 322.3846153846154 428 301 514 301" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="9.153846153846153"/>
+<rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="306" class="mono" style="font-size:12.4px">orchestrating-multi-agent-workflows</text>
+<text x="913" y="306" class="amount" text-anchor="end">7</text>
+<text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">7%</text>
+</g>
+<g class="lane" data-name="managing-agent-todos" data-y="349">
+<title>跨批次记录任务进度</title>
+<rect class="hit"  x="510" y="329" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 274.69230769230774 C174 274.69230769230774 178 329.5769230769231 219 329.5769230769231 M334 329.5769230769231 C420 329.5769230769231 428 349 514 349" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="5.230769230769231"/>
+<rect class="mark" x="514" y="337" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="354" class="mono" style="font-size:14.0px">managing-agent-todos</text>
+<text x="913" y="354" class="amount" text-anchor="end">4</text>
+<text x="1025" y="354" class="pct" font-weight="700" text-anchor="end">4%</text>
+</g>
+</g>
+<g class="scope" data-mid="421">
+<text x="233" y="419" font-weight="600">审计与评测</text>
+<text x="233" y="437" class="scopeCount small">36 项</text>
+<rect class="scopeBar" x="219" y="397.46153846153845" width="5" height="47.07692307692308" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="397.46153846153845" width="5" height="47.07692307692308" fill="#7592a7"/>
+<g class="lane" data-name="auditing-agent-skills" data-y="397">
+<title>审计现有技能及其触发边界</title>
+<rect class="hit"  x="510" y="377" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 294.3076923076923 C174 294.3076923076923 178 414.46153846153845 219 414.46153846153845 M334 414.46153846153845 C420 414.46153846153845 428 397 514 397" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="34.0"/>
+<rect class="mark" x="514" y="385" width="6" height="24" rx="3" fill="#80a937"/>
+<text x="538" y="402" class="mono" style="font-size:14.0px">auditing-agent-skills</text>
+<text x="913" y="402" class="amount" text-anchor="end">26</text>
+<text x="1025" y="402" class="pct" font-weight="700" text-anchor="end">26%</text>
+</g>
+<g class="lane" data-name="evaluating-evolving-agents" data-y="445">
+<title>衡量模型和智能体改动</title>
+<rect class="hit"  x="510" y="425" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 317.84615384615387 C174 317.84615384615387 178 438.0 219 438.0 M334 438.0 C420 438.0 428 445 514 445" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="13.076923076923077"/>
+<rect class="mark" x="514" y="433" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="450" class="mono" style="font-size:14.0px">evaluating-evolving-agents</text>
+<text x="913" y="450" class="amount" text-anchor="end">10</text>
+<text x="1025" y="450" class="pct" font-weight="700" text-anchor="end">10%</text>
+</g>
+</g>
+</g>
+<g transform="translate(0 1714)"><path stroke="#dde5ea" d="M18 0H1042"/>
+<text x="20" y="26" class="small">大类</text>
+<text x="233" y="26" class="small">作用域</text>
+<text x="538" y="26" class="small">主技能</text>
+<text x="913" y="26" class="small" text-anchor="end">任务数</text>
+<text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
+<text x="20" y="206.0" font-weight="700">分析与协作</text>
+<text x="20" y="229.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="140.16666666666666" width="7" height="141.66666666666669" fill="#28455b"/>
+<g class="scope" data-mid="109">
+<text x="233" y="107" font-weight="600">判断与取舍</text>
+<text x="233" y="125" class="scopeCount small">49 项</text>
+<rect class="scopeBar" x="219" y="74.29166666666666" width="5" height="69.41666666666667" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="74.29166666666666" width="5" height="69.41666666666667" fill="#7592a7"/>
+<g class="lane" data-name="analyzing-risk-decisions" data-y="61">
+<title>量化不确定条件下的损益</title>
+<rect class="hit"  x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 152.91666666666666 C174 152.91666666666666 178 87.04166666666666 219 87.04166666666666 M334 87.04166666666666 C420 87.04166666666666 428 61 514 61" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="25.5"/>
+<rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="66" class="mono" style="font-size:14.0px">analyzing-risk-decisions</text>
+<text x="913" y="66" class="amount" text-anchor="end">18</text>
+<text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">18%</text>
+</g>
+<g class="lane" data-name="find-blind-spots" data-y="109">
+<title>发现遗漏的技术假设</title>
+<rect class="hit"  x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 182.66666666666666 C174 182.66666666666666 178 116.79166666666666 219 116.79166666666666 M334 116.79166666666666 C420 116.79166666666666 428 109 514 109" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="34.0"/>
+<rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#80a937"/>
+<text x="538" y="114" class="mono" style="font-size:14.0px">find-blind-spots</text>
+<text x="913" y="114" class="amount" text-anchor="end">24</text>
+<text x="1025" y="114" class="pct" font-weight="700" text-anchor="end">24%</text>
+</g>
+<g class="lane" data-name="yc-rejection-simulator" data-y="157">
+<title>审查创业想法和商业证据</title>
+<rect class="hit"  x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 204.625 C174 204.625 178 138.75 219 138.75 M334 138.75 C420 138.75 428 157 514 157" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="9.916666666666668"/>
+<rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="162" class="mono" style="font-size:14.0px">yc-rejection-simulator</text>
+<text x="913" y="162" class="amount" text-anchor="end">7</text>
+<text x="1025" y="162" class="pct" font-weight="700" text-anchor="end">7%</text>
+</g>
+</g>
+<g class="scope" data-mid="229">
+<text x="233" y="227" font-weight="600">多方协作</text>
+<text x="233" y="245" class="scopeCount small">21 项</text>
+<rect class="scopeBar" x="219" y="214.125" width="5" height="29.75" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="214.125" width="5" height="29.75" fill="#7592a7"/>
+<g class="lane" data-name="model-council" data-y="205">
+<title>综合多个模型的独立意见</title>
+<rect class="hit"  x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 218.08333333333331 C174 218.08333333333331 178 222.625 219 222.625 M334 222.625 C420 222.625 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="17.0"/>
+<rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="210" class="mono" style="font-size:14.0px">model-council</text>
+<text x="913" y="210" class="amount" text-anchor="end">12</text>
+<text x="1025" y="210" class="pct" font-weight="700" text-anchor="end">12%</text>
+</g>
+<g class="lane" data-name="parallel-swarm" data-y="253">
+<title>在当前会话分派并发任务</title>
+<rect class="hit"  x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 232.95833333333331 C174 232.95833333333331 178 237.5 219 237.5 M334 237.5 C420 237.5 428 253 514 253" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="12.75"/>
+<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="258" class="mono" style="font-size:14.0px">parallel-swarm</text>
+<text x="913" y="258" class="amount" text-anchor="end">9</text>
+<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">9%</text>
+</g>
+</g>
+<g class="scope" data-mid="325">
+<text x="233" y="323" font-weight="600">资料分析</text>
+<text x="233" y="341" class="scopeCount small">30 项</text>
+<rect class="scopeBar" x="219" y="303.75" width="5" height="42.5" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="303.75" width="5" height="42.5" fill="#7592a7"/>
+<g class="lane" data-name="synthesizing-time-series-chronicles" data-y="301">
+<title>把时间记录整理成编年史</title>
+<rect class="hit"  x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 249.24999999999997 C174 249.24999999999997 178 313.6666666666667 219 313.6666666666667 M334 313.6666666666667 C420 313.6666666666667 428 301 514 301" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="19.833333333333336"/>
+<rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="306" class="mono" style="font-size:12.4px">synthesizing-time-series-chronicles</text>
+<text x="913" y="306" class="amount" text-anchor="end">14</text>
+<text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">14%</text>
+</g>
+<g class="lane" data-name="file-singlify" data-y="349">
+<title>找出重复文件与目录</title>
+<rect class="hit"  x="510" y="329" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 270.49999999999994 C174 270.49999999999994 178 334.91666666666663 219 334.91666666666663 M334 334.91666666666663 C420 334.91666666666663 428 349 514 349" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="22.666666666666668"/>
+<rect class="mark" x="514" y="337" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="354" class="mono" style="font-size:14.0px">file-singlify</text>
+<text x="913" y="354" class="amount" text-anchor="end">16</text>
+<text x="1025" y="354" class="pct" font-weight="700" text-anchor="end">16%</text>
+</g>
+</g>
+</g>
+<g transform="translate(0 2120)"><path stroke="#dde5ea" d="M18 0H1042"/>
+<text x="20" y="26" class="small">大类</text>
+<text x="233" y="26" class="small">作用域</text>
+<text x="538" y="26" class="small">主技能</text>
+<text x="913" y="26" class="small" text-anchor="end">任务数</text>
+<text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
+<text x="20" y="182.0" font-weight="700">教学与视频</text>
+<text x="20" y="205.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="137.0" width="7" height="100.0" fill="#28455b"/>
+<g class="scope" data-mid="85">
+<text x="233" y="83" font-weight="600">课程与旁白</text>
+<text x="233" y="101" class="scopeCount small">51 项</text>
+<rect class="scopeBar" x="219" y="59.5" width="5" height="51.0" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="59.5" width="5" height="51.0" fill="#7592a7"/>
+<g class="lane" data-name="english-course-director" data-y="61">
+<title>从教材图片制作完整英语课</title>
+<rect class="hit"  x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 154.0 C174 154.0 178 76.5 219 76.5 M334 76.5 C420 76.5 428 61 514 61" fill="none" stroke="#008567" stroke-opacity=".64" stroke-width="34.0"/>
+<rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#008567"/>
+<text x="538" y="66" class="mono" style="font-size:14.0px">english-course-director</text>
+<text x="913" y="66" class="amount" text-anchor="end">34</text>
+<text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">34%</text>
+</g>
+<g class="lane" data-name="elevenlabs-text-to-speech" data-y="109">
+<title>生成带时间戳的旁白</title>
+<rect class="hit"  x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 179.5 C174 179.5 178 102.0 219 102.0 M334 102.0 C420 102.0 428 109 514 109" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="17.0"/>
+<rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="114" class="mono" style="font-size:14.0px">elevenlabs-text-to-speech</text>
+<text x="913" y="114" class="amount" text-anchor="end">17</text>
+<text x="1025" y="114" class="pct" font-weight="700" text-anchor="end">17%</text>
+</g>
+</g>
+<g class="scope" data-mid="181">
+<text x="233" y="179" font-weight="600">场景与渲染</text>
+<text x="233" y="197" class="scopeCount small">33 项</text>
+<rect class="scopeBar" x="219" y="164.5" width="5" height="33.0" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="164.5" width="5" height="33.0" fill="#7592a7"/>
+<g class="lane" data-name="heygen-hyperframes" data-y="157">
+<title>编排 HTML 场景和时间轴</title>
+<rect class="hit"  x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 197.5 C174 197.5 178 174.0 219 174.0 M334 174.0 C420 174.0 428 157 514 157" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="19.0"/>
+<rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="162" class="mono" style="font-size:14.0px">heygen-hyperframes</text>
+<text x="913" y="162" class="amount" text-anchor="end">19</text>
+<text x="1025" y="162" class="pct" font-weight="700" text-anchor="end">19%</text>
+</g>
+<g class="lane" data-name="heygen-hyperframes-cli" data-y="205">
+<title>检查、预览和渲染项目</title>
+<rect class="hit"  x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 214.0 C174 214.0 178 190.5 219 190.5 M334 190.5 C420 190.5 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="14.0"/>
+<rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="210" class="mono" style="font-size:14.0px">heygen-hyperframes-cli</text>
+<text x="913" y="210" class="amount" text-anchor="end">14</text>
+<text x="1025" y="210" class="pct" font-weight="700" text-anchor="end">14%</text>
+</g>
+</g>
+<g class="scope" data-mid="277">
+<text x="233" y="275" font-weight="600">音轨与素材</text>
+<text x="233" y="293" class="scopeCount small">16 项</text>
+<rect class="scopeBar" x="219" y="269.0" width="5" height="16.0" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="269.0" width="5" height="16.0" fill="#7592a7"/>
+<g class="lane" data-name="heygen-media-use" data-y="253">
+<title>混合已有音轨和素材</title>
+<rect class="hit"  x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 226.0 C174 226.0 178 274.0 219 274.0 M334 274.0 C420 274.0 428 253 514 253" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="10.0"/>
+<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="258" class="mono" style="font-size:14.0px">heygen-media-use</text>
+<text x="913" y="258" class="amount" text-anchor="end">10</text>
+<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">10%</text>
+</g>
+<g class="lane" data-name="beltsh-ai-video-generation" data-y="301">
+<title>按授权生成云端视频片段</title>
+<rect class="hit"  x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 234.0 C174 234.0 178 282.0 219 282.0 M334 282.0 C420 282.0 428 301 514 301" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="6.0"/>
+<rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="306" class="mono" style="font-size:14.0px">beltsh-ai-video-generation</text>
+<text x="814" y="306" class="small">点名</text>
+<text x="913" y="306" class="amount" text-anchor="end">6</text>
+<text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">6%</text>
+</g>
+</g>
+</g>
 </svg>

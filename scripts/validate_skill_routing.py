@@ -2,22 +2,15 @@
 """Check skill metadata, standalone references, and the routing diagram. Requires PyYAML."""
 
 import json
-import re
 from pathlib import Path
 from xml.etree import ElementTree
 
 import yaml
 
-from generate_skill_routing_sankey import OUT_SVG, PORTFOLIO, ROOT, SKILLS_DIR, render_svg
+from generate_skill_routing_sankey import LEGACY, ROOT, SKILLS_DIR, artifacts, load_catalog
 from validate_superpowers_port import LINK_RE, markdown_without_fenced_code
 
-# Keep the previous names available through the 0.9 transition.
-LEGACY = {
-    "project-bug-hunting": "find-a-bug/references/repository-sweep.md",
-    "session-ketchup": "i-have-adhd-actionable-output/references/current-session.md",
-    "superpowers-verification-before-completion": "before-git-push/references/verification.md",
-    "superpowers-writing-skills": "auditing-agent-skills/references/pressure-testing/guide.md",
-}
+# Check the release policy independently of the generated index.
 ON_DEMAND = {
     "beltsh-ai-video-generation",
     "superpowers-brainstorming",
@@ -58,13 +51,16 @@ def main():
             path = Path(item["local_path"])
             check(path.parts[:2] == ("skills", item["skill"]) and (ROOT / path).exists(), str(path))
 
-    tags = {name: tag for domain in PORTFOLIO for group in domain["clusters"]
-            for name, _, tag in group["skills"]}
-    check({n for n, t in tags.items() if t == "OLD"} == set(LEGACY), "Legacy entries")
-    check({n for n, t in tags.items() if t == "CALL"} == ON_DEMAND, "On-demand entries")
-    svg = OUT_SVG.read_text(encoding="utf-8")
-    ElementTree.fromstring(svg)
-    check(svg == render_svg(), "Run scripts/generate_skill_routing_sankey.py")
+    rows = load_catalog()
+    check({r["name"] for r in rows if r["manual"]} == ON_DEMAND, "On-demand entries")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for name in [r["name"] for r in rows] + list(LEGACY):
+        check(readme.count(f"](skills/{name}/SKILL.md)") == 1, f"{name}: README link count")
+    for dest, content in artifacts().items():
+        if dest.suffix == ".svg":
+            ElementTree.fromstring(content)
+        check(dest.read_text(encoding="utf-8") == content,
+              f"Refresh {dest.name} with scripts/generate_skill_routing_sankey.py")
 
     lengths = {}
     for skill in sorted(SKILLS_DIR.glob("*/SKILL.md")):
@@ -78,7 +74,7 @@ def main():
         check(desc.startswith("Use when ") and len(desc) <= 250, f"{name}: trigger description")
         lengths[name] = len(desc)
         implicit = agent.get("policy", {}).get("allow_implicit_invocation", True)
-        check(implicit is (tags[name] == ""), f"{name}: policy and chart differ")
+        check(implicit is (name not in LEGACY and name not in ON_DEMAND), f"{name}: policy and chart differ")
         if name in LEGACY:
             dest = SKILLS_DIR / LEGACY[name]
             owner = SKILLS_DIR / Path(LEGACY[name]).parts[0]
@@ -95,7 +91,7 @@ def main():
     check((SKILLS_DIR / "find-a-bug/scripts" / lookup).read_bytes() ==
           (SKILLS_DIR / "superpowers-systematic-debugging" / lookup).read_bytes(),
           "Regression lookup scripts differ")
-    eligible = [lengths[n] for n, tag in tags.items() if not tag]
+    eligible = [lengths[n] for n in lengths if n not in LEGACY and n not in ON_DEMAND]
     print(f"polish {versions.pop()} | {len(lengths)} entries | {len(eligible)} implicit | "
           f"{len(ON_DEMAND)} on demand | {len(LEGACY)} legacy")
     print(f"Description characters: {sum(lengths.values())} total, "
