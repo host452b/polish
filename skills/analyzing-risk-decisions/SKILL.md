@@ -1,6 +1,6 @@
 ---
 name: analyzing-risk-decisions
-description: "Use when comparing options under uncertain losses or payoffs (insurance, cloud SLA/DR, QA/CI gating, AI model/tool selection, lease-vs-buy, staged R&D), inverting break-even probability, reservation price, or indifference risk tolerance R*, or calibrating tail-loss constraints (概率决策、赔率与回本门槛反推、风险偏好与尾部损失评估). For qualitative startup/market devil's-advocate critique without payoff math, use yc-rejection-simulator."
+description: Use when comparing payoffs under uncertainty, estimating loss thresholds, or choosing insurance, SLA, model, or QA tradeoffs. 风险决策、盈亏临界点。
 allowed-tools:
   - read
   - grep

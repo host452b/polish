@@ -1,3 +1,5 @@
 interface:
   display_name: "superpowers-verification-before-completion"
-  short_description: "Check fresh evidence before claiming work is complete"
+  short_description: "Legacy entry for before-git-push (evidence only)"
+policy:
+  allow_implicit_invocation: false

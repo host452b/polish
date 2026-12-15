@@ -1,16 +1,15 @@
 ---
 name: before-git-push
-description: >-
-  Use when about to run git push, ship, or deploy changes to production, or
-  when assessing a diff's blast radius before merge (上线前检查、爆炸半径评估、可以 push 了吗).
-  Returns a diff-grounded PUSH or HOLD verdict. For cleaning AI code slop use
-  deslop-code; for pre-claim command verification use
-  superpowers-verification-before-completion.
+description: Use when assessing a diff for push, merge, deployment, or release risk, including blast radius and rollback readiness. 上线前检查、能否推送。
 metadata:
   language: bilingual
 ---
 
 # before-git-push（push 前最后一道人工把关）
+
+For an explicit evidence-only request, use the [verification checklist](references/verification.md) and stop before the release review.
+For a push or release review, verify the evidence for the exact diff before assessing risk.
+Neither mode grants permission to publish.
 
 ## 这个 skill 做什么
 

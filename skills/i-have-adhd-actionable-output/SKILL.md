@@ -1,14 +1,13 @@
 ---
 name: i-have-adhd-actionable-output
-description: >-
-  Use when the user requests ADHD-friendly or easier-to-follow answers, asks to
-  restate a jargon-heavy reply in plain human language (/bro, 说人话), needs a
-  concise actionable handoff, or wants a cluttered response restructured. For
-  ongoing-chat progress catch-ups use session-ketchup; for stripping AI prose
-  tells from written docs or drafts use unslop-writing.
+description: Use when the user wants a simpler reply (/bro), an ADHD-friendly handoff, or a read-only progress and decisions recap in this chat (/ketchup). 说人话、同步当前进度。
 ---
 
 # i-have-adhd-actionable-output
+
+For `/ketchup` or a progress recap of this chat, follow the [read-only recap](references/current-session.md) and stop there.
+Use `takeover-agent-sessions` for recovery across sessions.
+For `/bro` or a simpler reply, continue below.
 
 Make the answer easy to find and act on while preserving the work and evidence
 the task needs. Apply this presentation guidance to the current task. Continue
@@ -84,4 +83,4 @@ unrelated suggestions, and empty pleasantries. Preserve exact output contracts;
 a complete answer needs no appended next-step sentence.
 
 Adapted from `ayghri/i-have-adhd`; see
-[source revision and MIT notice](../../THIRD_PARTY_NOTICES.md#i-have-adhd-actionable-output).
+[source revision and MIT notice](https://github.com/host452b/polish/blob/v0.8.0/THIRD_PARTY_NOTICES.md#i-have-adhd-actionable-output).

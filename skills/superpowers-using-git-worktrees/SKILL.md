@@ -1,13 +1,14 @@
 ---
 name: superpowers-using-git-worktrees
-description: Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback
+description: Use when the user requests a Git worktree or a task needs workspace isolation from concurrent or uncommitted changes. 隔离工作区。
 ---
 
 # Using Git Worktrees
 
 ## Overview
 
-Ensure work happens in an isolated workspace. Prefer your platform's native worktree tools. Fall back to manual git worktrees only when no native tool is available.
+Use this workflow only for requested worktrees or changes that need isolation.
+For routine work in a suitable checkout, keep the current workspace and stop. Prefer your platform's native worktree tools. Fall back to manual git worktrees only when no native tool is available.
 
 **Core principle:** Detect existing isolation first. Then use native tools. Then fall back to git. Never fight the harness.
 

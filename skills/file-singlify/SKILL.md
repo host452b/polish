@@ -1,10 +1,6 @@
 ---
 name: file-singlify
-description: >-
-  Use when scanning disks, folders, mounted paths, or uploaded file manifests to
-  find redundant duplicate files and duplicate directory copies, choose
-  canonical copies, build duplicate-to-canonical reference or hardlink/symlink
-  plans, and emit read-only dry-run storage cleanup reports.
+description: Use when scanning files, directories, disks, or manifests for duplicate content or planning safe deduplication. 文件查重、去重。
 metadata:
   language: bilingual
 ---

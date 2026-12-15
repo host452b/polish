@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate docs/assets/skill-routing-sankey.svg from the live 39-skill portfolio.
+"""Generate docs/assets/skill-routing-sankey.svg from the current skill portfolio.
 
 Verifies exact 1-to-1 coverage against skills/*/SKILL.md on disk so the SVG
 diagram can never drift silently from the repository.
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
 OUT_SVG = ROOT / "docs" / "assets" / "skill-routing-sankey.svg"
 
-# Tag codes: "" (existing), "NEW" (added in v0.7.0), "UPG" (upgraded in v0.7.0)
+# Empty tags permit implicit selection. CALL and OLD require explicit invocation.
 PORTFOLIO = [
     {
         "id": "build",
@@ -29,8 +29,8 @@ PORTFOLIO = [
                 "title_zh": "方案设计与深模块架构",
                 "route_note": "brainstorming ↔ codebase-design (/architect)",
                 "skills": [
-                    ("superpowers-brainstorming", "协作收敛 Spec 与实施计划", "UPG"),
-                    ("mattpocock-codebase-design", "深模块接口 / /architect 边界纪律", "UPG"),
+                    ("superpowers-brainstorming", "协作收敛 Spec 与实施计划", "CALL"),
+                    ("mattpocock-codebase-design", "深模块接口 / /architect 边界纪律", ""),
                 ],
             },
             {
@@ -38,8 +38,8 @@ PORTFOLIO = [
                 "title_zh": "开发执行与隔离工作区",
                 "route_note": "TDD seams + isolated git worktree",
                 "skills": [
-                    ("superpowers-test-driven-development", "红绿重构 / Seam 与垂直切片", ""),
-                    ("superpowers-using-git-worktrees", "隔离 Git Worktree 工作区", ""),
+                    ("superpowers-test-driven-development", "红绿重构 / Seam 与垂直切片", "CALL"),
+                    ("superpowers-using-git-worktrees", "隔离 Git Worktree 工作区", "CALL"),
                 ],
             },
         ],
@@ -57,9 +57,9 @@ PORTFOLIO = [
                 "title_zh": "缺陷排查三层分流",
                 "route_note": "symptom ↔ exploratory ↔ C++/Py contracts",
                 "skills": [
-                    ("superpowers-systematic-debugging", "有报错日志根因调试 / 30s 查回归", "UPG"),
-                    ("find-a-bug", "读仓探索审计 / 证据账本与门禁", ""),
-                    ("project-bug-hunting", "C++ / Python 全仓 7 类契约扫查", ""),
+                    ("superpowers-systematic-debugging", "有报错日志根因调试 / 30s 查回归", ""),
+                    ("find-a-bug", "探索性找错 / 全仓七类契约检查", ""),
+                    ("project-bug-hunting", "→ find-a-bug 全仓契约检查", "OLD"),
                 ],
             },
             {
@@ -67,9 +67,9 @@ PORTFOLIO = [
                 "title_zh": "清理、实跑验证与发布门禁",
                 "route_note": "deslop ↔ verify ↔ before-git-push",
                 "skills": [
-                    ("deslop-code", "分支去噪 / 删废话注释与抑制项", "NEW"),
-                    ("superpowers-verification-before-completion", "宣称完成前强制实跑证据闸门", "UPG"),
-                    ("before-git-push", "上线风控 / L1–L5 爆炸半径门禁", "UPG"),
+                    ("deslop-code", "分支去噪 / 删废话注释与抑制项", ""),
+                    ("superpowers-verification-before-completion", "→ before-git-push 仅核验证据", "OLD"),
+                    ("before-git-push", "上线风控 / L1–L5 爆炸半径门禁", ""),
                     ("git-commit-message", "GitLab / GitHub 规范提交信息", ""),
                 ],
             },
@@ -79,7 +79,7 @@ PORTFOLIO = [
                 "route_note": "benchmark-checklist ↔ metric-hillclimb",
                 "skills": [
                     ("benchmark-checklist", "单次性能 / 吞吐声明可信度审计", ""),
-                    ("metric-hillclimb", "冻结压测闭环迭代 / Keep-or-Revert", "NEW"),
+                    ("metric-hillclimb", "冻结压测闭环迭代 / Keep-or-Revert", ""),
                 ],
             },
         ],
@@ -100,9 +100,9 @@ PORTFOLIO = [
                     ("yc-rejection-simulator", "产品闭环 / 商业与非代码决策挑刺", ""),
                     ("find-blind-spots", "陌生领域代码习惯与上线盲点", ""),
                     ("analyzing-risk-decisions", "概率决策 / CARA 效用与回本反推", ""),
-                    ("model-council", "多模型盲审 / 知识接力 / /arena 嫁接", "UPG"),
-                    ("parallel-swarm", "同会话并发工蜂分片 / 竞速汇总", "NEW"),
-                    ("codebase-onboarding", "/how 调用链梳理 + /why Git 考古", "NEW"),
+                    ("model-council", "多模型盲审 / 知识接力 / /arena 嫁接", ""),
+                    ("parallel-swarm", "同会话并发工蜂分片 / 竞速汇总", ""),
+                    ("codebase-onboarding", "/how 调用链梳理 + /why Git 考古", ""),
                 ],
             },
         ],
@@ -122,9 +122,9 @@ PORTFOLIO = [
                 "skills": [
                     ("prompt-polish", "原始问题改写双语高胜率提示词", ""),
                     ("consistent-term-translation-polish-guard", "中英专业翻译与术语一致性锁表", ""),
-                    ("unslop-writing", "中英人类文档去 AI 腔与空洞黑话", "NEW"),
-                    ("i-have-adhd-actionable-output", "结论先行排版 + /bro 去术语说人话", "UPG"),
-                    ("session-ketchup", "/ketchup 同会话进度同步与待拍板打包", "NEW"),
+                    ("unslop-writing", "中英人类文档去 AI 腔与空洞黑话", ""),
+                    ("i-have-adhd-actionable-output", "简明回答 /bro 与当前进度 /ketchup", ""),
+                    ("session-ketchup", "→ i-have-adhd-actionable-output", "OLD"),
                 ],
             },
         ],
@@ -139,12 +139,12 @@ PORTFOLIO = [
         "clusters": [
             {
                 "title_en": "Agent Docs & Skill Governance",
-                "title_zh": "Agent 文档与 Skill 治理三件套",
+                "title_zh": "Agent 文档与 Skill 治理",
                 "route_note": "writing-for-agents ↔ auditing ↔ writing-skills",
                 "skills": [
                     ("mattpocock-writing-for-agents", "AGENTS.md / SKILL.md 信息层级编写", ""),
-                    ("auditing-agent-skills", "静态编译扫描 + 四层漏斗外科改善", ""),
-                    ("superpowers-writing-skills", "子 Agent 压力测试与防借口 TDD 加固", ""),
+                    ("auditing-agent-skills", "结构检查、修复与行为压测", ""),
+                    ("superpowers-writing-skills", "→ auditing-agent-skills 行为压测", "OLD"),
                 ],
             },
             {
@@ -153,7 +153,7 @@ PORTFOLIO = [
                 "route_note": "ctx · tools/CLI · harness · workflows · RAG · eval · todos",
                 "skills": [
                     ("architecting-agent-context", "上下文窗口 / KV Cache / 状态栏压缩", ""),
-                    ("designing-agent-tools-mcp", "ACI 防呆 / Agent 友好 CLI / MCP 发现", "UPG"),
+                    ("designing-agent-tools-mcp", "ACI 防呆 / Agent 友好 CLI / MCP 发现", ""),
                     ("hardening-agent-harness", "Harness 五支柱加固与 AST 脆弱扫描", ""),
                     ("orchestrating-multi-agent-workflows", "多 Agent 拓扑 / Loop / VFS / CAS / A2A", ""),
                     ("architecting-agent-memory-rag", "双层用户记忆 / 混合 RAG / 租户 ACL", ""),
@@ -164,8 +164,21 @@ PORTFOLIO = [
                 ],
             },
             {
+                "title_en": "Video Production",
+                "title_zh": "教学视频与素材",
+                "route_note": "direction · composition · render · mix · voice · footage",
+                "skills": [
+                    ("english-course-director", "英语教学编排与成片验收", ""),
+                    ("heygen-hyperframes", "场景合成与时间轴", ""),
+                    ("heygen-hyperframes-cli", "本地预览、检查与渲染", ""),
+                    ("heygen-media-use", "已有音轨与混音", ""),
+                    ("elevenlabs-text-to-speech", "教师旁白与对齐数据", ""),
+                    ("beltsh-ai-video-generation", "授权后生成云端视频素材", "CALL"),
+                ],
+            },
+            {
                 "title_en": "Standalone Utilities",
-                "title_zh": "绝对独立单点工具（0% 域重叠）",
+                "title_zh": "专用工具",
                 "route_note": "taste-design · file-singlify · chronicles",
                 "color_override": "#475569",
                 "tint_override": "#F8FAFC",
@@ -328,7 +341,7 @@ def render_svg() -> str:
     out: list[str] = []
     out.append(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
-        f'aria-label="polish 39-skill routing and domain ownership Sankey diagram">'
+        f'aria-label="polish {total_skills}-entry routing and domain ownership Sankey diagram">'
     )
     out.append(
         """  <defs>
@@ -364,16 +377,16 @@ def render_svg() -> str:
     out.append('  <text x="36" y="38" class="sans title">polish — Skill Routing &amp; Domain Ownership Sankey</text>')
     out.append(
         f'  <text x="36" y="64" class="sans subtitle">'
-        f'{total_skills} Skills 事务归属与路由流向全景：{total_domains} 大意图域 → {total_clusters} 个正交路由簇 → {total_skills} 个原子 Skill（每条流带严格按技能数质量守恒，1 技能 = 22 px）'
+        f'{total_domains} 个领域 → {total_clusters} 个任务组 → {total_skills} 个入口。标记显示 Codex 调用策略。'
         '</text>'
     )
 
-    # KPI badges on header right
+    tags = [tag for domain in PORTFOLIO for group in domain["clusters"] for _, _, tag in group["skills"]]
     kpis = [
         ("TOTAL SKILLS", f"{total_skills}", "#EFF6FF", "#2563EB"),
-        ("TOPOLOGY", f"{total_domains} → {total_clusters} → {total_skills}", "#F0FDFA", "#0D9488"),
-        ("2-WAY ROUTING", "26/26 (100%)", "#F5F3FF", "#7C3AED"),
-        ("AUDIT", f"0 ERR · {total_skills}/{total_skills} Use when", "#FFFBEB", "#B45309"),
+        ("IMPLICIT", str(tags.count("")), "#F0FDFA", "#0D9488"),
+        ("ON DEMAND", str(tags.count("CALL")), "#F5F3FF", "#7C3AED"),
+        ("LEGACY", str(tags.count("OLD")), "#FFFBEB", "#B45309"),
     ]
     kx = W - 36
     for lbl, val, bg, fg in reversed(kpis):
@@ -386,8 +399,8 @@ def render_svg() -> str:
 
     # Column headers
     out.append(f'  <text x="{C1_CARD_X}" y="114" class="sans col-hdr">1. User Intent Super-Domains / 事务大类 ({total_domains})</text>')
-    out.append(f'  <text x="{C2_BAR_L_X}" y="114" class="sans col-hdr">2. Orthogonal Routing Clusters / 正交路由簇 ({total_clusters})</text>')
-    out.append(f'  <text x="{C3_BAR_X}" y="114" class="sans col-hdr">3. Canonical Skills &amp; Owned Responsibilities / {total_skills} 个 Skill 与掌管事务</text>')
+    out.append(f'  <text x="{C2_BAR_L_X}" y="114" class="sans col-hdr">2. Task Groups / 任务组 ({total_clusters})</text>')
+    out.append(f'  <text x="{C3_BAR_X}" y="114" class="sans col-hdr">3. Skill Entries &amp; Responsibilities / {total_skills} 个 Skill 与掌管事务</text>')
 
     # Layer 1: Ribbons (render behind cards/bars)
     out.append('  <g id="ribbons">')
@@ -498,7 +511,7 @@ def render_svg() -> str:
                 out.append(f'    <text x="{tx}" y="{cmid + 13:.1f}" class="sans cl-zh">{html.escape(cl["meta"]["title_zh"])}</text>')
     out.append('  </g>')
 
-    # Layer 4: Column 3 (All 48 skills + role tags + v0.7.0 badges)
+    # Layer 4: Column 3 (Entries and invocation policies)
     out.append('  <g id="skills">')
     for dom in domain_layouts:
         for cl in dom["clusters"]:
@@ -519,20 +532,20 @@ def render_svg() -> str:
                 out.append(f'    <text x="{C3_NAME_X}" y="{ym + 4.2:.1f}" class="mono sk-name">{html.escape(sk["name"])}</text>')
                 out.append(f'    <text x="{C3_ROLE_X}" y="{ym + 4.2:.1f}" class="sans sk-role">{html.escape(sk["role"])}</text>')
                 # Badge
-                if sk["tag"] == "NEW":
+                if sk["tag"] == "CALL":
                     out.append(f'    <rect x="{C3_BADGE_X}" y="{yt + 2.5:.1f}" width="42" height="17" rx="8.5" fill="#059669"/>')
                     out.append(
                         f'    <text x="{C3_BADGE_X + 21}" y="{yt + 14.2:.1f}" text-anchor="middle" '
-                        f'class="sans pill-txt" fill="#FFFFFF">NEW</text>'
+                        f'class="sans pill-txt" fill="#FFFFFF">CALL</text>'
                     )
-                elif sk["tag"] == "UPG":
+                elif sk["tag"] == "OLD":
                     out.append(
                         f'    <rect x="{C3_BADGE_X}" y="{yt + 2.5:.1f}" width="42" height="17" rx="8.5" '
                         f'fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/>'
                     )
                     out.append(
                         f'    <text x="{C3_BADGE_X + 21}" y="{yt + 14.2:.1f}" text-anchor="middle" '
-                        f'class="sans pill-txt" fill="#1D4ED8">+v0.7</text>'
+                        f'class="sans pill-txt" fill="#1D4ED8">OLD</text>'
                     )
     out.append('  </g>')
 
@@ -540,12 +553,12 @@ def render_svg() -> str:
     fy = H - 30
     out.append(f'  <line x1="36" y1="{fy - 22}" x2="{W - 36}" y2="{fy - 22}" stroke="#E2E8F0" stroke-width="1"/>')
     out.append(f'  <rect x="36" y="{fy - 12}" width="42" height="17" rx="8.5" fill="#059669"/>')
-    out.append(f'  <text x="57" y="{fy}" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">NEW</text>')
-    out.append(f'  <text x="86" y="{fy}" class="sans footer">6 new skills in v0.7.0</text>')
+    out.append(f'  <text x="57" y="{fy}" text-anchor="middle" class="sans pill-txt" fill="#FFFFFF">CALL</text>')
+    out.append(f'  <text x="86" y="{fy}" class="sans footer">Explicit invocation</text>')
 
     out.append(f'  <rect x="242" y="{fy - 12}" width="42" height="17" rx="8.5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.8"/>')
-    out.append(f'  <text x="263" y="{fy}" text-anchor="middle" class="sans pill-txt" fill="#1D4ED8">+v0.7</text>')
-    out.append(f'  <text x="292" y="{fy}" class="sans footer">8 incrementally upgraded skills in v0.7.0</text>')
+    out.append(f'  <text x="263" y="{fy}" text-anchor="middle" class="sans pill-txt" fill="#1D4ED8">OLD</text>')
+    out.append(f'  <text x="292" y="{fy}" class="sans footer">Legacy name, explicit invocation</text>')
 
     out.append(
         f'  <text x="{W - 36}" y="{fy}" text-anchor="end" class="sans footer">'
@@ -561,7 +574,7 @@ def main() -> int:
     svg = render_svg()
     OUT_SVG.parent.mkdir(parents=True, exist_ok=True)
     OUT_SVG.write_text(svg, encoding="utf-8")
-    print(f"Wrote {OUT_SVG.relative_to(ROOT)} ({len(svg)} bytes)")
+    print(f"Wrote {OUT_SVG.relative_to(ROOT)} ({len(svg.encode())} bytes)")
     return 0
 
 

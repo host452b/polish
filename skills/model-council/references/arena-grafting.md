@@ -46,7 +46,7 @@ Inspect each losing candidate once more for specific wins worth porting into the
 
 ## Phase F: Verify
 
-Verify the synthesized artifact with real execution (tests, typecheck, build, or runnable reproducer — see `superpowers-verification-before-completion`). If verification catches a defect the arena missed, check whether Phase A was mis-specified (re-frame) or a losing candidate caught it (return to Phase E to graft the fix). Do not paper over it.
+Verify the synthesized artifact with real execution (tests, typecheck, build, or runnable reproducer). If verification catches a defect the arena missed, check whether Phase A was mis-specified (re-frame) or a losing candidate caught it (return to Phase E to graft the fix). Do not paper over it.
 
 ## Track D Output Contract
 

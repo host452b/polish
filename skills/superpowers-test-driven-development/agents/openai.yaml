@@ -1,3 +1,5 @@
 interface:
   display_name: "superpowers-test-driven-development"
   short_description: "Build features and fixes through red-green-refactor cycles"
+policy:
+  allow_implicit_invocation: false

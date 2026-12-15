@@ -1,3 +1,5 @@
 interface:
   display_name: "superpowers-writing-skills"
-  short_description: "Create and refine agent skills through behavioral testing"
+  short_description: "Legacy entry for auditing-agent-skills (behavioral pressure test)"
+policy:
+  allow_implicit_invocation: false

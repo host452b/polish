@@ -1,10 +1,6 @@
 ---
 name: designing-agent-tools-mcp
-description: >-
-  Use when designing or refactoring agent tools, agent-friendly CLIs (--help,
-  --dry-run, JSON output, verification control harnesses), MCP servers, or
-  Skills, fixing tool selection errors or parameter mangling, or scaling 50+
-  tools via active discovery (Agent 工具与友好型 CLI 设计、ACI 防呆、MCP 安全审查、工具按需发现).
+description: Use when designing agent tools, CLIs, MCP schemas, discovery, or error handling for reliable tool calls. 工具接口设计。
 ---
 
 # Designing Agent Tools and MCP Ecosystems

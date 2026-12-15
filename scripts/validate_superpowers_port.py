@@ -37,11 +37,12 @@ EXPECTED = {
         "agents/openai.yaml",
         "seam-and-slicing-guide.md",
         "testing-anti-patterns.md",
+        "test-order.md",
     },
     "superpowers-using-git-worktrees": {"SKILL.md", "agents/openai.yaml"},
-    "superpowers-writing-skills": {
-        "SKILL.md",
-        "agents/openai.yaml",
+    "superpowers-writing-skills": {"SKILL.md", "agents/openai.yaml"},
+    "auditing-agent-skills/references/pressure-testing": {
+        "guide.md",
         "anthropic-best-practices.md",
         "examples/CLAUDE_MD_TESTING.md",
         "graphviz-conventions.dot",
@@ -112,12 +113,14 @@ def main() -> int:
     parser.add_argument("--skill", choices=sorted(EXPECTED))
     args = parser.parse_args()
     names = [args.skill] if args.skill else sorted(EXPECTED)
+    if args.skill == "superpowers-writing-skills":
+        names.append("auditing-agent-skills/references/pressure-testing")
     errors = [error for name in names for error in validate_skill(name)]
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
-    print(f"Validated {len(names)} prefixed Superpowers skill(s).")
+    print(f"Validated {len(names)} Superpowers directories.")
     return 0
 
 

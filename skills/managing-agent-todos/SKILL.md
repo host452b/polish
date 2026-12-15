@@ -1,6 +1,6 @@
 ---
 name: managing-agent-todos
-description: "Use when building, wiring, or running a structured, anti-drop task checklist across any coding agent or custom harness, especially when tasks span 3+ steps, batch item counts must be verified before completion, context compaction wipes in-flight plans, or an agent lacks a native todo_write tool (通用 Agent 待办状态机、防漏项与假完成门禁、MCP/Hook 进度树). For scanning unfinished sessions across closed terminal windows, use takeover-agent-sessions; for KV-cache prompt layout design, use architecting-agent-context."
+description: Use when a batch needs item counts and evidence, work must survive context compaction, or a harness needs persistent task tracking. 批量防漏项、压缩后恢复。
 ---
 
 # Managing Agent Todos (`managing-agent-todos`)
@@ -9,7 +9,7 @@ Provide an ID-stable, delta-patchable, evidence-gated task state machine (`scrip
 
 ## When to Use vs. Skip
 
-- **Use** when a task requires 3+ distinct steps, tracks a batch denominator (`planned_count`), delegates sub-steps across subagents, or runs inside a custom harness / CLI without a hardened native todo tool.
+- **Use** for counted batches, recovery across compaction, or persistent task state in a custom harness.
 - **Skip** for single-step edits, trivial lookups, or purely conversational questions. If the host CLI already provides a built-in `todo_write` / `TodoWrite` / `update_plan` tool and you only need basic in-session progress display without count/evidence gates or MCP wiring, use the host's built-in tool directly.
 
 ## Workflow
@@ -57,7 +57,8 @@ Provide an ID-stable, delta-patchable, evidence-gated task state machine (`scrip
    Before ending a multi-step run (or via the automated `Stop` / `PostCompaction` hook in `todo_engine.py hook`):
    - Verify `todo_engine.py show --session "$SESSION_ID"` has zero leftover `pending` or `in_progress` items (any genuinely blocked item must carry `status="blocked"` + `reason`).
    - On context compaction, re-inject `<todo_state>` at the **conversation tail** (`additionalContext`), never by mutating the static `system` prompt.
-   *Completion criterion:* `todo_engine.py show` confirms all items are `completed`, `cancelled` (with `reason`), or `blocked` (with `reason`), and `python3 "<skill-dir>/scripts/test_todo_engine.py"` exits `0` when modifying the engine.
+   *Completion criterion:* `todo_engine.py show` confirms all items are `completed`, `cancelled` (with `reason`), or `blocked` (with `reason`), and each transition has the required evidence.
+   When changing the engine in a source checkout, run `python3 "<skill-dir>/tests/test_todo_engine.py"`.
 
 ## State-Machine Guardrails
 

@@ -1,4 +1,6 @@
 interface:
   display_name: "session-ketchup"
-  short_description: "Summarize ongoing session progress and bundle all pending human decisions"
+  short_description: "Legacy entry for i-have-adhd-actionable-output (current chat)"
   default_prompt: "Use $session-ketchup to catch me up in plain language on everything that changed since my last message and list every decision waiting on me."
+policy:
+  allow_implicit_invocation: false

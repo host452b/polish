@@ -1,25 +1,14 @@
 ---
 name: superpowers-brainstorming
-description: >-
-  Use when turning a feature or change idea into an approved written design spec
-  and implementation plan through step-by-step collaborative refinement before
-  coding. For code-level module interfaces, types, and seams (/architect) use
-  mattpocock-codebase-design.
+description: Use when the user requests collaborative design or a complex feature needs a written spec to resolve open tradeoffs. 按需协作设计。
 ---
 
 # Brainstorming Ideas Into Designs
 
-Help turn ideas into fully formed designs and specs through natural collaborative dialogue.
-
-Start by understanding the current project context, then ask questions one at a time to refine the idea. Once you understand what you're building, present the design and get user approval.
-
-<HARD-GATE>
-Do NOT invoke any implementation skill, write any code, scaffold any project, or take any implementation action until you have presented a design and the user has approved it. This applies to EVERY project regardless of perceived simplicity.
-</HARD-GATE>
-
-## Anti-Pattern: "This Is Too Simple To Need A Design"
-
-Every project goes through this process. A todo list, a single-function utility, a config change — all of them. "Simple" projects are where unexamined assumptions cause the most wasted work. The design can be short (a few sentences for truly simple projects), but you MUST present it and get approval.
+Use the full design review for explicit brainstorming requests or complex decisions with unresolved tradeoffs.
+For a routine edit with clear requirements, skip the spec and approval steps. Stop this workflow.
+If an approved design still covers the change, reuse it and stop this workflow.
+For a new design, resolve the open decisions with the user before implementation.
 
 ## Checklist
 
@@ -30,7 +19,7 @@ You MUST create a task for each of these items and complete them in order:
 3. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria
 4. **Propose 2-3 approaches** — with trade-offs and your recommendation
 5. **Present design** — in sections scaled to their complexity, get user approval after each section
-6. **Write design doc** — save to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` and commit
+6. **Write design doc** — save to the project spec directory (docs/superpowers/specs/YYYY-MM-DD-&lt;topic&gt;-design.md) and commit
 7. **Spec self-review** — quick inline check for placeholders, contradictions, ambiguity, scope (see below)
 8. **User reviews written spec** — ask user to review the spec file before proceeding
 9. **Transition to implementation planning** — use an available planning skill when one exists; otherwise create a detailed implementation plan directly
@@ -109,7 +98,7 @@ digraph brainstorming {
 
 **Documentation:**
 
-- Write the validated design (spec) to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
+- Write the validated design (spec) to the project spec directory (docs/superpowers/specs/YYYY-MM-DD-&lt;topic&gt;-design.md)
   - (User preferences for spec location override this default)
 - Use elements-of-style:writing-clearly-and-concisely skill if available
 - Commit the design document to git

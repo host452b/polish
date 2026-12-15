@@ -1,11 +1,6 @@
 ---
 name: prompt-polish
-description: >-
-  Use when a user hands you a raw question or task and wants it rewritten into
-  stronger bilingual LLM prompts ("帮我优化提示词 / 把这个问题改写成更好的 prompt / 提示词重构 /
-  optimize this prompt / prompt polishing") for reasoning, MCQ, extraction,
-  compliance, creative, structured-output, or vague-requirement tasks. For
-  removing AI tells from human-facing docs or drafts use unslop-writing.
+description: Use when the user wants a raw question or task rewritten as English and Chinese LLM prompts. 帮我优化提示词、改写提问、双语 Prompt。
 ---
 
 # Prompt Polish（提示词策略优化）
@@ -92,7 +87,7 @@ description: >-
 | Step-Back Prompting（退一步提示） | 先别急着解题：先让模型抽象出「这类问题背后的通用原理 / 定律 / 公式」并写出来，再用它分步求解 | 物理化学 / 数学定理应用、需先选对方法或框架、易被表面细节带偏的题 |
 | ReAct | "按 思考 → 行动 → 观察 循环：先想做什么、再行动、再判断是否调整"（有工具/检索时最佳） | Agent、工具调用、检索+推理 |
 
-> 每项的完整模板、原理与来源见 [references/strategies.md](../../references/strategies.md)。
+> 每项的完整模板、原理与来源见 [references/strategies.md](references/strategies.md)。
 
 ## 一个完整示例
 
@@ -149,4 +144,4 @@ A. 51    B. 57    C. 61    D. 91
 - **Self-Consistency（自洽性检查）**（需多次独立运行后投票；单提示场景下用 `Self-Contrast（反向验证）` 替代）
 - **Temp-Decay Sampling（温度衰减解码）**（需按 token 调温度，属解码参数）
 
-若用户**确实掌握 API/解码控制或可多轮编排**，这三项的原始模板见 [references/strategies.md](../../references/strategies.md) 末尾，可作为提示词之外的"设置与流程"建议提供——但那已超出"只输出一个代码块，内含 English Prompt 和中文提示词"的默认契约，需先与用户确认。
+若用户**确实掌握 API/解码控制或可多轮编排**，这三项的原始模板见 [references/strategies.md](references/strategies.md) 末尾，可作为提示词之外的"设置与流程"建议提供——但那已超出"只输出一个代码块，内含 English Prompt 和中文提示词"的默认契约，需先与用户确认。

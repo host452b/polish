@@ -1,15 +1,12 @@
 ---
 name: parallel-swarm
-description: >-
-  Use when fanning out N concurrent workers in the current session to audit
-  packages, verify disjoint slices, run parallel exploration, or race
-  independent attempts and consolidate results into one compact report without
-  bloating main context (/swarm, 并发分片扫描、多工蜂批量核查). For designing
-  multi-agent software architectures use orchestrating-multi-agent-workflows; for
-  cross-model debate or artifact grafting use model-council.
+description: Use when the user explicitly requests concurrent workers in this session for independent slices or competing attempts (/swarm). 明确要求并发分工。
 ---
 
 # parallel-swarm
+
+Start only when the user explicitly requests concurrent agents and the host permits delegation.
+For ordinary batch work, continue without workers.
 
 Fan out N concurrent workers with self-contained briefs, enforce provenance and write isolation, and return one consolidated report so raw worker logs never overwhelm the main context window.
 

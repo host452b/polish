@@ -8,14 +8,14 @@ license: Apache-2.0
 
 Adapted from [heygen-com/hyperframes](PROVENANCE.md).
 
-Use [heygen-hyperframes-cli](../heygen-hyperframes-cli/SKILL.md) for CLI execution.
+Use `heygen-hyperframes-cli` for CLI execution.
 Read [mixing](references/mixing.md) for gain, fades, automation, effects, and audio buses.
 
 ## Ownership
 
 - Reuse supplied or approved media and record its source and usage rights.
 - Keep render inputs in the project. Do not fetch media during rendering.
-- Use [elevenlabs-text-to-speech](../elevenlabs-text-to-speech/SKILL.md) for all teacher narration generation.
+- Use `elevenlabs-text-to-speech` for all teacher narration generation.
 - Do not synthesize, clone, replace, or regenerate teacher narration through HyperFrames or HeyGen.
 - Use the existing narration audio and its alignment for captions, highlights, and ducking.
 - Keep narration, music, and effects on separate tracks.

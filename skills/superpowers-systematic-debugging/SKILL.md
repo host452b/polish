@@ -1,11 +1,6 @@
 ---
 name: superpowers-systematic-debugging
-description: >-
-  Use when a bug has already surfaced and logs, stack traces, failing tests, or
-  issue symptoms are supplied (symptom-driven root-cause debugging before
-  proposing fixes). For exploratory repo-reading bug audits without clear
-  symptoms use find-a-bug; for full-repo C++/Python contract sweeps use
-  project-bug-hunting.
+description: Use when investigating a specific failure, crash, test regression, error log, stack trace, or reported symptom. 已知故障、根因定位。
 ---
 
 # Systematic Debugging
@@ -28,7 +23,7 @@ If you haven't completed Phase 1, you cannot propose fixes.
 
 ## When to Use
 
-Use for ANY technical issue:
+Use for a reported failure with an observable symptom, such as the following cases.
 - Test failures
 - Bugs in production
 - Unexpected behavior
@@ -186,7 +181,7 @@ You MUST complete each phase before proceeding to the next.
    - Automated test if possible
    - One-off test script if no framework
    - MUST have before fixing
-   - Use the `superpowers-test-driven-development` skill for writing proper failing tests
+   - For critical changes or requested TDD, use `superpowers-test-driven-development` for failing tests
 
 2. **Implement Single Fix**
    - Address the root cause identified
@@ -296,9 +291,9 @@ These techniques are part of systematic debugging and available in this director
 - **`defense-in-depth.md`** - Add validation at multiple layers after finding root cause
 - **`condition-based-waiting.md`** - Replace arbitrary timeouts with condition polling
 
-**Related skills:**
-- **superpowers-test-driven-development** - For creating failing test case (Phase 4, Step 1)
-- **superpowers-verification-before-completion** - Verify fix worked before claiming success
+**Verification:**
+- **superpowers-test-driven-development** - Optional for critical changes or requested TDD
+- Rerun the reproducer on the changed revision. Check the exit status and actual output.
 
 ## Real-World Impact
 

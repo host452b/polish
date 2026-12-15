@@ -1,15 +1,15 @@
 ---
 name: find-a-bug
-description: >-
-  Use when doing exploratory bug testing or uncertainty-first defect audits
-  starting from reading a repo, module boundaries, contracts, or ambiguous
-  cross-cutting failures where premises are unverified. When concrete logs,
-  stack traces, or reproducers are already supplied use
-  superpowers-systematic-debugging; for full-repo C++/Python 7-contract sweeps
-  use project-bug-hunting.
+description: Use when exploring unknown defects in a module or auditing an entire C++, Python, or mixed repository across seven contract groups. 探索性找错、全仓契约排查。
 ---
 
 # Find a Bug: Uncertainty-First Defect Investigation
+
+## Choose one investigation
+
+For a repository-wide C++ or Python contract audit, follow the [seven-group sweep](references/repository-sweep.md) and stop there.
+For a supplied failure or reproducer, use `superpowers-systematic-debugging` when available.
+For an exploratory investigation of a particular path, continue below.
 
 Separate verified facts, user statements, inferences, and unknowns before acting. Prioritize evidence that could disprove the current approach. The goal is to identify an evidence-backed defect and decide what to do next. Finding no confirmed defect is a valid outcome; never invent a bug to satisfy a delivery expectation.
 

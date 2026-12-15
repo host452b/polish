@@ -1,12 +1,6 @@
 ---
 name: mattpocock-writing-for-agents
-description: >-
-  Use when structuring, drafting, refactoring, or pruning agent-consumed
-  documents (AGENTS.md, CLAUDE.md, SKILL.md, context pointers, completion
-  criteria, progressive disclosure). For static linting and surgical polishing
-  of existing skills use auditing-agent-skills; for subagent pressure-testing
-  use superpowers-writing-skills; for human-facing prose cleanup use
-  unslop-writing.
+description: Use when drafting or restructuring agent instructions, AGENTS.md, CLAUDE.md, SKILL.md, or context pointers for selective reading. 编写智能体文档。
 ---
 
 Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / `CLAUDE.md`, a doc reached by a pointer. The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output.

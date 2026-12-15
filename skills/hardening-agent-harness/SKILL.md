@@ -1,6 +1,6 @@
 ---
 name: hardening-agent-harness
-description: Use when building, auditing, or debugging an agent runtime or Harness for reliability and fragility — including premature completion, silent data fabrication on tool failure, infinite retry loops, hung streaming connections, cross-provider trajectory failover, duplicate non-idempotent side effects, sandbox escapes, or prompt-injection exfiltration (Agent 与 Harness 脆弱性加固、防编造数据、防死循环与死亡螺旋、幂等与跨模型接管).
+description: Use when diagnosing agent runtime failures, premature completion, fragile harness logic, or missing recovery and verification controls. 运行时加固。
 ---
 
 # Hardening Agent Harnesses Against Fragility

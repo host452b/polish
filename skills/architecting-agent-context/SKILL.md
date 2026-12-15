@@ -1,6 +1,6 @@
 ---
 name: architecting-agent-context
-description: Use when designing an agent context window, structuring system prompts and API message loops, diagnosing TTFT spikes or low KV-cache hit rates, managing reasoning or preserved-thinking blocks across turns, building an agent status bar, or choosing between context compression and subagent isolation (上下文工程、KV Cache 命中率下降、状态栏设计、上下文压缩与子 Agent 隔离).
+description: Use when designing system prompts, context windows, message loops, or compaction, or diagnosing TTFT and KV cache misses. 上下文工程。
 ---
 
 # Architecting Agent Context

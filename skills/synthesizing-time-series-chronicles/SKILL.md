@@ -1,6 +1,6 @@
 ---
 name: synthesizing-time-series-chronicles
-description: "Use when turning timestamped records, event logs, changelogs, incident histories, release notes, telemetry archives, or multi-period corpora into longitudinal trend analyses, Sankey or velocity visualizations, evolutionary chronicles, or living multi-chapter compendia and PDFs (时间序列数据总结、跨期热点与桑基流向可视化、发展演进编年史、活体教材或厚报告自动合编). For point-in-time latency or speedup validation, use benchmark-checklist."
+description: Use when turning timestamped logs, incidents, changelogs, release notes, or telemetry into a chronology or flow diagram. 时间序列编年史。
 allowed-tools:
   - read
   - grep
