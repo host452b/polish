@@ -1,0 +1,3 @@
+interface:
+  display_name: "heygen-hyperframes-cli"
+  short_description: "Check, preview, and render HyperFrames projects"

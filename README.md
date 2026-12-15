@@ -6,11 +6,17 @@
 
 `polish` is a Claude Code, Codex CLI, Cursor CLI, and Devin CLI skill/plugin collection for selected personal and adapted skills. The repo/plugin package is named `polish`; individual skill names stay stable so existing triggers and installs do not break.
 
-Plugin version: **0.7.1**, shared by the Devin, Codex, Claude Code, and Cursor manifests.
+Plugin version: **0.8.0**, shared by the Devin, Codex, Claude Code, and Cursor manifests.
 
 Each skill uses one lowercase kebab-case name for its directory, `SKILL.md` frontmatter `name`, invocation identifier, and `agents/openai.yaml` `interface.display_name`. For example, `git-commit-message` is displayed as `git-commit-message` and invoked as `$git-commit-message` (or `/polish:git-commit-message` in Claude Code and Devin CLI).
 
 Currently included:
+
+- `heygen-hyperframes` - adapts HeyGen's deterministic HTML composition contract.
+- `heygen-hyperframes-cli` - checks, previews, renders, and diagnoses HyperFrames projects.
+- `heygen-media-use` - places existing media and mixes audio without generating teacher narration.
+- `elevenlabs-text-to-speech` - generates narration with alignment for captions and word highlights.
+- `english-course-director` - applies teaching rules and source, timing, and rendered-video acceptance gates.
 
 - `model-council` - runs blind cross-family multi-model deliberation, Track D artifact arena & cross-vendor grafting (`/arena`), niche/long-tail knowledge-distribution relay (protecting `1/N` exact anchors from majority-vote erasure), and Devin Fusion `1x` neutral Fact Pack + spec-brief handoffs (`scripts/council_runner.py`).
 - `deslop-code` - strips AI-generated code slop, unnecessary internal defensive checks, narration comments (strict 5-item keep-list), and unsafe lint/type suppressions from a branch diff before commit or PR, proposing structural encodings for verified constraint comments.
@@ -53,6 +59,8 @@ Currently included:
 - `evaluating-evolving-agents` - evaluates `Model + Harness` systems with `Pass@k` / `Pass^k`, Dual-Control verifiers, paired McNemar/bootstrap stats (`scripts/paired_eval_stats.py`), trajectory-prefix regressions, and 4-carrier / post-training routing.
 
 ## Portfolio Orthogonality & Routing
+
+The diagram and metrics below describe the prior 39-skill routing review. They exclude later additions.
 
 ![polish 39-skill routing and domain ownership Sankey diagram](docs/assets/skill-routing-sankey.svg)
 
@@ -140,6 +148,40 @@ ln -s "$(pwd)/polish/skills/prompt-polish" ~/.config/devin/skills/prompt-polish
 Use plugin install when you want the whole collection as it grows. Use manual symlinks when you only want a specific skill in a specific tool or project.
 
 ## Skills
+
+### Narrated English video production
+
+The `heygen-` and `elevenlabs-` prefixes identify the upstream sources.
+The four external skills are selective adaptations from two repositories.
+`english-course-director` supplies the local teaching rules.
+
+| Task | Skill |
+| --- | --- |
+| HTML composition and scene contract | `heygen-hyperframes` |
+| Preview, checks, local rendering, and recovery | `heygen-hyperframes-cli` |
+| Existing assets, mixing, and ducking | `heygen-media-use` |
+| Narration and actual audio alignment | `elevenlabs-text-to-speech` |
+| Teaching decisions and acceptance gates | `english-course-director` |
+
+Invoke `$english-course-director` to produce a lesson from textbook images.
+Use `/polish:english-course-director` in Claude Code.
+Install the five skills together when using individual skill installation:
+
+```bash
+npx skills add host452b/polish --skill heygen-hyperframes --skill heygen-hyperframes-cli --skill heygen-media-use --skill elevenlabs-text-to-speech --skill english-course-director
+```
+
+The CLI skill pins HyperFrames independently from the polish plugin version.
+Local rendering needs Node.js 22.19+, FFmpeg, and FFprobe.
+Speech generation needs an authorized ElevenLabs key, voice, and budget.
+The timestamp workflow requires the with-timestamps endpoint. Audio-only examples do not provide alignment.
+
+Optional registry and reference-reconstruction skills are not bundled.
+The default workflow does not require Emil skills or Scribe transcription.
+This collection includes no golden sample and makes no model-specific audio or video capability guarantee.
+A missing final audio or video inspection remains unverified.
+
+See [third-party notices](THIRD_PARTY_NOTICES.md) and [upstream mappings](upstream-sources.json).
 
 ### `model-council`
 
@@ -536,11 +578,17 @@ When adding skills, keep each skill name stable under `skills/<skill-name>/`. Th
 
 `polish` 是一个面向 Claude Code、Codex CLI、Cursor CLI 和 Devin CLI 的个人自制与适配 skill/plugin 集合。repo/plugin 包名叫 `polish`；里面每个 skill 的名字保持稳定，避免已有触发方式和安装路径失效。
 
-插件版本：**0.7.1**，Devin、Codex、Claude Code 和 Cursor 四份清单使用同一版本号。
+插件版本：**0.8.0**，Devin、Codex、Claude Code 和 Cursor 四份清单使用同一版本号。
 
 每个 skill 的目录名、`SKILL.md` frontmatter `name`、调用标识和 `agents/openai.yaml` 中的 `interface.display_name` 使用同一个小写连字符名称。例如，`git-commit-message` 的显示名就是 `git-commit-message`，调用时使用 `$git-commit-message`（Claude Code 与 Devin CLI 中为 `/polish:git-commit-message`）。
 
 当前包含：
+
+- `heygen-hyperframes` - 移植 HeyGen 的 HTML 场景与确定性渲染契约。
+- `heygen-hyperframes-cli` - HyperFrames 检查、预览、渲染与故障恢复。
+- `heygen-media-use` - 复用已有素材与混音，不生成或替换教师旁白。
+- `elevenlabs-text-to-speech` - ElevenLabs 旁白合成，优先使用实际音频的字符级对齐数据。
+- `english-course-director` - 轻量英语课程业务规则与教材保真、音轴、成片审查三项验收。
 
 - `model-council` - 融合 Model Council 异构盲审、Track D 产物赛马与跨厂商盲评嫁接（`/arena`）、Multiagent 跨缝交叉核验与 Devin Fusion `1x` 中立 Fact Pack 侦察及契约式委派，支持多模型综合裁决、多模型看法对比与冷门长尾领域跨模型知识分布接力（内置 `scripts/council_runner.py` 保护 `1/N` 独有锚点免被多数票抹平，并拦截同族回声伪共识）。
 - `deslop-code` - 提交/PR 前清理当前分支 diff 中的 AI 冗余抽象、可信内部多余防御检查、废话注释（严格 5 条保留白名单）以及压制真 bug 的 lint/type 抑制项，并为已验证的真实约束提供类型/测试/lint 固化方案。
@@ -583,6 +631,8 @@ When adding skills, keep each skill name stable under `skills/<skill-name>/`. Th
 - `evaluating-evolving-agents` - 评估与持续进化 `Model + Harness`：区分 `Pass@k` 与 `Pass^k`、双控环境、配对 McNemar/Bootstrap 显著性（`scripts/paired_eval_stats.py`）、首错轨迹前缀回归与四载体/后训练分流。
 
 ## 技能正交度与路由总览
+
+下方图表与指标保留此前 39 项 Skill 的路由审查快照，不包含后续新增项。
 
 ![polish 39 个 Skill 路由与事务归属桑基图](docs/assets/skill-routing-sankey.svg)
 
@@ -670,6 +720,29 @@ ln -s "$(pwd)/polish/skills/prompt-polish" ~/.config/devin/skills/prompt-polish
 如果你想随着仓库扩展使用整个集合，优先用 plugin 安装；如果只想在某个工具或项目里启用单个 skill，再用手动软链。
 
 ## Skills
+
+### 英语教学视频制作
+
+`heygen-` 与 `elevenlabs-` 前缀表明来源。首版移植两个上游仓库中的四个外部 Skill，另加本地业务 Skill `english-course-director`。
+
+| 职责 | Skill |
+| --- | --- |
+| HTML 场景与渲染契约 | `heygen-hyperframes` |
+| 检查、预览、本地渲染与恢复 | `heygen-hyperframes-cli` |
+| 已有素材、混音与音量闪避 | `heygen-media-use` |
+| 旁白生成及实际音频对齐 | `elevenlabs-text-to-speech` |
+| 教学规则与三项验收 | `english-course-director` |
+
+使用 `$english-course-director` 从教材图片制作课程；Claude Code 使用 `/polish:english-course-director`。
+按单个 Skill 安装时，需同时安装上表五项；完整插件已包含这五项。
+HyperFrames CLI 独立固定版本，本地渲染要求 Node.js 22.19+、FFmpeg 和 FFprobe。
+ElevenLabs 合成需要已有授权的 API Key、音色与预算。
+时间轴流程使用带时间戳接口，普通音频合成示例不会自动返回对齐数据。
+
+未捆绑可选 registry、样片重建、Emil 或 Scribe Skill。
+仓库不包含虚构 Golden Sample，也不假设模型具有宿主未提供的视听工具。
+无法检查最终成片及其音轨时，必须报告未验证。
+来源提交与本地改动见 [第三方声明](THIRD_PARTY_NOTICES.md) 及各 Skill 的 `PROVENANCE.md`。
 
 ### `model-council`
 

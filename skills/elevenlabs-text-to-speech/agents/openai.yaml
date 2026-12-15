@@ -1,0 +1,3 @@
+interface:
+  display_name: "elevenlabs-text-to-speech"
+  short_description: "Generate ElevenLabs narration with audio alignment"

@@ -387,6 +387,54 @@
           "notes": "Generalized skill-compiler rules (plain-YAML colon/# hazards, Markdown #anchor verification, 8K thin-router budget, cross-skill DAG checks, self-locating scripts, model-scaffolding expiry comments, Step-0 fast paths, ask-once gates, and paired anti-hacking stop-loss caps) from scripts/check.ts and skills/."
         }
       ]
+    },
+    {
+      "id": "heygen-com-hyperframes",
+      "repo": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "license": "Apache-2.0",
+      "commit": "b07954d2dac349ef13dd17a6084c40c128396a3d",
+      "synced_at": "2026-12-15",
+      "entries": [
+        {
+          "skill": "heygen-hyperframes",
+          "local_path": "skills/heygen-hyperframes",
+          "upstream_path": "skills/hyperframes",
+          "mode": "adapted",
+          "notes": "Selective port with source prefix. See local PROVENANCE.md for retained resources and intentional changes."
+        },
+        {
+          "skill": "heygen-hyperframes-cli",
+          "local_path": "skills/heygen-hyperframes-cli",
+          "upstream_path": "skills/hyperframes-cli",
+          "mode": "adapted",
+          "notes": "Selective port with source prefix. See local PROVENANCE.md for retained resources and intentional changes."
+        },
+        {
+          "skill": "heygen-media-use",
+          "local_path": "skills/heygen-media-use",
+          "upstream_path": "skills/media-use",
+          "mode": "adapted",
+          "notes": "Selective port with source prefix. See local PROVENANCE.md for retained resources and intentional changes."
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-skills",
+      "repo": "elevenlabs/skills",
+      "url": "https://github.com/elevenlabs/skills",
+      "license": "MIT",
+      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+      "synced_at": "2026-12-15",
+      "entries": [
+        {
+          "skill": "elevenlabs-text-to-speech",
+          "local_path": "skills/elevenlabs-text-to-speech",
+          "upstream_path": "text-to-speech",
+          "mode": "adapted",
+          "notes": "Selective port with source prefix. See local PROVENANCE.md for retained resources and intentional changes."
+        }
+      ]
     }
   ]
 }

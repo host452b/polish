@@ -301,3 +301,20 @@ a copy of the License at `http://www.apache.org/licenses/LICENSE-2.0`.
 Unless required by applicable law or agreed to in writing, software distributed
 under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
 CONDITIONS OF ANY KIND, either express or implied.
+
+## HeyGen HyperFrames
+
+`heygen-hyperframes`, `heygen-hyperframes-cli`, and `heygen-media-use` selectively adapt
+[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/b07954d2dac349ef13dd17a6084c40c128396a3d)
+at `b07954d2dac349ef13dd17a6084c40c128396a3d`. Each skill includes the upstream Apache-2.0 license.
+Local PROVENANCE.md files identify selected directories and changes.
+The port retains composition, CLI checking, and mixing contracts.
+It omits the upstream plugin launcher, telemetry instructions, automatic skill installation, and paid media generation.
+
+## ElevenLabs text to speech
+
+`elevenlabs-text-to-speech` adapts
+[elevenlabs/skills](https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/text-to-speech)
+at `19f67eb4da5a6f66466f2f57baf01909d137241f` under MIT. The skill includes the upstream copyright and license in its LICENSE file.
+Local changes add a source prefix and a timestamp-first narration workflow.
+See its PROVENANCE.md for details.

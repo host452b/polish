@@ -1,0 +1,3 @@
+interface:
+  display_name: "heygen-hyperframes"
+  short_description: "Compose deterministic HyperFrames video scenes"
