@@ -195,9 +195,10 @@ See [the skill](skills/consistent-term-translation-polish-guard/SKILL.md).
 
 Paste a startup idea, pitch, business plan, or YC application, or attach the document. The first sentence names the main flaw, evidence gap, or remaining risk. The independent simulation gives up to three objections and one test that could change the verdict. It does not predict admission.
 
-The reviewer distinguishes claims, inferences, and missing evidence. It can reject the proposal, flag insufficient evidence, or recommend further discussion. New evidence can change earlier objections.
+The reviewer focuses on one question that could change the decision. For an idea, it asks about a real incident. For a prototype, it compares the same task with the current workaround. For a live product, it examines what users actually do.
 
 - For a short review, try `Use $yc-rejection-simulator to critique this pitch.`
+- Ask to `show the evidence` for the strongest case, each objection, and what could change the verdict.
 - Add `include scores` for separate Problem and Solution scores on a 0–100 scale.
 - Ask for `draw the unicorn vision` to replace the review with three acts about initial adoption, expansion, and scale.
 
@@ -722,9 +723,10 @@ ln -s "$(pwd)/polish/skills/prompt-polish" ~/.config/devin/skills/prompt-polish
 
 直接粘贴创业想法、路演材料、商业计划或 YC 申请，也可以上传附件。独立模拟评审会在首句点明核心问题、证据缺口或最大风险，给出最多三条有据可查的质疑和一个能改变判断的测试。它不预测录取结果。
 
-评审区分自述、推断与信息缺失。根据证据，可以模拟拒绝、指出证据不足或建议继续讨论。补充证据后会复核原有质疑。
+评审会选一个足以改变判断的问题追问。只有想法时，问最近发生的具体经历。有原型时，对比同一个任务用新旧办法怎么做。已有用户时，追问他们实际做了什么。
 
 - `用 $yc-rejection-simulator 挑一下这份方案的毛病。` 默认得到精简短评。
+- 加上 `展开依据`，查看最强成立理由、逐条质疑的证据和能推翻质疑的结果。
 - 加上 `带评分`，文末会分别给出 Problem 和 Solution 两项评分（0–100）及依据。
 - 指定 `反向推演`，则跳过拒信，用三幕写出从窄切口到意外扩张、再到规模化的可能路径。
 
