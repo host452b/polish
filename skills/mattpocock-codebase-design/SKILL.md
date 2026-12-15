@@ -1,11 +1,6 @@
 ---
 name: mattpocock-codebase-design
-description: >-
-  Use when designing or improving module interfaces, sketching types, signatures,
-  and module boundaries before coding (/architect), finding deepening
-  opportunities, deciding seam placement, or applying boundary and data-shape
-  discipline. For collaborative design specs and implementation plans use
-  superpowers-brainstorming.
+description: Use when designing module boundaries, deep modules, interfaces, types, or test seams before implementation (/architect). 模块设计、接口重构。
 ---
 
 # Codebase Design

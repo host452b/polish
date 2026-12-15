@@ -1,11 +1,6 @@
 ---
 name: metric-hillclimb
-description: >-
-  Use when iteratively optimizing a single quantitative metric (throughput,
-  latency, memory, build time, eval score) via repeated hypothesis, edit,
-  measurement, and keep-or-revert cycles toward a target (指标爬坡优化、持续压测提速、迭代刷分).
-  For auditing a single benchmark claim use benchmark-checklist; for AI agent
-  post-training or harness evolution routing use evaluating-evolving-agents.
+description: Use when iteratively optimizing one measurable target such as latency, throughput, memory use, build time, or evaluation score. 单指标迭代优化。
 ---
 
 # metric-hillclimb
@@ -45,7 +40,7 @@ Read `decision.tsv` before forming each new hypothesis so the loop never repeats
 For each iteration:
 
 1. **Ground the hypothesis in architecture or profiling:** State a specific causal mechanism (`"eliminate per-row regex compilation inside parseRow which accounts for 34% of CPU samples"`), never vague guesses (`"try memoizing something"`).
-2. **Execute one isolated edit:** Make the smallest clean change testing that hypothesis. When multiple independent hypotheses are live and the host supports background subagents, fan them into isolated git worktrees (see `superpowers-using-git-worktrees`) and measure each against the same frozen harness.
+2. **Execute one isolated edit:** Make the smallest clean change testing that hypothesis. Test hypotheses sequentially unless the user requests parallel trials and the host permits them. Isolate concurrent trials and use the same frozen harness.
 3. **Measure and gate:** Run the frozen harness (before vs. after under matching conditions) and run the regression gate.
 4. **Keep or revert immediately:**
    - **Keep** ONLY when the metric moves clearly past measurement noise AND the regression gate stays green. Correctness and simplicity outrank the number: **revert** a win that breaks behavior, and **keep** a simplification that holds the metric (Laziness Protocol).

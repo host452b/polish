@@ -8,9 +8,9 @@ license: Apache-2.0
 
 Adapted from [heygen-com/hyperframes](PROVENANCE.md).
 
-Use [heygen-hyperframes-cli](../heygen-hyperframes-cli/SKILL.md) for execution, preview, and rendering.
-Use [heygen-media-use](../heygen-media-use/SKILL.md) for existing media and audio mixing.
-Use [elevenlabs-text-to-speech](../elevenlabs-text-to-speech/SKILL.md) for narration generation.
+Use `heygen-hyperframes-cli` for execution, preview, and rendering.
+Use `heygen-media-use` for existing media and audio mixing.
+Use `elevenlabs-text-to-speech` for narration generation.
 
 ## Render contract
 
@@ -27,7 +27,7 @@ Use [elevenlabs-text-to-speech](../elevenlabs-text-to-speech/SKILL.md) for narra
 - Let the renderer control media playback and seeking.
 - Give each audio element an `id` so the renderer includes it in the mix.
 - Use separate audio elements for narration, music, and replacement sound.
-- Use project-relative `assets/...` paths without a leading slash, including in sub-compositions.
+- Resolve paths from the project root under `assets`, including in sub-compositions. Omit the leading slash.
 - Put scene styles, markup, and scripts inside a `template` element.
 - Style each scene root with `#root`.
 - Use stable element IDs and editable text, color, and media variables.

@@ -1,12 +1,6 @@
 ---
 name: orchestrating-multi-agent-workflows
-description: >-
-  Use when choosing single-agent vs workflow vs multi-agent architectures,
-  designing orchestration topologies, Proposer-Reviewer/MEA loops, virtual
-  filesystems, or A2A protocols, or debugging multi-agent conflicts, cascading
-  distortion, or runaway spawning (多Agent拓扑编排与Loop工程). For cross-model debate
-  or arena grafting use model-council; for concurrent slice fan-out in this chat
-  use parallel-swarm.
+description: Use when choosing single-agent or multi-agent architectures, designing workflow topologies, or defining coordination and review protocols. 多智能体架构。
 ---
 
 # Orchestrating Multi-Agent Workflows and Loops

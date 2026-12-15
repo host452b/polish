@@ -1,12 +1,6 @@
 ---
 name: model-council
-description: >-
-  Use when the user asks for Model Council, wants a synthesized multi-model
-  discussion or second opinion, runs a multi-model code/design arena with
-  cross-judge grafting (/arena), or faces a niche long-tail domain needing
-  cross-model knowledge relay (多模型讨论、赛马嫁接、冷门领域知识接力). For
-  architecting multi-agent codebases use orchestrating-multi-agent-workflows;
-  for parallel slice coverage use parallel-swarm.
+description: Use when the user requests a model council, cross-model second opinion, debate, or synthesis of competing model outputs. 多模型会诊。
 ---
 
 # Model Council (Fusion-Enhanced Multi-Model Synthesis & Knowledge Relay)

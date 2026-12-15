@@ -1,12 +1,6 @@
 ---
 name: find-blind-spots
-description: >-
-  Use when exploring unfamiliar technical domains, language/framework idioms,
-  unspoken engineering conventions, architectural assumptions, or post-launch
-  verification gaps, or running a lightweight blind-spot pass at consequential
-  engineering checkpoints (陌生领域代码习惯、工程盲点、上线坑与最小验证). For tracing how
-  existing code runs or git/PR history (/how, /why) use codebase-onboarding; for
-  product/market critique use yc-rejection-simulator.
+description: Use when looking for hidden assumptions, domain knowledge gaps, or unfamiliar framework conventions that could undermine a technical plan. 盲区排查。
 ---
 
 # find-blind-spots

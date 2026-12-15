@@ -1,4 +1,4 @@
 interface:
   display_name: "find-a-bug"
-  short_description: "Exploratory repo-reading defect audit with evidence gates"
+  short_description: "Explore a module or audit seven contract groups across a repository"
   default_prompt: "Use $find-a-bug to inspect this repository path, verify decision-critical unknowns with an evidence ledger, and trace any confirmed bug's regression commit."

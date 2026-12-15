@@ -1,6 +1,6 @@
 > Adapted from `hyperframes/references/runtimes.md` in heygen-com/hyperframes at `b07954d2dac349ef13dd17a6084c40c128396a3d`.
 > Local change: remove pointers to unbundled film and path-tracing references.
-> Use the pinned CLI command in [heygen-hyperframes-cli](../../heygen-hyperframes-cli/SKILL.md) for all CLI examples.
+> Replace `npx hyperframes` in these examples with `HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_NO_TELEMETRY=1 npx --yes hyperframes@0.10.45` unless the user selects another version.
 
 # Animation runtimes
 

@@ -1,4 +1,6 @@
 interface:
   display_name: "project-bug-hunting"
-  short_description: "Explore unknown defects through project contracts"
+  short_description: "Legacy entry for find-a-bug (repository sweep)"
   default_prompt: "Use $project-bug-hunting to explore this repository for unknown functional defects and contract inconsistencies, then report reproducible evidence and coverage limits."
+policy:
+  allow_implicit_invocation: false

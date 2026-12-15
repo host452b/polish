@@ -16,7 +16,7 @@ The current skill is `prompt-polish`.
 - `.cursor-plugin/plugin.json` contains Cursor plugin metadata.
 - `skills/<skill-name>/SKILL.md` is the canonical location for each skill.
 - `skills/prompt-polish/SKILL.md` is the canonical implementation of the current prompt-polishing skill.
-- `references/strategies.md` supports `prompt-polish`; keep links from the skill relative to its nested location.
+- `references/strategies.md` supports `prompt-polish`; keep the standalone copy in `skills/prompt-polish/references/` in sync. Adjust its relative return link.
 
 Do not put canonical skill instructions in a root-level `SKILL.md`. Root docs are for repo-level documentation only.
 
@@ -35,6 +35,9 @@ For the repository maintenance mode `update-and-sync`, follow [the upstream revi
 
 ## Verification
 
+Match completion claims to the actual target, command output, and exit status.
+Rerun affected checks when inputs change. Report failed or skipped checks.
+
 Run these checks after changing manifests, docs, or skills:
 
 ```bash
@@ -47,5 +50,6 @@ for skill in skills/*/SKILL.md; do
   python3 /Users/joejiang/.codex/skills/.system/skill-creator/scripts/quick_validate.py "$(dirname "$skill")"
 done
 python3 /Users/joejiang/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py .
+python3 -B scripts/validate_skill_routing.py  # Requires PyYAML
 git diff --check
 ```

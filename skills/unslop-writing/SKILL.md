@@ -1,12 +1,6 @@
 ---
 name: unslop-writing
-description: >-
-  Use when editing human-facing prose, technical docs, READMEs, PR descriptions,
-  or drafts to remove AI tells, buzzwords, and robotic cadence in English or
-  Chinese (文档去 AI 味、删黑话废话). For restating a chat reply simply (/bro) use
-  i-have-adhd-actionable-output; for EN/ZH term consistency use
-  consistent-term-translation-polish-guard; for prompt rewriting use
-  prompt-polish; for SKILL.md/AGENTS.md use mattpocock-writing-for-agents.
+description: Use when editing human-facing prose, docs, READMEs, or PR drafts to remove buzzwords, filler, or robotic phrasing. 去除文案 AI 味。
 ---
 
 # unslop-writing

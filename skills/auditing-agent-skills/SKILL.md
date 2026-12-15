@@ -1,10 +1,18 @@
 ---
 name: auditing-agent-skills
-description: >-
-  Use when scanning, linting, diagnosing, or surgically refactoring existing SKILL.md, AGENTS.md, or CLAUDE.md packages for SDO shortcuts, broken links or #anchors, cross-skill DAG cycles, context sprawl, repeated prose rules, unprovable completion, KV-cache busting, prompt injection, or flat skill benefit (扫描与改善 Skill 缺陷、重复文字转检查脚本、真实产物闭环与四层收益漏斗诊断). For drafting prose from scratch use mattpocock-writing-for-agents; for subagent pressure-testing use superpowers-writing-skills.
+description: Use when auditing or improving existing SKILL.md, AGENTS.md, or CLAUDE.md files, checking trigger overlap, or pressure-testing skill behavior. 技能审计、触发冲突、行为压测。
 ---
 
 # Auditing and Polishing Agent Skills
+
+## Choose the test
+
+For a behavioral pressure test, use the [scenario guide](references/pressure-testing/guide.md) in isolation.
+Compare a no-guidance control and the candidate on identical tasks, including near misses.
+Record the failure, change one rule, and retest in fresh contexts.
+Respect host permissions for delegation. If isolated runs are unavailable, report the untested scenarios.
+Stop after the comparison unless the user also requested a static audit.
+For structural checks and package repairs, continue below.
 
 Audit and refactor existing `SKILL.md`, `agents/openai.yaml`, `references/`, `scripts/`, and `AGENTS.md` packages so mechanical rules live in deterministic scripts, completion is proved on real artifacts, and prose retains every high-leverage rule that changes Agent decisions.
 

@@ -338,10 +338,10 @@ MCP_TOOLS_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "todo_write",
         "description": (
-            "Create or incrementally update the structured session todo list. "
-            "Use op='set' to initialize the plan (3+ steps) and op='patch' to update item statuses by stable id "
-            "without resending unchanged items. Keep at most one item 'in_progress' per scope; provide 'reason' "
-            "when marking an item 'blocked' or 'cancelled'."
+            "Track counted batches or persistent tasks across context compaction. "
+            "Use op='set' to create the plan. Use op='patch' to update changed items by stable ID. "
+            "Keep at most one item 'in_progress' per scope. "
+            "Give a 'reason' for each 'blocked' or 'cancelled' item."
         ),
         "inputSchema": {
             "type": "object",

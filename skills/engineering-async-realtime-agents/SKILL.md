@@ -1,6 +1,6 @@
 ---
 name: engineering-async-realtime-agents
-description: Use when building webhook, queue, or cron event-driven agents, designing unified event ingress with deduplication and ACK-after-append, architecting full-duplex or fast/slow voice agents, implementing Computer Use GUI grounding and coordinate scaling, or securing Generative UI and SQL Artifact apps with Data-Layer RLS (异步事件驱动 Agent、统一接入层防重放、快慢双脑实时语音、Computer Use 视觉定位、生成式 UI 与数据层权限).
+description: Use when building event-driven agents, webhook or queue ingestion, real-time voice sessions, or GUI control loops. 异步事件、实时交互。
 ---
 
 # Engineering Async, Real-Time Voice, GUI, and GenUI Agents

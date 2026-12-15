@@ -18,16 +18,16 @@ Paths are relative to the indicated GitHub repository at its original adaptation
 | `superpowers-systematic-debugging` | `obra/superpowers` | `skills/systematic-debugging` |
 | `superpowers-test-driven-development` | `obra/superpowers` | `skills/test-driven-development` |
 | `superpowers-using-git-worktrees` | `obra/superpowers` | `skills/using-git-worktrees` |
-| `superpowers-verification-before-completion` | `obra/superpowers` | `skills/verification-before-completion` |
-| `superpowers-writing-skills` | `obra/superpowers` | `skills/writing-skills` |
+| `before-git-push` (`references/verification.md`) | `obra/superpowers` | `skills/verification-before-completion` |
+| `auditing-agent-skills` (`references/pressure-testing`) | `obra/superpowers` | `skills/writing-skills` |
 | `google-stitch-frontend-taste-design` | `google-labs-code/stitch-skills` | `plugins/stitch-utilities/skills/taste-design` |
 | `i-have-adhd-actionable-output` | `ayghri/i-have-adhd` | `skills/i-have-adhd` |
 | `benchmark-checklist` | `cursor/plugins` | `pstack/skills/benchmark-checklist` |
 | `before-git-push` | `cursor/plugins` | `pstack/skills/blast-radius` |
-| `project-bug-hunting` | `cursor/plugins` | `pstack/skills/create-verification-skill` |
+| `find-a-bug` (`references/contracts.md`) | `cursor/plugins` | `pstack/skills/create-verification-skill` |
 | `deslop-code` | `cursor/plugins` | `cursor-team-kit/skills/deslop`, `pstack/skills/no-comments`, `pstack/agents/comment-sicko.md` |
 | `unslop-writing` | `cursor/plugins` | `pstack/skills/unslop` |
-| `session-ketchup` | `cursor/plugins` | `pstack/skills/ketchup` |
+| `i-have-adhd-actionable-output` (`references/current-session.md`) | `cursor/plugins` | `pstack/skills/ketchup` |
 | `metric-hillclimb` | `cursor/plugins` | `pstack/skills/poteto-mode/playbooks/hillclimb.md` |
 | `parallel-swarm` | `cursor/plugins` | `pstack/skills/swarm` |
 | `codebase-onboarding` | `cursor/plugins` | `pstack/skills/how`, `pstack/skills/why` |
@@ -36,7 +36,7 @@ Paths are relative to the indicated GitHub repository at its original adaptation
 | `mattpocock-codebase-design` (supplement) | `cursor/plugins` | `pstack/skills/architect`, `pstack/skills/principle-*` |
 | `superpowers-brainstorming` (supplement) | `cursor/plugins` | `pstack/skills/principle-subtract-before-you-add`, `pstack/skills/principle-foundational-thinking` |
 | `superpowers-systematic-debugging` (supplement) | `cursor/plugins` | `pstack/skills/principle-fix-root-causes` |
-| `superpowers-verification-before-completion` (supplement) | `cursor/plugins` | `pstack/skills/principle-prove-it-works` |
+| `before-git-push` (`references/verification.md`) (supplement) | `cursor/plugins` | `pstack/skills/principle-prove-it-works` |
 | `i-have-adhd-actionable-output` (supplement) | `cursor/plugins` | `pstack/skills/bro` |
 | `mattpocock-codebase-design` | `mattpocock/skills` | `skills/engineering/codebase-design` |
 | `mattpocock-writing-for-agents` | `mattpocock/skills` | `skills/productivity/writing-for-agents` |
@@ -48,7 +48,7 @@ Paths are relative to the indicated GitHub repository at its original adaptation
 | `auditing-agent-skills` (supplement) | `nexu-io/opengame` | `scripts/check.ts` / `skills` |
 | `auditing-agent-skills`, `architecting-agent-context`, `designing-agent-tools-mcp`, `hardening-agent-harness`, `orchestrating-multi-agent-workflows`, `architecting-agent-memory-rag`, `engineering-async-realtime-agents`, `evaluating-evolving-agents` | `bojieli/ai-agent-book` | `book` / `skills` |
 
-For the three pstack integrations (`prompt-polish`, `before-git-push`, and `project-bug-hunting`), compare upstream changes only against the technical-investigation evidence note, the consumer check in pre-push step 6, and the documentation/API replay table respectively. For the isolated cherry-picked supplements, compare upstream changes only against `skills/find-a-bug/references/feedback-loops.md` + `scripts/hitl-loop.template.sh`, `skills/superpowers-test-driven-development/seam-and-slicing-guide.md`, `skills/google-stitch-frontend-taste-design/references/quantitative-checks.md`, `skills/takeover-agent-sessions/references/storage-and-pitfalls.md` + `scripts/takeover_session.py`, and `skills/auditing-agent-skills/references/refactor-patterns.md` + `scripts/audit_skills.py` respectively. Machine-readable provenance for all mapped entries is also maintained in [`upstream-sources.json`](../upstream-sources.json).
+For the three pstack integrations (`prompt-polish`, `before-git-push`, and `find-a-bug`), compare upstream changes only against the technical-investigation evidence note, the consumer check in pre-push step 6, and the documentation/API replay table respectively. For the isolated cherry-picked supplements, compare upstream changes only against `skills/find-a-bug/references/feedback-loops.md` + `scripts/hitl-loop.template.sh`, `skills/superpowers-test-driven-development/seam-and-slicing-guide.md`, `skills/google-stitch-frontend-taste-design/references/quantitative-checks.md`, `skills/takeover-agent-sessions/references/storage-and-pitfalls.md` + `scripts/takeover_session.py`, and `skills/auditing-agent-skills/references/refactor-patterns.md` + `scripts/audit_skills.py` respectively. Machine-readable provenance for all mapped entries is also maintained in [`upstream-sources.json`](../upstream-sources.json).
 
 ## Read the original and its history
 

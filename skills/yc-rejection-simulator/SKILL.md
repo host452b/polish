@@ -1,11 +1,6 @@
 ---
 name: yc-rejection-simulator
-description: >-
-  Use when users want a blunt YC-style critique of a startup idea, pitch, business plan, or YC application.
-  Examples include investor objections, a Paul Graham-style rejection, "reject my startup idea",
-  "模拟 YC 拒绝我", "用 YC 视角点评这个创业点子" and "帮我挑一下这个项目的毛病".
-  Also critique product loops, market assumptions, and non-code decisions（产品闭环、商业决策挑刺）.
-  Route engineering blind spots to find-blind-spots and quantitative risk analysis to analyzing-risk-decisions.
+description: Use when the user wants a blunt YC-style critique of a startup idea, pitch, business plan, or application. 创业项目拒绝理由模拟。
 ---
 
 # YC Rejection Simulator

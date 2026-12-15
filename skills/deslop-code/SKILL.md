@@ -1,10 +1,6 @@
 ---
 name: deslop-code
-description: >-
-  Use when cleaning AI-generated code slop, redundant abstractions, unnecessary
-  defensive checks, narration comments, or unsafe lint/type suppressions from a
-  branch diff before commit or PR (提交前代码去噪、清理 AI 废话注释与冗余抽象).
-  For pre-push production risk and blast-radius gating use before-git-push.
+description: Use when cleaning AI-generated code, redundant abstractions, defensive checks, filler comments, or unsafe lint suppressions. 清理代码冗余。
 ---
 
 # deslop-code

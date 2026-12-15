@@ -1,10 +1,6 @@
 ---
 name: benchmark-checklist
-description: >-
-  Use when reporting or reviewing measured latency, throughput, speedups, or
-  performance regressions, or choosing between configurations from benchmark
-  results. For iterative single-metric optimization loops use metric-hillclimb;
-  for multi-period longitudinal trends use synthesizing-time-series-chronicles.
+description: Use when reporting or reviewing measured latency, throughput, speedups, regressions, or configuration comparisons. 基准测试、性能数据复核。
 ---
 
 # benchmark-checklist

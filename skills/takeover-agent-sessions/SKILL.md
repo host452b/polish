@@ -1,12 +1,6 @@
 ---
 name: takeover-agent-sessions
-description: >-
-  Use when auditing or picking up unfinished sessions across other windows,
-  tools, or reboots across Cursor, Windsurf, Claude Code, Copilot, Codex, Kiro,
-  OpenCode, Zed, and Devin (跨窗口会话雷达、重启遗留接盘续做). For ongoing-chat catch-ups
-  (/ketchup) use session-ketchup; for structured task checklists use
-  managing-agent-todos; for app-level memory/RAG use
-  architecting-agent-memory-rag.
+description: Use when recovering unfinished work from another chat, tool, window, or reboot across coding agents. 跨会话接管、恢复历史任务。
 allowed-tools:
   - read
   - grep

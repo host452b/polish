@@ -1,6 +1,6 @@
 ---
 name: beltsh-ai-video-generation
-description: Use when generating or editing video clips with inference.sh models through the belt CLI, including text-to-video, image-to-video, and lipsync.
+description: Use when the user explicitly requests cloud video generation or editing with belt and inference.sh. 按需生成云端视频素材。
 license: MIT
 ---
 
@@ -8,6 +8,9 @@ license: MIT
 
 Adapted from [beltsh/superpowers](PROVENANCE.md), which identifies inference.sh as its source.
 Requires the `belt` CLI, an authenticated inference.sh account, and access to the selected model.
+
+Use this workflow only when the user explicitly requests cloud footage and authorizes relevant uploads and costs.
+Never send a lesson to the service as a fallback for local rendering.
 
 ## Workflow
 
@@ -35,9 +38,9 @@ Use the installed CLI help and current app schema to resolve differences.
 ## Course production
 
 Use this skill for generated footage when the lesson requires it.
-Use [heygen-hyperframes](../heygen-hyperframes/SKILL.md) for editable composition and deterministic rendering.
-Use [heygen-media-use](../heygen-media-use/SKILL.md) to place and mix existing assets.
-Use [elevenlabs-text-to-speech](../elevenlabs-text-to-speech/SKILL.md) for teacher narration.
+Use `heygen-hyperframes` for editable composition and deterministic rendering.
+Use `heygen-media-use` to place and mix existing assets.
+Use `elevenlabs-text-to-speech` for teacher narration.
 
 Do not replace textbook illustrations with generated approximations without the user's request.
 For lipsync, reuse the approved narration and retain its alignment.

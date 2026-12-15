@@ -57,4 +57,4 @@ It does not authorize uploads, hosted publishing, account changes, or additional
 - Environment failures: [doctor and browser](references/doctor-browser.md).
 - Runtime and visual checks: [lint, check, and snapshots](references/lint-validate-inspect.md).
 - Command options: run the selected CLI with `<command> --help`.
-- Composition rules: [heygen-hyperframes](../heygen-hyperframes/SKILL.md).
+- Consult `heygen-hyperframes` only for composition changes.

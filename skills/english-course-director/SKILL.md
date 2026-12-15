@@ -19,14 +19,14 @@ Read [pronunciation](references/pronunciation.md) when spoken forms are ambiguou
 
 ## Production
 
-- Use [heygen-hyperframes](../heygen-hyperframes/SKILL.md) for composition.
-- Use [heygen-hyperframes-cli](../heygen-hyperframes-cli/SKILL.md) for local execution and rendering.
-- Use [elevenlabs-text-to-speech](../elevenlabs-text-to-speech/SKILL.md) for narration.
-- Use [heygen-media-use](../heygen-media-use/SKILL.md) for mixing existing audio.
+- Use `heygen-hyperframes` for composition.
+- Use `heygen-hyperframes-cli` for local execution and rendering.
+- Use `elevenlabs-text-to-speech` for narration.
+- Use `heygen-media-use` for mixing existing audio.
 - Use the actual narration alignment as the master clock.
 - Preserve editable scene sources and original assets.
 
-Use [beltsh-ai-video-generation](../beltsh-ai-video-generation/SKILL.md) only when the lesson requires generated footage.
+Use `beltsh-ai-video-generation` only for an explicit request for cloud footage with authorized uploads and costs.
 If that optional skill is unavailable, report the missing capability when generated footage is necessary.
 Keep textbook illustrations and teacher narration under the production rules above.
 

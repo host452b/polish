@@ -22,7 +22,7 @@
           "local_path": "skills/mattpocock-writing-for-agents",
           "upstream_path": "skills/productivity/writing-for-agents",
           "mode": "adapted",
-          "notes": "Prefixed skill name, normalized display_name, updated SKILL-MECHANICS.md self-link label, and separated trigger boundary from superpowers-writing-skills."
+          "notes": "Prefixed skill name, normalized display_name, updated SKILL-MECHANICS.md self-link label, and separated authoring from behavioral testing in auditing-agent-skills."
         },
         {
           "skill": "find-a-bug",
@@ -98,14 +98,14 @@
           "notes": "Scoped to symptom/log/issue-driven debugging (vs find-a-bug) and added 30s non-blocking regression-commit lookup."
         },
         {
-          "skill": "superpowers-verification-before-completion",
-          "local_path": "skills/superpowers-verification-before-completion",
+          "skill": "before-git-push",
+          "local_path": "skills/before-git-push/references/verification.md",
           "upstream_path": "skills/verification-before-completion",
           "mode": "adapted"
         },
         {
-          "skill": "superpowers-writing-skills",
-          "local_path": "skills/superpowers-writing-skills",
+          "skill": "auditing-agent-skills",
+          "local_path": "skills/auditing-agent-skills/references/pressure-testing",
           "upstream_path": "skills/writing-skills",
           "mode": "adapted",
           "notes": "Scoped to subagent pressure-testing and TDD hardening of SKILL.md (vs mattpocock-writing-for-agents)."
@@ -172,8 +172,8 @@
           "notes": "Decisive safety-fact proof ladder (L1-L5), grep blind-spot checklist, Cleared separation, and compatibility consumer check in before-git-push."
         },
         {
-          "skill": "project-bug-hunting",
-          "local_path": "skills/project-bug-hunting/references/contracts.md",
+          "skill": "find-a-bug",
+          "local_path": "skills/find-a-bug/references/contracts.md",
           "upstream_path": "pstack/skills/create-verification-skill",
           "mode": "cherry-pick",
           "notes": "Versioned documentation/API replay checks."
@@ -193,8 +193,8 @@
           "notes": "Ported AI-writing pattern removal rules and extended with Chinese corporate/AI buzzword cleanup."
         },
         {
-          "skill": "session-ketchup",
-          "local_path": "skills/session-ketchup",
+          "skill": "i-have-adhd-actionable-output",
+          "local_path": "skills/i-have-adhd-actionable-output/references/current-session.md",
           "upstream_path": "pstack/skills/ketchup",
           "mode": "adapted",
           "notes": "Portable read-only ongoing-session catch-up with call-shaped human decision bundling and compact visuals."
@@ -204,7 +204,7 @@
           "local_path": "skills/metric-hillclimb",
           "upstream_path": "pstack/skills/poteto-mode/playbooks/hillclimb.md",
           "mode": "adapted",
-          "notes": "Standalone iterative metric optimization skill with frozen harness, decision.tsv ledger, plateau pivots, and laziness-protocol simplicity tie-breakers; cross-references benchmark-checklist and superpowers-using-git-worktrees."
+          "notes": "Standalone iterative metric optimization skill with frozen harness, decision.tsv ledger, plateau pivots, and laziness-protocol simplicity tie-breakers; references benchmark-checklist and isolates explicitly requested parallel trials."
         },
         {
           "skill": "parallel-swarm",
@@ -256,8 +256,8 @@
           "notes": "Added state-legitimacy test, fix-the-pattern scan, cheap always-on signal prompt, and boundary-discipline scope note in defense-in-depth.md."
         },
         {
-          "skill": "superpowers-verification-before-completion",
-          "local_path": "skills/superpowers-verification-before-completion/SKILL.md",
+          "skill": "before-git-push",
+          "local_path": "skills/before-git-push/references/verification.md",
           "upstream_path": "pstack/skills/principle-prove-it-works",
           "mode": "cherry-pick",
           "notes": "Added suspect-observation-method guidance and deterministic verification scripting rule."
