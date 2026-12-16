@@ -5,13 +5,14 @@ domain,scope,name,problem,trigger,english,example,other,boundary,demo
 缺陷与交付,性能验证,metric-hillclimb,通过实验改善单个指标,已定义优化目标、测量方式和预算,Optimize one metric,固定基准和输入，用五轮实验降低 P95 延迟。,benchmark-checklist,只需核查现有结果,7
 缺陷与交付,发布决策,git-commit-message,根据变更写提交信息或 PR 标题,已选定 diff，需要按 GitHub 或 GitLab 规范起草,Draft a commit or PR title,根据暂存区写一条 GitHub 提交信息，保留迁移说明。,before-git-push,需要判断能否安全发布,10
 缺陷与交付,发布决策,before-git-push,评估发布风险或仅核验证据,推送前检查真实 diff，或点名只核验某个结果,Review release risk or evidence,评估这次配置变更的影响范围和回滚路径，只给结论，不推送。,git-commit-message,只需要写提交信息,18
-开发与设计,理解与规划,codebase-onboarding,读懂陌生仓库,需要追踪调用链、模块职责或历史决策,Trace an unfamiliar codebase,从登录入口追到数据库，标出权限检查位置。,takeover-agent-sessions,目标是恢复其他会话的进度,29
+开发与设计,理解与规划,codebase-onboarding,读懂陌生仓库,需要追踪调用链、模块职责或历史决策,Trace an unfamiliar codebase,从登录入口追到数据库，标出权限检查位置。,takeover-agent-sessions,目标是恢复其他会话的进度,19
 开发与设计,理解与规划,superpowers-brainstorming,确定功能设计和取舍,复杂需求仍有重要分歧，点名要求协作设计,Discuss an open design,一起比较离线同步的冲突处理方案，整理成设计稿。,mattpocock-codebase-design,方案已定，只需设计接口,9
 开发与设计,边界与界面,mattpocock-codebase-design,划分模块与接口,编码前需要明确类型、职责和测试边界,Design module interfaces,拆分导入器的解析与存储职责，给出最小接口。,codebase-onboarding,只想读懂已有设计,15
 开发与设计,边界与界面,google-stitch-frontend-taste-design,改善前端视觉层级,页面布局、字体或配色需要设计评审,Review frontend design,检查这个仪表盘的层级与对比度，给出修改建议。,heygen-hyperframes,目标是视频场景构图,12
 开发与设计,实现与隔离,deslop-code,清理多余代码,变更中有冗余封装、无用注释或不必要的防御逻辑,Remove redundant code,只清理本次 diff 的冗余封装，保持行为不变。,unslop-writing,清理对象是文档正文,20
 开发与设计,实现与隔离,superpowers-test-driven-development,用失败测试驱动实现,点名 TDD 或关键行为变更需要先验证失败,Develop with a failing test,先写一个能复现重复扣款的测试，再修复幂等逻辑。,superpowers-systematic-debugging,还不清楚故障根因,10
 开发与设计,实现与隔离,superpowers-using-git-worktrees,隔离工作区,明确要求 worktree，或并行改动需要隔离,Isolate work in Git,在独立 worktree 修复问题，保留当前未提交的改动。,parallel-swarm,需要分配多名并发执行者,5
+开发与设计,游戏试玩,game-playtest,核实运行版本并评估可玩体验,需要实际操作游戏、采集 Godot 反馈或比较两轮试玩,Verify game builds and compare playtests,按原路线验证茶水间休息后是否恢复体力，区分画面、状态和玩家感受。,superpowers-systematic-debugging,已确认具体故障并需要定位代码根因,10
 写作与会话,语言处理,prompt-polish,把原始问题改写成双语提示词,只需要改写提问，不需要执行任务,Rewrite a bilingual prompt,把“分析留存”改写成中英文提示词，保留数据限制。,unslop-writing,目标是直接润色成稿,32
 写作与会话,语言处理,consistent-term-translation-polish-guard,统一中英译文的术语,翻译或校对时需要沿用术语表,Translate with a glossary,按附表翻译这份规格，保留 API 名称。,prompt-polish,需要两份可直接用的提示词,16
 写作与会话,语言处理,unslop-writing,精简给人阅读的文字,README、PR 正文或文章有套话和重复表述,Edit prose and documentation,精简 README 开头，保留所有版本限制。,mattpocock-writing-for-agents,读者是执行指令的智能体,24
