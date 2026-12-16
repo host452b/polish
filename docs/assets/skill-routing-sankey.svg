@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 2510" width="1060" height="2510" role="img" aria-label="主技能分配，颜色表示类内任务占比">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 2558" width="1060" height="2558" role="img" aria-label="主技能分配，颜色表示类内任务占比">
 <style>text{font:16px system-ui,sans-serif;fill:#142f42}.mono{font:14px monospace}.small{font:13px system-ui,sans-serif;fill:#52647a}.pct{font-weight:700}</style>
 <rect width="100%" height="100%" rx="16" fill="white"/>
 <text x="20" y="38" style="font-size:24px;font-weight:700">任务如何分配到技能</text>
@@ -96,27 +96,27 @@
 <text x="538" y="26" class="small">主技能</text>
 <text x="913" y="26" class="small" text-anchor="end">任务数</text>
 <text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
-<text x="20" y="206.0" font-weight="700">开发与设计</text>
-<text x="20" y="229.0" class="rootCount small">100 项</text>
-<rect class="rootBar" x="126" y="152.3793103448276" width="7" height="117.24137931034481" fill="#28455b"/>
+<text x="20" y="230.0" font-weight="700">开发与设计</text>
+<text x="20" y="253.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="153.0" width="7" height="164.0" fill="#28455b"/>
 <g class="scope" data-mid="85">
 <text x="233" y="83" font-weight="600">理解与规划</text>
-<text x="233" y="101" class="scopeCount small">38 项</text>
-<rect class="scopeBar" x="219" y="62.724137931034484" width="5" height="44.55172413793103" fill="#7592a7"/>
-<rect class="scopeBar" x="329" y="62.724137931034484" width="5" height="44.55172413793103" fill="#7592a7"/>
+<text x="233" y="101" class="scopeCount small">28 项</text>
+<rect class="scopeBar" x="219" y="62.040000000000006" width="5" height="45.919999999999995" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="62.040000000000006" width="5" height="45.919999999999995" fill="#7592a7"/>
 <g class="lane" data-name="codebase-onboarding" data-y="61">
 <title>读懂陌生仓库</title>
 <rect class="hit"  x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 169.3793103448276 C174 169.3793103448276 178 79.72413793103448 219 79.72413793103448 M334 79.72413793103448 C420 79.72413793103448 428 61 514 61" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="34.0"/>
-<rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#80a937"/>
+<path d="M133 168.57999999999998 C174 168.57999999999998 178 77.62 219 77.62 M334 77.62 C420 77.62 428 61 514 61" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="31.159999999999997"/>
+<rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#c79a12"/>
 <text x="538" y="66" class="mono" style="font-size:14.0px">codebase-onboarding</text>
-<text x="913" y="66" class="amount" text-anchor="end">29</text>
-<text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">29%</text>
+<text x="913" y="66" class="amount" text-anchor="end">19</text>
+<text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">19%</text>
 </g>
 <g class="lane" data-name="superpowers-brainstorming" data-y="109">
 <title>确定功能设计和取舍</title>
 <rect class="hit"  x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 191.6551724137931 C174 191.6551724137931 178 102.0 219 102.0 M334 102.0 C420 102.0 428 109 514 109" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="10.551724137931034"/>
+<path d="M133 191.54 C174 191.54 178 100.58 219 100.58 M334 100.58 C420 100.58 428 109 514 109" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="14.76"/>
 <rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#ca4949"/>
 <text x="538" y="114" class="mono" style="font-size:14.0px">superpowers-brainstorming</text>
 <text x="814" y="114" class="small">点名</text>
@@ -127,12 +127,12 @@
 <g class="scope" data-mid="181">
 <text x="233" y="179" font-weight="600">边界与界面</text>
 <text x="233" y="197" class="scopeCount small">27 项</text>
-<rect class="scopeBar" x="219" y="165.17241379310346" width="5" height="31.6551724137931" fill="#7592a7"/>
-<rect class="scopeBar" x="329" y="165.17241379310346" width="5" height="31.6551724137931" fill="#7592a7"/>
+<rect class="scopeBar" x="219" y="158.86" width="5" height="44.279999999999994" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="158.86" width="5" height="44.279999999999994" fill="#7592a7"/>
 <g class="lane" data-name="mattpocock-codebase-design" data-y="157">
 <title>划分模块与接口</title>
 <rect class="hit"  x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 205.7241379310345 C174 205.7241379310345 178 173.96551724137933 219 173.96551724137933 M334 173.96551724137933 C420 173.96551724137933 428 157 514 157" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="17.586206896551722"/>
+<path d="M133 211.22 C174 211.22 178 171.16000000000003 219 171.16000000000003 M334 171.16000000000003 C420 171.16000000000003 428 157 514 157" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="24.599999999999998"/>
 <rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#c79a12"/>
 <text x="538" y="162" class="mono" style="font-size:14.0px">mattpocock-codebase-design</text>
 <text x="913" y="162" class="amount" text-anchor="end">15</text>
@@ -141,7 +141,7 @@
 <g class="lane" data-name="google-stitch-frontend-taste-design" data-y="205">
 <title>改善前端视觉层级</title>
 <rect class="hit"  x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 221.55172413793105 C174 221.55172413793105 178 189.79310344827587 219 189.79310344827587 M334 189.79310344827587 C420 189.79310344827587 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="14.068965517241377"/>
+<path d="M133 233.35999999999999 C174 233.35999999999999 178 193.3 219 193.3 M334 193.3 C420 193.3 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="19.68"/>
 <rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#df782b"/>
 <text x="538" y="210" class="mono" style="font-size:12.4px">google-stitch-frontend-taste-design</text>
 <text x="913" y="210" class="amount" text-anchor="end">12</text>
@@ -151,12 +151,12 @@
 <g class="scope" data-mid="301">
 <text x="233" y="299" font-weight="600">实现与隔离</text>
 <text x="233" y="317" class="scopeCount small">35 项</text>
-<rect class="scopeBar" x="219" y="280.48275862068965" width="5" height="41.03448275862068" fill="#7592a7"/>
-<rect class="scopeBar" x="329" y="280.48275862068965" width="5" height="41.03448275862068" fill="#7592a7"/>
+<rect class="scopeBar" x="219" y="272.3" width="5" height="57.4" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="272.3" width="5" height="57.4" fill="#7592a7"/>
 <g class="lane" data-name="deslop-code" data-y="253">
 <title>清理多余代码</title>
 <rect class="hit"  x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 240.3103448275862 C174 240.3103448275862 178 292.2068965517241 219 292.2068965517241 M334 292.2068965517241 C420 292.2068965517241 428 253 514 253" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="23.448275862068964"/>
+<path d="M133 259.59999999999997 C174 259.59999999999997 178 288.7 219 288.7 M334 288.7 C420 288.7 428 253 514 253" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="32.8"/>
 <rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#80a937"/>
 <text x="538" y="258" class="mono" style="font-size:14.0px">deslop-code</text>
 <text x="913" y="258" class="amount" text-anchor="end">20</text>
@@ -165,7 +165,7 @@
 <g class="lane" data-name="superpowers-test-driven-development" data-y="301">
 <title>用失败测试驱动实现</title>
 <rect class="hit"  x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 257.8965517241379 C174 257.8965517241379 178 309.7931034482759 219 309.7931034482759 M334 309.7931034482759 C420 309.7931034482759 428 301 514 301" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="11.724137931034482"/>
+<path d="M133 284.2 C174 284.2 178 313.3 219 313.3 M334 313.3 C420 313.3 428 301 514 301" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="16.4"/>
 <rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#df782b"/>
 <text x="538" y="306" class="mono" style="font-size:12.4px">superpowers-test-driven-development</text>
 <text x="814" y="306" class="small">点名</text>
@@ -175,7 +175,7 @@
 <g class="lane" data-name="superpowers-using-git-worktrees" data-y="349">
 <title>隔离工作区</title>
 <rect class="hit"  x="510" y="329" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 266.6896551724138 C174 266.6896551724138 178 318.5862068965517 219 318.5862068965517 M334 318.5862068965517 C420 318.5862068965517 428 349 514 349" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="5.862068965517241"/>
+<path d="M133 296.5 C174 296.5 178 325.6 219 325.6 M334 325.6 C420 325.6 428 349 514 349" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="8.2"/>
 <rect class="mark" x="514" y="337" width="6" height="24" rx="3" fill="#ca4949"/>
 <text x="538" y="354" class="mono" style="font-size:14.0px">superpowers-using-git-worktrees</text>
 <text x="814" y="354" class="small">点名</text>
@@ -183,8 +183,23 @@
 <text x="1025" y="354" class="pct" font-weight="700" text-anchor="end">5%</text>
 </g>
 </g>
+<g class="scope" data-mid="397">
+<text x="233" y="395" font-weight="600">游戏试玩</text>
+<text x="233" y="413" class="scopeCount small">10 项</text>
+<rect class="scopeBar" x="219" y="388.8" width="5" height="16.4" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="388.8" width="5" height="16.4" fill="#7592a7"/>
+<g class="lane" data-name="game-playtest" data-y="397">
+<title>核实运行版本并评估可玩体验</title>
+<rect class="hit"  x="510" y="377" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 308.79999999999995 C174 308.79999999999995 178 397.0 219 397.0 M334 397.0 C420 397.0 428 397 514 397" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="16.4"/>
+<rect class="mark" x="514" y="385" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="402" class="mono" style="font-size:14.0px">game-playtest</text>
+<text x="913" y="402" class="amount" text-anchor="end">10</text>
+<text x="1025" y="402" class="pct" font-weight="700" text-anchor="end">10%</text>
 </g>
-<g transform="translate(0 854)"><path stroke="#dde5ea" d="M18 0H1042"/>
+</g>
+</g>
+<g transform="translate(0 902)"><path stroke="#dde5ea" d="M18 0H1042"/>
 <text x="20" y="26" class="small">大类</text>
 <text x="233" y="26" class="small">作用域</text>
 <text x="538" y="26" class="small">主技能</text>
@@ -266,7 +281,7 @@
 </g>
 </g>
 </g>
-<g transform="translate(0 1212)"><path stroke="#dde5ea" d="M18 0H1042"/>
+<g transform="translate(0 1260)"><path stroke="#dde5ea" d="M18 0H1042"/>
 <text x="20" y="26" class="small">大类</text>
 <text x="233" y="26" class="small">作用域</text>
 <text x="538" y="26" class="small">主技能</text>
@@ -381,7 +396,7 @@
 </g>
 </g>
 </g>
-<g transform="translate(0 1714)"><path stroke="#dde5ea" d="M18 0H1042"/>
+<g transform="translate(0 1762)"><path stroke="#dde5ea" d="M18 0H1042"/>
 <text x="20" y="26" class="small">大类</text>
 <text x="233" y="26" class="small">作用域</text>
 <text x="538" y="26" class="small">主技能</text>
@@ -472,7 +487,7 @@
 </g>
 </g>
 </g>
-<g transform="translate(0 2120)"><path stroke="#dde5ea" d="M18 0H1042"/>
+<g transform="translate(0 2168)"><path stroke="#dde5ea" d="M18 0H1042"/>
 <text x="20" y="26" class="small">大类</text>
 <text x="233" y="26" class="small">作用域</text>
 <text x="538" y="26" class="small">主技能</text>

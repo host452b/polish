@@ -1,0 +1,4 @@
+interface:
+  display_name: "game-playtest"
+  short_description: "Capture and compare Godot playtest evidence"
+  default_prompt: "Use $game-playtest to verify this build and document a playable loop."
