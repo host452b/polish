@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>polish · 技能与任务分配</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#132f43;font:15px/1.6 system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:24px 4% 50px}header,.row,.tools,nav,.legend,.brand{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row{justify-content:space-between}header{padding-bottom:20px;border-bottom:1px solid #d9e0e6}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.6px}.brand svg{width:32px}
+small,.muted,.small{color:#52647a;fill:#52647a;font-size:13px;font-weight:400;letter-spacing:0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.2px;line-height:1.25;margin:25px 0 9px}
+h2{font-size:20px}h3{font-size:14px;color:#516579;margin-bottom:4px}
+button,input,select{font:inherit;border:1px solid #cfd9df;border-radius:8px;color:inherit;padding:7px 12px;background:#fff}
+button,select{cursor:pointer}button:hover,a:hover{color:#007560;border-color:#008567}
+:focus-visible{outline:3px solid #1479b8;outline-offset:2px}a{color:#006b61;text-underline-offset:3px}
+nav{margin:20px 0 12px;gap:6px}nav button{font-size:14px;padding:8px 14px}
+button[aria-pressed=true],.primary{background:#163c50;color:white;border-color:#163c50}
+.primary:hover{color:white;background:#22576c}
+.panel{border:1px solid #dce4e9;border-radius:14px;margin:12px 0 22px;background:white;overflow:hidden}
+.head{padding:18px 22px 4px}.legend{gap:14px;font:12px system-ui;color:#495e71}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.scroll{overflow:auto}#graph{padding:0 8px}#graph svg{width:100%;min-width:885px;display:block}
+#graph svg:not(.current){display:none}text{fill:#16354a;font:16px system-ui}.mono,code{font:14px ui-monospace,monospace;overflow-wrap:anywhere}.pct{font-weight:700}
+.lane{cursor:pointer}.lane:hover .hit,.lane.active .hit,.lane .hit:focus{fill:#e3f3f0;stroke:#047864;stroke-width:1.5}
+.lane.active path,.lane:hover path{stroke-opacity:1}.lane .hit:focus{outline:none}.lane text{pointer-events:none}#pick{display:none}
+.note{padding:0 22px 13px}.info{background:#f8fbfc;border-top:1px solid #dce4e9;padding:20px 22px}
+#about{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:16px 0}
+#title{font-size:18px;font-weight:700}.inline{color:#00665c;border:none;padding:0;text-decoration:underline;text-underline-offset:3px;background:transparent;text-align:left;overflow-wrap:anywhere}
+.tag{font-size:12px;padding:2px 8px;background:#e4f2ee;color:#006554;border-radius:5px;white-space:nowrap}.manual{background:#fcf1dd;color:#82520b}
+#example{background:#edf2f5;border-radius:8px;padding:10px 12px;flex:1;min-width:160px}#source{margin-top:10px}#source p{padding-top:6px}
+#edit{padding:15px 22px;border-top:1px solid #dce4e9}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:6px 22px;margin:12px 0}
+.grid label{display:flex;align-items:center;justify-content:space-between;gap:6px}.grid input{width:105px;font-variant-numeric:tabular-nums}
+.tools{padding:14px 18px}#query{flex:1;min-width:180px}summary{cursor:pointer}table{border-collapse:collapse;width:100%;white-space:normal;min-width:900px;text-align:left;font-size:14px}
+th,td{padding:12px 16px;border-top:1px solid #e4e9ee;vertical-align:top}th{background:#f5f8fa;font-weight:600}td:first-child{width:31%}td:nth-child(2){width:18%}td:last-child{width:10%;text-align:right;font-variant-numeric:tabular-nums}
+#status{color:#006754}#status.error{color:#ae3030}footer{color:#516579;font-size:13px}
+@media(max-width:760px){#pick{display:block;width:calc(100% - 28px);margin:0 14px;font-size:13px}header .tools{padding:0;gap:5px;font-size:13px}header button{padding:6px 8px}main{padding:14px}#about{grid-template-columns:1fr;gap:12px}.head,.info,#edit{padding:14px}nav button{padding:6px 9px}#graph svg{min-width:920px}.tools{padding:12px}#query{flex-basis:100%}.legend{gap:7px}
+table,tbody,tr,td{display:block;min-width:0}thead{display:none}tr{padding:12px;border-top:1px solid #dce4e9}td,td:first-child,td:nth-child(2),td:last-child{border:none;width:100%;padding:2px;text-align:left}td:last-child:before{content:"类内占比 "}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#163c50"/><path d="M8 14C22 14 18 9 32 9M8 20H32M8 26C22 26 18 31 32 31" fill="none" stroke="#80e3c3" stroke-width="3"/></svg>polish <small id="version"></small></div>
+<div class="tools"><a href="#directory">查找技能</a><button id="upload">导入计数</button><input type="file" id="file" accept=".json" hidden><button id="save">导出 JSON</button><button id="reset">恢复示例</button></div></header>
+<h1>这项任务该交给哪个技能？</h1>
+<div class="row"><p class="muted" id="summary"></p><small id="status" role="status"></small></div>
+<nav aria-label="任务大类" id="tabs"></nav>
+<section class="panel">
+<div class="head row"><div><h2 id="headline"></h2><div class="muted" id="basis"></div></div><div class="legend" id="legend"></div><button id="toggle" aria-expanded="false" aria-controls="edit">调整任务数</button></div>
+<div id="edit" hidden><p>填写本类各主技能的任务数。每项任务只计一次，旧名称归入对应的新入口。</p><div class="grid" id="inputs"></div>
+<small>可导出全部技能的计数，修改后再导入。JSON 使用技能名和 0 至 999999 的整数。数据只在本页处理，刷新前请导出。</small></div>
+<select id="pick" aria-label="本类技能"></select>
+<div class="scroll" id="graph"><!--charts--></div>
+<p class="muted note">点击图中技能查看触发条件。线宽表示本类任务数，颜色表示本类占比。各类分别缩放，红绿不代表质量。窄屏可横向滚动。</p>
+<div class="info" id="detail">
+<div class="row"><div><code id="title"></code> <span class="tag" id="mode"></span></div><small id="fraction"></small></div>
+<div id="about"><div><h3>解决什么问题</h3><p id="problem"></p><small id="en"></small></div><div><h3>什么时候触发</h3><p id="trigger"></p><small id="alias"></small></div><div><h3>什么时候换用其他技能</h3><p id="boundary"></p><button class="inline" id="other"></button></div></div>
+<div class="row"><code id="example"></code><button class="primary" id="copy">复制示例</button><a id="sourceLink" target="_blank" rel="noopener">查看 SKILL.md ↗</a></div>
+<details id="source"><summary>查看原始触发描述</summary><p id="desc"></p></details>
+</div>
+</section>
+<div class="row" id="directory"><h2>全部技能</h2><small>按名称、问题或旧名称搜索。筛选只改变列表，分母保持不变。</small></div>
+<section class="panel"><div class="tools"><input id="query" type="search" placeholder="搜索技能、场景、触发词或旧名称…" aria-label="搜索技能"><select id="domain" aria-label="大类"><option value="">所有大类</option></select>
+<select id="filter" aria-label="调用策略"><option value="">所有调用方式</option><option value="auto">可自动匹配</option><option value="manual">需点名</option><option value="legacy">有旧名称</option></select><small id="matches"></small></div>
+<div class="scroll"><table><thead><tr><th>主技能与大类</th><th>问题</th><th>触发条件</th><th>调用方式</th><th>类内占比</th></tr></thead><tbody id="list"></tbody></table></div></section>
+<footer>分配概率 P(主技能 | 大类) = 主技能任务数 ÷ 本类任务总数。空类显示「—」。示例为人为设定的情景，不含会话记录，无法估计模型触发准确率。点名策略以支持 allow_implicit_invocation 的客户端为准。</footer>
+</main>
+<script>
+"use strict";
+const {rows,bands,version,custom}=/*catalog*/;
+const $=id=>document.getElementById(id), domains=[...new Set(rows.map(r=>r.domain))];
+const index=new Map(rows.map(r=>[r.name,r])), initial=Object.fromEntries(rows.map(r=>[r.name,r.demo]));
+let current=rows[0], customized=custom;
+const mode=r=>r.manual?"需点名":"可自动匹配";
+function element(tag,text,cls=""){
+  const e=document.createElement(tag); e.textContent=text; e.className=cls; return e;
+}
+function pct(p){
+  if(p===null)return "—";
+  return p>0&&p<.1?"<0.1%":Number(p.toFixed(1))+"%";
+}
+const ink=p=>p?bands.filter(b=>p>=b[0]).at(-1)[1]:"#a1a9b3";
+function note(msg,error=false){
+  $("status").textContent=msg; $("status").className=error?"error":"";
+}
+function tag(r){return "tag"+(r.manual?" manual":"")}
+function details(){
+  const r=current;
+  $("title").textContent=r.name; $("mode").textContent=mode(r); $("mode").className=tag(r);
+  $("fraction").textContent=r.domain+" / "+r.scope+" · "+(r.total?r.count+" / "+r.total+" = "+pct(r.pct):"暂无样本");
+  for(const [id,k] of [["problem","problem"],["en","english"],["trigger","trigger"],["boundary","boundary"],["desc","description"]]) $(id).textContent=r[k];
+  $("alias").textContent=r.legacy.length?"兼容入口（点名） "+r.legacy.join(", "):"";
+  $("other").textContent=r.other+" ↗"; $("other").onclick=()=>select(index.get(r.other),true);
+  $("sourceLink").href="https://github.com/host452b/polish/blob/main/skills/"+encodeURIComponent(r.name)+"/SKILL.md";
+  $("example").textContent="$"+r.name+" "+r.example; $("copy").textContent="复制示例";
+}
+function table(){
+  const q=$("query").value.toLowerCase().trim(), d=$("domain").value, f=$("filter").value;
+  const hits=rows.filter(r=>(!d||r.domain===d)&&(!f||(f==="legacy"?r.legacy.length:(f==="manual")===r.manual))&&
+    [r.name,r.domain,r.scope,r.problem,r.trigger,r.example,r.english,r.description,...r.legacy].join(" ").toLowerCase().includes(q));
+  $("matches").textContent=hits.length+" / "+rows.length;
+  $("list").replaceChildren();
+  for(const r of hits){
+    const tr=element("tr",""), td=element("td",""), a=element("button",r.name,"inline mono");
+    a.onclick=()=>select(r,true); td.append(a,element("div",r.domain+" / "+r.scope,"muted"));
+    if(r.legacy.length)td.append(element("small","旧名 "+r.legacy.join(", ")));
+    const m=element("td",""); m.append(element("span",mode(r),tag(r)));
+    const v=element("td",""), dot=element("span","","dot"); dot.style.background=ink(r.pct);
+    v.append(dot,pct(r.pct)); tr.append(td,element("td",r.problem),element("td",r.trigger),m,v); $("list").append(tr);
+  }
+  if(!hits.length){const tr=element("tr",""), td=element("td","没有匹配项，请更换关键词或清除筛选。"); td.colSpan=5; tr.append(td); $("list").append(tr)}
+}
+function attr(el,attrs){for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)}
+function draw(){
+  for(const d of domains){
+    const group=rows.filter(r=>r.domain===d), total=group.reduce((s,r)=>s+r.count,0);
+    for(const r of group){r.total=total; r.pct=total?100*r.count/total:null}
+  }
+  const group=rows.filter(r=>r.domain===current.domain), total=current.total;
+  const unit=Math.min(164/Math.max(1,total),34/Math.max(1,...group.map(r=>r.count)));
+  $("pick").replaceChildren(...group.map(r=>new Option(pct(r.pct)+" · "+r.name,r.name)));
+  $("pick").value=current.name;
+  const i=domains.indexOf(current.domain), svg=$("graph").children[i];
+  let left=Number(svg.dataset.mid)-total*unit/2;
+  for(const el of $("graph").children)el.classList.toggle("current",el===svg);
+  for(const b of $("tabs").children)b.setAttribute("aria-pressed",b.textContent===current.domain);
+  $("headline").textContent=current.domain+" · "+total+" 项";
+  $("basis").textContent=(customized?"自定义计数":"示例计数，非实际调用记录")+" · 分母为本类全部任务";
+  svg.querySelector(".rootCount").textContent=total+" 项";
+  attr(svg.querySelector(".rootBar"),{y:left,height:total*unit});
+  for(const scope of svg.querySelectorAll(".scope")){
+    const lanes=[...scope.querySelectorAll(".lane")], count=lanes.reduce((s,l)=>s+index.get(l.dataset.name).count,0);
+    let start=Number(scope.dataset.mid)-count*unit/2;
+    scope.querySelector(".scopeCount").textContent=count+" 项";
+    for(const rect of scope.querySelectorAll(".scopeBar"))attr(rect,{y:start,height:count*unit});
+    for(const lane of lanes){
+      const r=index.get(lane.dataset.name), y=Number(lane.dataset.y), w=r.count*unit, a=left+w/2, b=start+w/2;
+      left+=w; start+=w;
+      lane.classList.toggle("active",r===current);
+      attr(lane.querySelector(".hit"),{"aria-pressed":r===current,"aria-label":r.name+" "+pct(r.pct)+" "+mode(r)});
+      attr(lane.querySelector("path"),{d:`M133 ${a} C174 ${a} 178 ${b} 219 ${b} M334 ${b} C420 ${b} 428 ${y} 514 ${y}`,stroke:ink(r.pct),"stroke-width":w});
+      lane.querySelector(".mark").setAttribute("fill",ink(r.pct));
+      lane.querySelector(".amount").textContent=r.count; lane.querySelector(".pct").textContent=pct(r.pct);
+    }
+  }
+  table(); details();
+}
+function select(r,scroll=false){
+  current=r; $("inputs").replaceChildren();
+  for(const item of rows.filter(x=>x.domain===r.domain)){
+    const input=document.createElement("input"), label=element("label","");
+    Object.assign(input,{type:"number",min:0,max:999999,step:1,value:item.count});
+    input.onchange=()=>{
+      if(!input.value||!input.validity.valid){input.value=item.count;note("请输入 0 到 999999 的整数。",true);return}
+      item.count=input.valueAsNumber;customized=true;note("已按新计数计算");draw();
+    };
+    label.append(element("code",item.name),input); $("inputs").append(label);
+  }
+  draw();
+  if(scroll)$("detail").scrollIntoView({block:"center"});
+}
+$("version").textContent="v"+version+" / SKILL ROUTING";
+$("summary").textContent=domains.length+" 个大类 · "+new Set(rows.map(r=>r.scope)).size+" 个作用域 · "+rows.filter(r=>!r.manual).length+" 个可自动匹配 · "+rows.filter(r=>r.manual).length+" 个需点名 · "+rows.flatMap(r=>r.legacy).length+" 个旧名合并计数";
+for(const d of domains){
+  const b=element("button",d); b.onclick=()=>select(rows.find(r=>r.domain===d)); $("tabs").append(b);
+  $("domain").add(new Option(d,d));
+}
+for(const [,c,name] of [...bands,[null,"#a1a9b3","0 / 无数据"]]){
+  const dot=element("span","","dot"), label=element("span",""); dot.style.background=c;label.append(dot,name);$("legend").append(label);
+}
+for(const lane of document.querySelectorAll(".lane")){
+  lane.onclick=()=>select(index.get(lane.dataset.name));
+  lane.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();lane.onclick()}};
+}
+$("pick").onchange=()=>select(index.get($("pick").value),true);
+for(const id of ["query","domain","filter"])$(id).oninput=table;
+$("toggle").onclick=()=>{
+  $("edit").hidden=!$("edit").hidden;
+  $("toggle").setAttribute("aria-expanded",!$("edit").hidden);
+  $("toggle").textContent=$("edit").hidden?"调整任务数":"收起编辑";
+};
+$("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText($("example").textContent); $("copy").textContent="已复制"}
+  catch{const range=document.createRange();range.selectNodeContents($("example"));window.getSelection().removeAllRanges();window.getSelection().addRange(range);$("copy").textContent="请手动复制"}
+};
+function apply(counts,custom){
+  if(!counts||Object.keys(counts).length!==rows.length||!rows.every(r=>Number.isInteger(counts[r.name])&&counts[r.name]>=0&&counts[r.name]<=999999))
+    throw Error("invalid counts");
+  for(const r of rows)r.count=counts[r.name];
+  customized=custom;select(current);note(custom?"已导入全部计数":"已恢复初始计数");
+}
+$("reset").onclick=()=>apply(initial,false);
+$("upload").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+  const file=e.target.files[0]; if(!file)return;
+  try{if(file.size>1000000)throw Error("size");apply(JSON.parse(await file.text()),true)}
+  catch{note("导入失败。请使用导出的完整 JSON 结构和非负整数。",true)}
+  e.target.value="";
+};
+$("save").onclick=()=>{
+  const json=JSON.stringify(Object.fromEntries(rows.map(r=>[r.name,r.count])),null,2);
+  const a=document.createElement("a");a.download="polish-counts.json";a.href=URL.createObjectURL(new Blob([json],{type:"application/json"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+};
+select(current);
+</script>
+</body>
+</html>

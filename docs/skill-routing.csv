@@ -1,0 +1,42 @@
+domain,scope,name,problem,trigger,english,example,other,boundary,demo
+缺陷与交付,故障定位,superpowers-systematic-debugging,定位已知故障的根因,已有报错、失败测试或复现步骤,Flaky test or known failure,CI 偶尔超时，按日志定位首个异常。,find-a-bug,还没有具体故障，只想排查风险,32
+缺陷与交付,故障定位,find-a-bug,查找尚未暴露的缺陷,从模块边界或全仓七类契约出发,Explore unknown defects,检查 Python 绑定与 C++ 默认参数是否一致，列出未覆盖范围。,superpowers-systematic-debugging,已拿到崩溃堆栈,21
+缺陷与交付,性能验证,benchmark-checklist,核对性能结论是否成立,已有耗时、吞吐量或加速比，需要核查测量方法,Check benchmark claims,检查这次 2 倍加速是否漏算了 GPU 同步时间。,metric-hillclimb,需要反复实验来改善数值,12
+缺陷与交付,性能验证,metric-hillclimb,通过实验改善单个指标,已定义优化目标、测量方式和预算,Optimize one metric,固定基准和输入，用五轮实验降低 P95 延迟。,benchmark-checklist,只需核查现有结果,7
+缺陷与交付,发布决策,git-commit-message,根据变更写提交信息或 PR 标题,已选定 diff，需要按 GitHub 或 GitLab 规范起草,Draft a commit or PR title,根据暂存区写一条 GitHub 提交信息，保留迁移说明。,before-git-push,需要判断能否安全发布,10
+缺陷与交付,发布决策,before-git-push,评估发布风险或仅核验证据,推送前检查真实 diff，或点名只核验某个结果,Review release risk or evidence,评估这次配置变更的影响范围和回滚路径，只给结论，不推送。,git-commit-message,只需要写提交信息,18
+开发与设计,理解与规划,codebase-onboarding,读懂陌生仓库,需要追踪调用链、模块职责或历史决策,Trace an unfamiliar codebase,从登录入口追到数据库，标出权限检查位置。,takeover-agent-sessions,目标是恢复其他会话的进度,29
+开发与设计,理解与规划,superpowers-brainstorming,确定功能设计和取舍,复杂需求仍有重要分歧，点名要求协作设计,Discuss an open design,一起比较离线同步的冲突处理方案，整理成设计稿。,mattpocock-codebase-design,方案已定，只需设计接口,9
+开发与设计,边界与界面,mattpocock-codebase-design,划分模块与接口,编码前需要明确类型、职责和测试边界,Design module interfaces,拆分导入器的解析与存储职责，给出最小接口。,codebase-onboarding,只想读懂已有设计,15
+开发与设计,边界与界面,google-stitch-frontend-taste-design,改善前端视觉层级,页面布局、字体或配色需要设计评审,Review frontend design,检查这个仪表盘的层级与对比度，给出修改建议。,heygen-hyperframes,目标是视频场景构图,12
+开发与设计,实现与隔离,deslop-code,清理多余代码,变更中有冗余封装、无用注释或不必要的防御逻辑,Remove redundant code,只清理本次 diff 的冗余封装，保持行为不变。,unslop-writing,清理对象是文档正文,20
+开发与设计,实现与隔离,superpowers-test-driven-development,用失败测试驱动实现,点名 TDD 或关键行为变更需要先验证失败,Develop with a failing test,先写一个能复现重复扣款的测试，再修复幂等逻辑。,superpowers-systematic-debugging,还不清楚故障根因,10
+开发与设计,实现与隔离,superpowers-using-git-worktrees,隔离工作区,明确要求 worktree，或并行改动需要隔离,Isolate work in Git,在独立 worktree 修复问题，保留当前未提交的改动。,parallel-swarm,需要分配多名并发执行者,5
+写作与会话,语言处理,prompt-polish,把原始问题改写成双语提示词,只需要改写提问，不需要执行任务,Rewrite a bilingual prompt,把“分析留存”改写成中英文提示词，保留数据限制。,unslop-writing,目标是直接润色成稿,32
+写作与会话,语言处理,consistent-term-translation-polish-guard,统一中英译文的术语,翻译或校对时需要沿用术语表,Translate with a glossary,按附表翻译这份规格，保留 API 名称。,prompt-polish,需要两份可直接用的提示词,16
+写作与会话,语言处理,unslop-writing,精简给人阅读的文字,README、PR 正文或文章有套话和重复表述,Edit prose and documentation,精简 README 开头，保留所有版本限制。,mattpocock-writing-for-agents,读者是执行指令的智能体,24
+写作与会话,会话进度,i-have-adhd-actionable-output,简明回答或同步当前会话,要求说人话、只读进度摘要或汇总待决事项,Simplify a reply or recap this chat,只读汇总本轮变更、CI 状态和需要我决定的事项。,takeover-agent-sessions,需要查找另一个会话,14
+写作与会话,会话进度,takeover-agent-sessions,接手续做其他会话,任务来自另一窗口、工具或重启前的记录,Resume another session,找出上次窗口中断的工作，核对当前分支后继续。,i-have-adhd-actionable-output,只需总结当前聊天,8
+写作与会话,文档编排,mattpocock-writing-for-agents,组织智能体指令,起草或重排 AGENTS.md、CLAUDE.md 或 SKILL.md,Structure agent instructions,把 AGENTS.md 的详细流程拆成按需读取的引用。,auditing-agent-skills,需要批量扫描或行为压测,6
+智能体工程,输入与记忆,architecting-agent-context,管理上下文与缓存,上下文过长、首字延迟上升或缓存命中下降,Manage context and caching,定位多轮对话中导致前缀缓存失效的消息。,architecting-agent-memory-rag,需要跨会话检索,12
+智能体工程,输入与记忆,architecting-agent-memory-rag,设计长期记忆与检索,涉及跨会话用户记忆、RAG 或混合检索,Design memory and retrieval,设计跨会话的偏好检索，区分用户和项目范围。,architecting-agent-context,只处理本次请求上下文,8
+智能体工程,工具与运行时,designing-agent-tools-mcp,设计适合智能体调用的工具,需要定义 MCP、CLI 参数、返回值或报错,Define tool and MCP contracts,为批量导入工具设计预览参数与可恢复错误。,hardening-agent-harness,故障发生在宿主控制循环,13
+智能体工程,工具与运行时,engineering-async-realtime-agents,处理异步事件和实时交互,输入来自 webhook、队列、语音流或 GUI,Handle asynchronous events,设计 webhook 去重和断线恢复流程。,orchestrating-multi-agent-workflows,核心问题是多个执行者如何协作,5
+智能体工程,工具与运行时,hardening-agent-harness,修复智能体运行时脆弱点,出现提前结束、流卡死或错误恢复失效,Harden agent runtimes,扫描运行时，找出工具失败却报告完成的路径。,auditing-agent-skills,错误来自技能包或规则,15
+智能体工程,任务编排,orchestrating-multi-agent-workflows,决定是否采用多智能体架构,需要划分角色、协作顺序或复核协议,Design agent workflows,比较单智能体与提案者加复核者的成本。,parallel-swarm,已决定在本轮并发执行,7
+智能体工程,任务编排,managing-agent-todos,跨批次记录任务进度,需要计数、持久状态或压缩后恢复,Track persistent batch progress,记录 18 个仓库的检查进度和每项证据。,i-have-adhd-actionable-output,只要当前会话摘要,4
+智能体工程,审计与评测,auditing-agent-skills,审计现有技能及其触发边界,扫描结构、发现触发冲突或做独立行为压测,Audit or pressure-test skills,检查这批技能的相邻触发条件，并列出反例。,mattpocock-writing-for-agents,从零起草文档结构,26
+智能体工程,审计与评测,evaluating-evolving-agents,衡量模型和智能体改动,比较评测结果、设计评分规则或成对实验,Compare agent evaluations,用相同任务比较两版智能体的成功率与不确定性。,benchmark-checklist,只核对性能测量,10
+分析与协作,判断与取舍,analyzing-risk-decisions,量化不确定条件下的损益,方案有概率、损失或风险阈值需要比较,Compare uncertain payoffs,估算跨区容灾的盈亏平衡概率，列出假设。,find-blind-spots,尚不清楚遗漏了哪些前提,18
+分析与协作,判断与取舍,find-blind-spots,发现遗漏的技术假设,需要挑战架构选择、领域惯例或技术前提,Find hidden assumptions,找出迁移缓存层时最可能漏掉的前提和验证方法。,yc-rejection-simulator,评审对象是创业计划,24
+分析与协作,判断与取舍,yc-rejection-simulator,审查创业想法和商业证据,用户要求用 YC 视角质疑产品、市场或申请材料,Critique a startup pitch,审查这份创业申请，指出最缺的客户证据。,find-blind-spots,目标是技术方案盲区,7
+分析与协作,多方协作,model-council,综合多个模型的独立意见,明确要求跨模型会诊、比对或综合结论,Compare multiple models,让不同模型审查同一提案，保留分歧与证据。,parallel-swarm,只需多人分片，无需跨模型讨论,12
+分析与协作,多方协作,parallel-swarm,在当前会话分派并发任务,用户明确要求多个执行者并发处理，且宿主允许,Run parallel workers on request,并发检查三个独立模块，汇总每个模块的证据。,orchestrating-multi-agent-workflows,只需设计未来的协作架构,9
+分析与协作,资料分析,synthesizing-time-series-chronicles,把时间记录整理成编年史,有带时间戳的事件、遥测或版本历史,Summarize events over time,按季度整理故障复盘记录，标出重复事件。,i-have-adhd-actionable-output,只要当前会话的最新状态,14
+分析与协作,资料分析,file-singlify,找出重复文件与目录,需要只读查重并提出保留方案,Find duplicate files,只读扫描备份盘，列出重复目录和哈希证据。,deslop-code,要去掉的是冗余代码逻辑,16
+教学与视频,课程与旁白,english-course-director,从教材图片制作完整英语课,需要教学节奏、跟读留白和成片验收,Produce a narrated English lesson,用这页教材设计一节课，提问后留出跟读时间。,heygen-hyperframes,只需编写场景,34
+教学与视频,课程与旁白,elevenlabs-text-to-speech,生成带时间戳的旁白,已有准确讲稿及获授权的音色、密钥和预算,Synthesize narration with timestamps,用已授权音色合成讲稿，返回字符对齐数据。,heygen-media-use,已有旁白，只需混音,17
+教学与视频,场景与渲染,heygen-hyperframes,编排 HTML 场景和时间轴,要创建或修改画面结构与动画节奏,Compose HTML scenes,按现有音轴编排词卡高亮，保留可编辑源文件。,heygen-hyperframes-cli,只需预览或导出,19
+教学与视频,场景与渲染,heygen-hyperframes-cli,检查、预览和渲染项目,已有 HyperFrames 工程，需要本地执行或排错,Render or diagnose video,检查工程后导出 MP4，报告渲染错误。,heygen-hyperframes,需要修改场景代码,14
+教学与视频,音轨与素材,heygen-media-use,混合已有音轨和素材,需要音量闪避、背景音乐或素材定位,Mix existing tracks,保留现有旁白，在说话时降低背景音乐音量。,elevenlabs-text-to-speech,需要重新生成教师旁白,10
+教学与视频,音轨与素材,beltsh-ai-video-generation,按授权生成云端视频片段,明确要求云端生成，并授权素材上传和费用,Generate authorized cloud clips,在授权预算内用 belt 生成一段云端背景素材。,heygen-hyperframes-cli,已有素材，只需本地渲染,6

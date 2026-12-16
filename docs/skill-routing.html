@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>polish · 技能与任务分配</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#132f43;font:15px/1.6 system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:24px 4% 50px}header,.row,.tools,nav,.legend,.brand{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row{justify-content:space-between}header{padding-bottom:20px;border-bottom:1px solid #d9e0e6}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.6px}.brand svg{width:32px}
+small,.muted,.small{color:#52647a;fill:#52647a;font-size:13px;font-weight:400;letter-spacing:0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.2px;line-height:1.25;margin:25px 0 9px}
+h2{font-size:20px}h3{font-size:14px;color:#516579;margin-bottom:4px}
+button,input,select{font:inherit;border:1px solid #cfd9df;border-radius:8px;color:inherit;padding:7px 12px;background:#fff}
+button,select{cursor:pointer}button:hover,a:hover{color:#007560;border-color:#008567}
+:focus-visible{outline:3px solid #1479b8;outline-offset:2px}a{color:#006b61;text-underline-offset:3px}
+nav{margin:20px 0 12px;gap:6px}nav button{font-size:14px;padding:8px 14px}
+button[aria-pressed=true],.primary{background:#163c50;color:white;border-color:#163c50}
+.primary:hover{color:white;background:#22576c}
+.panel{border:1px solid #dce4e9;border-radius:14px;margin:12px 0 22px;background:white;overflow:hidden}
+.head{padding:18px 22px 4px}.legend{gap:14px;font:12px system-ui;color:#495e71}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.scroll{overflow:auto}#graph{padding:0 8px}#graph svg{width:100%;min-width:885px;display:block}
+#graph svg:not(.current){display:none}text{fill:#16354a;font:16px system-ui}.mono,code{font:14px ui-monospace,monospace;overflow-wrap:anywhere}.pct{font-weight:700}
+.lane{cursor:pointer}.lane:hover .hit,.lane.active .hit,.lane .hit:focus{fill:#e3f3f0;stroke:#047864;stroke-width:1.5}
+.lane.active path,.lane:hover path{stroke-opacity:1}.lane .hit:focus{outline:none}.lane text{pointer-events:none}#pick{display:none}
+.note{padding:0 22px 13px}.info{background:#f8fbfc;border-top:1px solid #dce4e9;padding:20px 22px}
+#about{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:16px 0}
+#title{font-size:18px;font-weight:700}.inline{color:#00665c;border:none;padding:0;text-decoration:underline;text-underline-offset:3px;background:transparent;text-align:left;overflow-wrap:anywhere}
+.tag{font-size:12px;padding:2px 8px;background:#e4f2ee;color:#006554;border-radius:5px;white-space:nowrap}.manual{background:#fcf1dd;color:#82520b}
+#example{background:#edf2f5;border-radius:8px;padding:10px 12px;flex:1;min-width:160px}#source{margin-top:10px}#source p{padding-top:6px}
+#edit{padding:15px 22px;border-top:1px solid #dce4e9}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:6px 22px;margin:12px 0}
+.grid label{display:flex;align-items:center;justify-content:space-between;gap:6px}.grid input{width:105px;font-variant-numeric:tabular-nums}
+.tools{padding:14px 18px}#query{flex:1;min-width:180px}summary{cursor:pointer}table{border-collapse:collapse;width:100%;white-space:normal;min-width:900px;text-align:left;font-size:14px}
+th,td{padding:12px 16px;border-top:1px solid #e4e9ee;vertical-align:top}th{background:#f5f8fa;font-weight:600}td:first-child{width:31%}td:nth-child(2){width:18%}td:last-child{width:10%;text-align:right;font-variant-numeric:tabular-nums}
+#status{color:#006754}#status.error{color:#ae3030}footer{color:#516579;font-size:13px}
+@media(max-width:760px){#pick{display:block;width:calc(100% - 28px);margin:0 14px;font-size:13px}header .tools{padding:0;gap:5px;font-size:13px}header button{padding:6px 8px}main{padding:14px}#about{grid-template-columns:1fr;gap:12px}.head,.info,#edit{padding:14px}nav button{padding:6px 9px}#graph svg{min-width:920px}.tools{padding:12px}#query{flex-basis:100%}.legend{gap:7px}
+table,tbody,tr,td{display:block;min-width:0}thead{display:none}tr{padding:12px;border-top:1px solid #dce4e9}td,td:first-child,td:nth-child(2),td:last-child{border:none;width:100%;padding:2px;text-align:left}td:last-child:before{content:"类内占比 "}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#163c50"/><path d="M8 14C22 14 18 9 32 9M8 20H32M8 26C22 26 18 31 32 31" fill="none" stroke="#80e3c3" stroke-width="3"/></svg>polish <small id="version"></small></div>
+<div class="tools"><a href="#directory">查找技能</a><button id="upload">导入计数</button><input type="file" id="file" accept=".json" hidden><button id="save">导出 JSON</button><button id="reset">恢复示例</button></div></header>
+<h1>这项任务该交给哪个技能？</h1>
+<div class="row"><p class="muted" id="summary"></p><small id="status" role="status"></small></div>
+<nav aria-label="任务大类" id="tabs"></nav>
+<section class="panel">
+<div class="head row"><div><h2 id="headline"></h2><div class="muted" id="basis"></div></div><div class="legend" id="legend"></div><button id="toggle" aria-expanded="false" aria-controls="edit">调整任务数</button></div>
+<div id="edit" hidden><p>填写本类各主技能的任务数。每项任务只计一次，旧名称归入对应的新入口。</p><div class="grid" id="inputs"></div>
+<small>可导出全部技能的计数，修改后再导入。JSON 使用技能名和 0 至 999999 的整数。数据只在本页处理，刷新前请导出。</small></div>
+<select id="pick" aria-label="本类技能"></select>
+<div class="scroll" id="graph"><svg viewBox="0 0 1060 358" data-mid="187.0" aria-label="缺陷与交付"><text x="20" y="26" class="small">大类</text>
+<text x="233" y="26" class="small">作用域</text>
+<text x="538" y="26" class="small">主技能</text>
+<text x="913" y="26" class="small" text-anchor="end">任务数</text>
+<text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
+<text x="20" y="182.0" font-weight="700">缺陷与交付</text>
+<text x="20" y="205.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="133.875" width="7" height="106.25" fill="#28455b"/>
+<g class="scope" data-mid="85">
+<text x="233" y="83" font-weight="600">故障定位</text>
+<text x="233" y="101" class="scopeCount small">53 项</text>
+<rect class="scopeBar" x="219" y="56.84375" width="5" height="56.3125" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="56.84375" width="5" height="56.3125" fill="#7592a7"/>
+<g class="lane" data-name="superpowers-systematic-debugging" data-y="61">
+<title>定位已知故障的根因</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 150.875 C174 150.875 178 73.84375 219 73.84375 M334 73.84375 C420 73.84375 428 61 514 61" fill="none" stroke="#008567" stroke-opacity=".64" stroke-width="34.0"/>
+<rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#008567"/>
+<text x="538" y="66" class="mono" style="font-size:13.6px">superpowers-systematic-debugging</text>
+<text x="913" y="66" class="amount" text-anchor="end">32</text>
+<text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">32%</text>
+</g>
+<g class="lane" data-name="find-a-bug" data-y="109">
+<title>查找尚未暴露的缺陷</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 179.03125 C174 179.03125 178 102.0 219 102.0 M334 102.0 C420 102.0 428 109 514 109" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="22.3125"/>
+<rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#80a937"/>
+<text x="538" y="114" class="mono" style="font-size:14.0px">find-a-bug</text>
+<text x="913" y="114" class="amount" text-anchor="end">21</text>
+<text x="1025" y="114" class="pct" font-weight="700" text-anchor="end">21%</text>
+</g>
+</g>
+<g class="scope" data-mid="181">
+<text x="233" y="179" font-weight="600">性能验证</text>
+<text x="233" y="197" class="scopeCount small">19 项</text>
+<rect class="scopeBar" x="219" y="170.90625" width="5" height="20.1875" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="170.90625" width="5" height="20.1875" fill="#7592a7"/>
+<g class="lane" data-name="benchmark-checklist" data-y="157">
+<title>核对性能结论是否成立</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 196.5625 C174 196.5625 178 177.28125 219 177.28125 M334 177.28125 C420 177.28125 428 157 514 157" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="12.75"/>
+<rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="162" class="mono" style="font-size:14.0px">benchmark-checklist</text>
+<text x="913" y="162" class="amount" text-anchor="end">12</text>
+<text x="1025" y="162" class="pct" font-weight="700" text-anchor="end">12%</text>
+</g>
+<g class="lane" data-name="metric-hillclimb" data-y="205">
+<title>通过实验改善单个指标</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 206.65625 C174 206.65625 178 187.375 219 187.375 M334 187.375 C420 187.375 428 205 514 205" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="7.4375"/>
+<rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="210" class="mono" style="font-size:14.0px">metric-hillclimb</text>
+<text x="913" y="210" class="amount" text-anchor="end">7</text>
+<text x="1025" y="210" class="pct" font-weight="700" text-anchor="end">7%</text>
+</g>
+</g>
+<g class="scope" data-mid="277">
+<text x="233" y="275" font-weight="600">发布决策</text>
+<text x="233" y="293" class="scopeCount small">28 项</text>
+<rect class="scopeBar" x="219" y="262.125" width="5" height="29.75" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="262.125" width="5" height="29.75" fill="#7592a7"/>
+<g class="lane" data-name="git-commit-message" data-y="253">
+<title>根据变更写提交信息或 PR 标题</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 215.6875 C174 215.6875 178 267.4375 219 267.4375 M334 267.4375 C420 267.4375 428 253 514 253" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="10.625"/>
+<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="258" class="mono" style="font-size:14.0px">git-commit-message</text>
+<text x="913" y="258" class="amount" text-anchor="end">10</text>
+<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">10%</text>
+</g>
+<g class="lane" data-name="before-git-push" data-y="301">
+<title>评估发布风险或仅核验证据</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 230.5625 C174 230.5625 178 282.3125 219 282.3125 M334 282.3125 C420 282.3125 428 301 514 301" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="19.125"/>
+<rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="306" class="mono" style="font-size:14.0px">before-git-push</text>
+<text x="913" y="306" class="amount" text-anchor="end">18</text>
+<text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">18%</text>
+</g>
+</g></svg>
+<svg viewBox="0 0 1060 406" data-mid="211.0" aria-label="开发与设计"><text x="20" y="26" class="small">大类</text>
+<text x="233" y="26" class="small">作用域</text>
+<text x="538" y="26" class="small">主技能</text>
+<text x="913" y="26" class="small" text-anchor="end">任务数</text>
+<text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
+<text x="20" y="206.0" font-weight="700">开发与设计</text>
+<text x="20" y="229.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="152.3793103448276" width="7" height="117.24137931034481" fill="#28455b"/>
+<g class="scope" data-mid="85">
+<text x="233" y="83" font-weight="600">理解与规划</text>
+<text x="233" y="101" class="scopeCount small">38 项</text>
+<rect class="scopeBar" x="219" y="62.724137931034484" width="5" height="44.55172413793103" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="62.724137931034484" width="5" height="44.55172413793103" fill="#7592a7"/>
+<g class="lane" data-name="codebase-onboarding" data-y="61">
+<title>读懂陌生仓库</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 169.3793103448276 C174 169.3793103448276 178 79.72413793103448 219 79.72413793103448 M334 79.72413793103448 C420 79.72413793103448 428 61 514 61" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="34.0"/>
+<rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#80a937"/>
+<text x="538" y="66" class="mono" style="font-size:14.0px">codebase-onboarding</text>
+<text x="913" y="66" class="amount" text-anchor="end">29</text>
+<text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">29%</text>
+</g>
+<g class="lane" data-name="superpowers-brainstorming" data-y="109">
+<title>确定功能设计和取舍</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 191.6551724137931 C174 191.6551724137931 178 102.0 219 102.0 M334 102.0 C420 102.0 428 109 514 109" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="10.551724137931034"/>
+<rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="114" class="mono" style="font-size:14.0px">superpowers-brainstorming</text>
+<text x="814" y="114" class="small">点名</text>
+<text x="913" y="114" class="amount" text-anchor="end">9</text>
+<text x="1025" y="114" class="pct" font-weight="700" text-anchor="end">9%</text>
+</g>
+</g>
+<g class="scope" data-mid="181">
+<text x="233" y="179" font-weight="600">边界与界面</text>
+<text x="233" y="197" class="scopeCount small">27 项</text>
+<rect class="scopeBar" x="219" y="165.17241379310346" width="5" height="31.6551724137931" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="165.17241379310346" width="5" height="31.6551724137931" fill="#7592a7"/>
+<g class="lane" data-name="mattpocock-codebase-design" data-y="157">
+<title>划分模块与接口</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 205.7241379310345 C174 205.7241379310345 178 173.96551724137933 219 173.96551724137933 M334 173.96551724137933 C420 173.96551724137933 428 157 514 157" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="17.586206896551722"/>
+<rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="162" class="mono" style="font-size:14.0px">mattpocock-codebase-design</text>
+<text x="913" y="162" class="amount" text-anchor="end">15</text>
+<text x="1025" y="162" class="pct" font-weight="700" text-anchor="end">15%</text>
+</g>
+<g class="lane" data-name="google-stitch-frontend-taste-design" data-y="205">
+<title>改善前端视觉层级</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 221.55172413793105 C174 221.55172413793105 178 189.79310344827587 219 189.79310344827587 M334 189.79310344827587 C420 189.79310344827587 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="14.068965517241377"/>
+<rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="210" class="mono" style="font-size:12.4px">google-stitch-frontend-taste-design</text>
+<text x="913" y="210" class="amount" text-anchor="end">12</text>
+<text x="1025" y="210" class="pct" font-weight="700" text-anchor="end">12%</text>
+</g>
+</g>
+<g class="scope" data-mid="301">
+<text x="233" y="299" font-weight="600">实现与隔离</text>
+<text x="233" y="317" class="scopeCount small">35 项</text>
+<rect class="scopeBar" x="219" y="280.48275862068965" width="5" height="41.03448275862068" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="280.48275862068965" width="5" height="41.03448275862068" fill="#7592a7"/>
+<g class="lane" data-name="deslop-code" data-y="253">
+<title>清理多余代码</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 240.3103448275862 C174 240.3103448275862 178 292.2068965517241 219 292.2068965517241 M334 292.2068965517241 C420 292.2068965517241 428 253 514 253" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="23.448275862068964"/>
+<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#80a937"/>
+<text x="538" y="258" class="mono" style="font-size:14.0px">deslop-code</text>
+<text x="913" y="258" class="amount" text-anchor="end">20</text>
+<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">20%</text>
+</g>
+<g class="lane" data-name="superpowers-test-driven-development" data-y="301">
+<title>用失败测试驱动实现</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 257.8965517241379 C174 257.8965517241379 178 309.7931034482759 219 309.7931034482759 M334 309.7931034482759 C420 309.7931034482759 428 301 514 301" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="11.724137931034482"/>
+<rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="306" class="mono" style="font-size:12.4px">superpowers-test-driven-development</text>
+<text x="814" y="306" class="small">点名</text>
+<text x="913" y="306" class="amount" text-anchor="end">10</text>
+<text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">10%</text>
+</g>
+<g class="lane" data-name="superpowers-using-git-worktrees" data-y="349">
+<title>隔离工作区</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="329" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 266.6896551724138 C174 266.6896551724138 178 318.5862068965517 219 318.5862068965517 M334 318.5862068965517 C420 318.5862068965517 428 349 514 349" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="5.862068965517241"/>
+<rect class="mark" x="514" y="337" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="354" class="mono" style="font-size:14.0px">superpowers-using-git-worktrees</text>
+<text x="814" y="354" class="small">点名</text>
+<text x="913" y="354" class="amount" text-anchor="end">5</text>
+<text x="1025" y="354" class="pct" font-weight="700" text-anchor="end">5%</text>
+</g>
+</g></svg>
+<svg viewBox="0 0 1060 358" data-mid="187.0" aria-label="写作与会话"><text x="20" y="26" class="small">大类</text>
+<text x="233" y="26" class="small">作用域</text>
+<text x="538" y="26" class="small">主技能</text>
+<text x="913" y="26" class="small" text-anchor="end">任务数</text>
+<text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
+<text x="20" y="182.0" font-weight="700">写作与会话</text>
+<text x="20" y="205.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="133.875" width="7" height="106.25" fill="#28455b"/>
+<g class="scope" data-mid="109">
+<text x="233" y="107" font-weight="600">语言处理</text>
+<text x="233" y="125" class="scopeCount small">72 项</text>
+<rect class="scopeBar" x="219" y="70.75" width="5" height="76.5" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="70.75" width="5" height="76.5" fill="#7592a7"/>
+<g class="lane" data-name="prompt-polish" data-y="61">
+<title>把原始问题改写成双语提示词</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 150.875 C174 150.875 178 87.75 219 87.75 M334 87.75 C420 87.75 428 61 514 61" fill="none" stroke="#008567" stroke-opacity=".64" stroke-width="34.0"/>
+<rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#008567"/>
+<text x="538" y="66" class="mono" style="font-size:14.0px">prompt-polish</text>
+<text x="913" y="66" class="amount" text-anchor="end">32</text>
+<text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">32%</text>
+</g>
+<g class="lane" data-name="consistent-term-translation-polish-guard" data-y="109">
+<title>统一中英译文的术语</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 176.375 C174 176.375 178 113.25 219 113.25 M334 113.25 C420 113.25 428 109 514 109" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="17.0"/>
+<rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="114" class="mono" style="font-size:10.9px">consistent-term-translation-polish-guard</text>
+<text x="913" y="114" class="amount" text-anchor="end">16</text>
+<text x="1025" y="114" class="pct" font-weight="700" text-anchor="end">16%</text>
+</g>
+<g class="lane" data-name="unslop-writing" data-y="157">
+<title>精简给人阅读的文字</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 197.625 C174 197.625 178 134.5 219 134.5 M334 134.5 C420 134.5 428 157 514 157" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="25.5"/>
+<rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#80a937"/>
+<text x="538" y="162" class="mono" style="font-size:14.0px">unslop-writing</text>
+<text x="913" y="162" class="amount" text-anchor="end">24</text>
+<text x="1025" y="162" class="pct" font-weight="700" text-anchor="end">24%</text>
+</g>
+</g>
+<g class="scope" data-mid="229">
+<text x="233" y="227" font-weight="600">会话进度</text>
+<text x="233" y="245" class="scopeCount small">22 项</text>
+<rect class="scopeBar" x="219" y="217.3125" width="5" height="23.375" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="217.3125" width="5" height="23.375" fill="#7592a7"/>
+<g class="lane" data-name="i-have-adhd-actionable-output" data-y="205">
+<title>简明回答或同步当前会话</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 217.8125 C174 217.8125 178 224.75 219 224.75 M334 224.75 C420 224.75 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="14.875"/>
+<rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="210" class="mono" style="font-size:14.0px">i-have-adhd-actionable-output</text>
+<text x="913" y="210" class="amount" text-anchor="end">14</text>
+<text x="1025" y="210" class="pct" font-weight="700" text-anchor="end">14%</text>
+</g>
+<g class="lane" data-name="takeover-agent-sessions" data-y="253">
+<title>接手续做其他会话</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 229.5 C174 229.5 178 236.4375 219 236.4375 M334 236.4375 C420 236.4375 428 253 514 253" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="8.5"/>
+<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="258" class="mono" style="font-size:14.0px">takeover-agent-sessions</text>
+<text x="913" y="258" class="amount" text-anchor="end">8</text>
+<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">8%</text>
+</g>
+</g>
+<g class="scope" data-mid="301">
+<text x="233" y="299" font-weight="600">文档编排</text>
+<text x="233" y="317" class="scopeCount small">6 项</text>
+<rect class="scopeBar" x="219" y="297.8125" width="5" height="6.375" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="297.8125" width="5" height="6.375" fill="#7592a7"/>
+<g class="lane" data-name="mattpocock-writing-for-agents" data-y="301">
+<title>组织智能体指令</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 236.9375 C174 236.9375 178 301.0 219 301.0 M334 301.0 C420 301.0 428 301 514 301" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="6.375"/>
+<rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="306" class="mono" style="font-size:14.0px">mattpocock-writing-for-agents</text>
+<text x="913" y="306" class="amount" text-anchor="end">6</text>
+<text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">6%</text>
+</g>
+</g></svg>
+<svg viewBox="0 0 1060 502" data-mid="259.0" aria-label="智能体工程"><text x="20" y="26" class="small">大类</text>
+<text x="233" y="26" class="small">作用域</text>
+<text x="538" y="26" class="small">主技能</text>
+<text x="913" y="26" class="small" text-anchor="end">任务数</text>
+<text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
+<text x="20" y="254.0" font-weight="700">智能体工程</text>
+<text x="20" y="277.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="193.6153846153846" width="7" height="130.76923076923077" fill="#28455b"/>
+<g class="scope" data-mid="85">
+<text x="233" y="83" font-weight="600">输入与记忆</text>
+<text x="233" y="101" class="scopeCount small">20 项</text>
+<rect class="scopeBar" x="219" y="71.92307692307692" width="5" height="26.153846153846153" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="71.92307692307692" width="5" height="26.153846153846153" fill="#7592a7"/>
+<g class="lane" data-name="architecting-agent-context" data-y="61">
+<title>管理上下文与缓存</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 201.46153846153845 C174 201.46153846153845 178 79.76923076923077 219 79.76923076923077 M334 79.76923076923077 C420 79.76923076923077 428 61 514 61" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="15.692307692307693"/>
+<rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="66" class="mono" style="font-size:14.0px">architecting-agent-context</text>
+<text x="913" y="66" class="amount" text-anchor="end">12</text>
+<text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">12%</text>
+</g>
+<g class="lane" data-name="architecting-agent-memory-rag" data-y="109">
+<title>设计长期记忆与检索</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 214.53846153846155 C174 214.53846153846155 178 92.84615384615384 219 92.84615384615384 M334 92.84615384615384 C420 92.84615384615384 428 109 514 109" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="10.461538461538462"/>
+<rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="114" class="mono" style="font-size:14.0px">architecting-agent-memory-rag</text>
+<text x="913" y="114" class="amount" text-anchor="end">8</text>
+<text x="1025" y="114" class="pct" font-weight="700" text-anchor="end">8%</text>
+</g>
+</g>
+<g class="scope" data-mid="205">
+<text x="233" y="203" font-weight="600">工具与运行时</text>
+<text x="233" y="221" class="scopeCount small">33 项</text>
+<rect class="scopeBar" x="219" y="183.42307692307693" width="5" height="43.15384615384615" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="183.42307692307693" width="5" height="43.15384615384615" fill="#7592a7"/>
+<g class="lane" data-name="designing-agent-tools-mcp" data-y="157">
+<title>设计适合智能体调用的工具</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 228.26923076923077 C174 228.26923076923077 178 191.92307692307693 219 191.92307692307693 M334 191.92307692307693 C420 191.92307692307693 428 157 514 157" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="17.0"/>
+<rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="162" class="mono" style="font-size:14.0px">designing-agent-tools-mcp</text>
+<text x="913" y="162" class="amount" text-anchor="end">13</text>
+<text x="1025" y="162" class="pct" font-weight="700" text-anchor="end">13%</text>
+</g>
+<g class="lane" data-name="engineering-async-realtime-agents" data-y="205">
+<title>处理异步事件和实时交互</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 240.03846153846155 C174 240.03846153846155 178 203.6923076923077 219 203.6923076923077 M334 203.6923076923077 C420 203.6923076923077 428 205 514 205" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="6.538461538461538"/>
+<rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="210" class="mono" style="font-size:13.2px">engineering-async-realtime-agents</text>
+<text x="913" y="210" class="amount" text-anchor="end">5</text>
+<text x="1025" y="210" class="pct" font-weight="700" text-anchor="end">5%</text>
+</g>
+<g class="lane" data-name="hardening-agent-harness" data-y="253">
+<title>修复智能体运行时脆弱点</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 253.11538461538464 C174 253.11538461538464 178 216.7692307692308 219 216.7692307692308 M334 216.7692307692308 C420 216.7692307692308 428 253 514 253" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="19.615384615384617"/>
+<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="258" class="mono" style="font-size:14.0px">hardening-agent-harness</text>
+<text x="913" y="258" class="amount" text-anchor="end">15</text>
+<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">15%</text>
+</g>
+</g>
+<g class="scope" data-mid="325">
+<text x="233" y="323" font-weight="600">任务编排</text>
+<text x="233" y="341" class="scopeCount small">11 项</text>
+<rect class="scopeBar" x="219" y="317.8076923076923" width="5" height="14.384615384615385" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="317.8076923076923" width="5" height="14.384615384615385" fill="#7592a7"/>
+<g class="lane" data-name="orchestrating-multi-agent-workflows" data-y="301">
+<title>决定是否采用多智能体架构</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 267.50000000000006 C174 267.50000000000006 178 322.3846153846154 219 322.3846153846154 M334 322.3846153846154 C420 322.3846153846154 428 301 514 301" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="9.153846153846153"/>
+<rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="306" class="mono" style="font-size:12.4px">orchestrating-multi-agent-workflows</text>
+<text x="913" y="306" class="amount" text-anchor="end">7</text>
+<text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">7%</text>
+</g>
+<g class="lane" data-name="managing-agent-todos" data-y="349">
+<title>跨批次记录任务进度</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="329" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 274.69230769230774 C174 274.69230769230774 178 329.5769230769231 219 329.5769230769231 M334 329.5769230769231 C420 329.5769230769231 428 349 514 349" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="5.230769230769231"/>
+<rect class="mark" x="514" y="337" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="354" class="mono" style="font-size:14.0px">managing-agent-todos</text>
+<text x="913" y="354" class="amount" text-anchor="end">4</text>
+<text x="1025" y="354" class="pct" font-weight="700" text-anchor="end">4%</text>
+</g>
+</g>
+<g class="scope" data-mid="421">
+<text x="233" y="419" font-weight="600">审计与评测</text>
+<text x="233" y="437" class="scopeCount small">36 项</text>
+<rect class="scopeBar" x="219" y="397.46153846153845" width="5" height="47.07692307692308" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="397.46153846153845" width="5" height="47.07692307692308" fill="#7592a7"/>
+<g class="lane" data-name="auditing-agent-skills" data-y="397">
+<title>审计现有技能及其触发边界</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="377" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 294.3076923076923 C174 294.3076923076923 178 414.46153846153845 219 414.46153846153845 M334 414.46153846153845 C420 414.46153846153845 428 397 514 397" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="34.0"/>
+<rect class="mark" x="514" y="385" width="6" height="24" rx="3" fill="#80a937"/>
+<text x="538" y="402" class="mono" style="font-size:14.0px">auditing-agent-skills</text>
+<text x="913" y="402" class="amount" text-anchor="end">26</text>
+<text x="1025" y="402" class="pct" font-weight="700" text-anchor="end">26%</text>
+</g>
+<g class="lane" data-name="evaluating-evolving-agents" data-y="445">
+<title>衡量模型和智能体改动</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="425" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 317.84615384615387 C174 317.84615384615387 178 438.0 219 438.0 M334 438.0 C420 438.0 428 445 514 445" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="13.076923076923077"/>
+<rect class="mark" x="514" y="433" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="450" class="mono" style="font-size:14.0px">evaluating-evolving-agents</text>
+<text x="913" y="450" class="amount" text-anchor="end">10</text>
+<text x="1025" y="450" class="pct" font-weight="700" text-anchor="end">10%</text>
+</g>
+</g></svg>
+<svg viewBox="0 0 1060 406" data-mid="211.0" aria-label="分析与协作"><text x="20" y="26" class="small">大类</text>
+<text x="233" y="26" class="small">作用域</text>
+<text x="538" y="26" class="small">主技能</text>
+<text x="913" y="26" class="small" text-anchor="end">任务数</text>
+<text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
+<text x="20" y="206.0" font-weight="700">分析与协作</text>
+<text x="20" y="229.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="140.16666666666666" width="7" height="141.66666666666669" fill="#28455b"/>
+<g class="scope" data-mid="109">
+<text x="233" y="107" font-weight="600">判断与取舍</text>
+<text x="233" y="125" class="scopeCount small">49 项</text>
+<rect class="scopeBar" x="219" y="74.29166666666666" width="5" height="69.41666666666667" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="74.29166666666666" width="5" height="69.41666666666667" fill="#7592a7"/>
+<g class="lane" data-name="analyzing-risk-decisions" data-y="61">
+<title>量化不确定条件下的损益</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 152.91666666666666 C174 152.91666666666666 178 87.04166666666666 219 87.04166666666666 M334 87.04166666666666 C420 87.04166666666666 428 61 514 61" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="25.5"/>
+<rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="66" class="mono" style="font-size:14.0px">analyzing-risk-decisions</text>
+<text x="913" y="66" class="amount" text-anchor="end">18</text>
+<text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">18%</text>
+</g>
+<g class="lane" data-name="find-blind-spots" data-y="109">
+<title>发现遗漏的技术假设</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 182.66666666666666 C174 182.66666666666666 178 116.79166666666666 219 116.79166666666666 M334 116.79166666666666 C420 116.79166666666666 428 109 514 109" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="34.0"/>
+<rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#80a937"/>
+<text x="538" y="114" class="mono" style="font-size:14.0px">find-blind-spots</text>
+<text x="913" y="114" class="amount" text-anchor="end">24</text>
+<text x="1025" y="114" class="pct" font-weight="700" text-anchor="end">24%</text>
+</g>
+<g class="lane" data-name="yc-rejection-simulator" data-y="157">
+<title>审查创业想法和商业证据</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 204.625 C174 204.625 178 138.75 219 138.75 M334 138.75 C420 138.75 428 157 514 157" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="9.916666666666668"/>
+<rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="162" class="mono" style="font-size:14.0px">yc-rejection-simulator</text>
+<text x="913" y="162" class="amount" text-anchor="end">7</text>
+<text x="1025" y="162" class="pct" font-weight="700" text-anchor="end">7%</text>
+</g>
+</g>
+<g class="scope" data-mid="229">
+<text x="233" y="227" font-weight="600">多方协作</text>
+<text x="233" y="245" class="scopeCount small">21 项</text>
+<rect class="scopeBar" x="219" y="214.125" width="5" height="29.75" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="214.125" width="5" height="29.75" fill="#7592a7"/>
+<g class="lane" data-name="model-council" data-y="205">
+<title>综合多个模型的独立意见</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 218.08333333333331 C174 218.08333333333331 178 222.625 219 222.625 M334 222.625 C420 222.625 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="17.0"/>
+<rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="210" class="mono" style="font-size:14.0px">model-council</text>
+<text x="913" y="210" class="amount" text-anchor="end">12</text>
+<text x="1025" y="210" class="pct" font-weight="700" text-anchor="end">12%</text>
+</g>
+<g class="lane" data-name="parallel-swarm" data-y="253">
+<title>在当前会话分派并发任务</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 232.95833333333331 C174 232.95833333333331 178 237.5 219 237.5 M334 237.5 C420 237.5 428 253 514 253" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="12.75"/>
+<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="258" class="mono" style="font-size:14.0px">parallel-swarm</text>
+<text x="913" y="258" class="amount" text-anchor="end">9</text>
+<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">9%</text>
+</g>
+</g>
+<g class="scope" data-mid="325">
+<text x="233" y="323" font-weight="600">资料分析</text>
+<text x="233" y="341" class="scopeCount small">30 项</text>
+<rect class="scopeBar" x="219" y="303.75" width="5" height="42.5" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="303.75" width="5" height="42.5" fill="#7592a7"/>
+<g class="lane" data-name="synthesizing-time-series-chronicles" data-y="301">
+<title>把时间记录整理成编年史</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 249.24999999999997 C174 249.24999999999997 178 313.6666666666667 219 313.6666666666667 M334 313.6666666666667 C420 313.6666666666667 428 301 514 301" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="19.833333333333336"/>
+<rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="306" class="mono" style="font-size:12.4px">synthesizing-time-series-chronicles</text>
+<text x="913" y="306" class="amount" text-anchor="end">14</text>
+<text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">14%</text>
+</g>
+<g class="lane" data-name="file-singlify" data-y="349">
+<title>找出重复文件与目录</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="329" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 270.49999999999994 C174 270.49999999999994 178 334.91666666666663 219 334.91666666666663 M334 334.91666666666663 C420 334.91666666666663 428 349 514 349" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="22.666666666666668"/>
+<rect class="mark" x="514" y="337" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="354" class="mono" style="font-size:14.0px">file-singlify</text>
+<text x="913" y="354" class="amount" text-anchor="end">16</text>
+<text x="1025" y="354" class="pct" font-weight="700" text-anchor="end">16%</text>
+</g>
+</g></svg>
+<svg viewBox="0 0 1060 358" data-mid="187.0" aria-label="教学与视频"><text x="20" y="26" class="small">大类</text>
+<text x="233" y="26" class="small">作用域</text>
+<text x="538" y="26" class="small">主技能</text>
+<text x="913" y="26" class="small" text-anchor="end">任务数</text>
+<text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
+<text x="20" y="182.0" font-weight="700">教学与视频</text>
+<text x="20" y="205.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="137.0" width="7" height="100.0" fill="#28455b"/>
+<g class="scope" data-mid="85">
+<text x="233" y="83" font-weight="600">课程与旁白</text>
+<text x="233" y="101" class="scopeCount small">51 项</text>
+<rect class="scopeBar" x="219" y="59.5" width="5" height="51.0" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="59.5" width="5" height="51.0" fill="#7592a7"/>
+<g class="lane" data-name="english-course-director" data-y="61">
+<title>从教材图片制作完整英语课</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 154.0 C174 154.0 178 76.5 219 76.5 M334 76.5 C420 76.5 428 61 514 61" fill="none" stroke="#008567" stroke-opacity=".64" stroke-width="34.0"/>
+<rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#008567"/>
+<text x="538" y="66" class="mono" style="font-size:14.0px">english-course-director</text>
+<text x="913" y="66" class="amount" text-anchor="end">34</text>
+<text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">34%</text>
+</g>
+<g class="lane" data-name="elevenlabs-text-to-speech" data-y="109">
+<title>生成带时间戳的旁白</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 179.5 C174 179.5 178 102.0 219 102.0 M334 102.0 C420 102.0 428 109 514 109" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="17.0"/>
+<rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="114" class="mono" style="font-size:14.0px">elevenlabs-text-to-speech</text>
+<text x="913" y="114" class="amount" text-anchor="end">17</text>
+<text x="1025" y="114" class="pct" font-weight="700" text-anchor="end">17%</text>
+</g>
+</g>
+<g class="scope" data-mid="181">
+<text x="233" y="179" font-weight="600">场景与渲染</text>
+<text x="233" y="197" class="scopeCount small">33 项</text>
+<rect class="scopeBar" x="219" y="164.5" width="5" height="33.0" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="164.5" width="5" height="33.0" fill="#7592a7"/>
+<g class="lane" data-name="heygen-hyperframes" data-y="157">
+<title>编排 HTML 场景和时间轴</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 197.5 C174 197.5 178 174.0 219 174.0 M334 174.0 C420 174.0 428 157 514 157" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="19.0"/>
+<rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#c79a12"/>
+<text x="538" y="162" class="mono" style="font-size:14.0px">heygen-hyperframes</text>
+<text x="913" y="162" class="amount" text-anchor="end">19</text>
+<text x="1025" y="162" class="pct" font-weight="700" text-anchor="end">19%</text>
+</g>
+<g class="lane" data-name="heygen-hyperframes-cli" data-y="205">
+<title>检查、预览和渲染项目</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 214.0 C174 214.0 178 190.5 219 190.5 M334 190.5 C420 190.5 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="14.0"/>
+<rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="210" class="mono" style="font-size:14.0px">heygen-hyperframes-cli</text>
+<text x="913" y="210" class="amount" text-anchor="end">14</text>
+<text x="1025" y="210" class="pct" font-weight="700" text-anchor="end">14%</text>
+</g>
+</g>
+<g class="scope" data-mid="277">
+<text x="233" y="275" font-weight="600">音轨与素材</text>
+<text x="233" y="293" class="scopeCount small">16 项</text>
+<rect class="scopeBar" x="219" y="269.0" width="5" height="16.0" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="269.0" width="5" height="16.0" fill="#7592a7"/>
+<g class="lane" data-name="heygen-media-use" data-y="253">
+<title>混合已有音轨和素材</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 226.0 C174 226.0 178 274.0 219 274.0 M334 274.0 C420 274.0 428 253 514 253" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="10.0"/>
+<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="258" class="mono" style="font-size:14.0px">heygen-media-use</text>
+<text x="913" y="258" class="amount" text-anchor="end">10</text>
+<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">10%</text>
+</g>
+<g class="lane" data-name="beltsh-ai-video-generation" data-y="301">
+<title>按授权生成云端视频片段</title>
+<rect class="hit" role="button" tabindex="0" x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 234.0 C174 234.0 178 282.0 219 282.0 M334 282.0 C420 282.0 428 301 514 301" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="6.0"/>
+<rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="306" class="mono" style="font-size:14.0px">beltsh-ai-video-generation</text>
+<text x="814" y="306" class="small">点名</text>
+<text x="913" y="306" class="amount" text-anchor="end">6</text>
+<text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">6%</text>
+</g>
+</g></svg></div>
+<p class="muted note">点击图中技能查看触发条件。线宽表示本类任务数，颜色表示本类占比。各类分别缩放，红绿不代表质量。窄屏可横向滚动。</p>
+<div class="info" id="detail">
+<div class="row"><div><code id="title"></code> <span class="tag" id="mode"></span></div><small id="fraction"></small></div>
+<div id="about"><div><h3>解决什么问题</h3><p id="problem"></p><small id="en"></small></div><div><h3>什么时候触发</h3><p id="trigger"></p><small id="alias"></small></div><div><h3>什么时候换用其他技能</h3><p id="boundary"></p><button class="inline" id="other"></button></div></div>
+<div class="row"><code id="example"></code><button class="primary" id="copy">复制示例</button><a id="sourceLink" target="_blank" rel="noopener">查看 SKILL.md ↗</a></div>
+<details id="source"><summary>查看原始触发描述</summary><p id="desc"></p></details>
+</div>
+</section>
+<div class="row" id="directory"><h2>全部技能</h2><small>按名称、问题或旧名称搜索。筛选只改变列表，分母保持不变。</small></div>
+<section class="panel"><div class="tools"><input id="query" type="search" placeholder="搜索技能、场景、触发词或旧名称…" aria-label="搜索技能"><select id="domain" aria-label="大类"><option value="">所有大类</option></select>
+<select id="filter" aria-label="调用策略"><option value="">所有调用方式</option><option value="auto">可自动匹配</option><option value="manual">需点名</option><option value="legacy">有旧名称</option></select><small id="matches"></small></div>
+<div class="scroll"><table><thead><tr><th>主技能与大类</th><th>问题</th><th>触发条件</th><th>调用方式</th><th>类内占比</th></tr></thead><tbody id="list"></tbody></table></div></section>
+<footer>分配概率 P(主技能 | 大类) = 主技能任务数 ÷ 本类任务总数。空类显示「—」。示例为人为设定的情景，不含会话记录，无法估计模型触发准确率。点名策略以支持 allow_implicit_invocation 的客户端为准。</footer>
+</main>
+<script>
+"use strict";
+const {rows,bands,version,custom}={"rows":[{"domain":"缺陷与交付","scope":"故障定位","name":"superpowers-systematic-debugging","problem":"定位已知故障的根因","trigger":"已有报错、失败测试或复现步骤","english":"Flaky test or known failure","example":"CI 偶尔超时，按日志定位首个异常。","other":"find-a-bug","boundary":"还没有具体故障，只想排查风险","demo":32,"manual":false,"description":"Use when investigating a specific failure, crash, test regression, error log, stack trace, or reported symptom. 已知故障、根因定位。","legacy":[],"count":32,"total":100,"pct":32.0},{"domain":"缺陷与交付","scope":"故障定位","name":"find-a-bug","problem":"查找尚未暴露的缺陷","trigger":"从模块边界或全仓七类契约出发","english":"Explore unknown defects","example":"检查 Python 绑定与 C++ 默认参数是否一致，列出未覆盖范围。","other":"superpowers-systematic-debugging","boundary":"已拿到崩溃堆栈","demo":21,"manual":false,"description":"Use when exploring unknown defects in a module or auditing an entire C++, Python, or mixed repository across seven contract groups. 探索性找错、全仓契约排查。","legacy":["project-bug-hunting"],"count":21,"total":100,"pct":21.0},{"domain":"缺陷与交付","scope":"性能验证","name":"benchmark-checklist","problem":"核对性能结论是否成立","trigger":"已有耗时、吞吐量或加速比，需要核查测量方法","english":"Check benchmark claims","example":"检查这次 2 倍加速是否漏算了 GPU 同步时间。","other":"metric-hillclimb","boundary":"需要反复实验来改善数值","demo":12,"manual":false,"description":"Use when reporting or reviewing measured latency, throughput, speedups, regressions, or configuration comparisons. 基准测试、性能数据复核。","legacy":[],"count":12,"total":100,"pct":12.0},{"domain":"缺陷与交付","scope":"性能验证","name":"metric-hillclimb","problem":"通过实验改善单个指标","trigger":"已定义优化目标、测量方式和预算","english":"Optimize one metric","example":"固定基准和输入，用五轮实验降低 P95 延迟。","other":"benchmark-checklist","boundary":"只需核查现有结果","demo":7,"manual":false,"description":"Use when iteratively optimizing one measurable target such as latency, throughput, memory use, build time, or evaluation score. 单指标迭代优化。","legacy":[],"count":7,"total":100,"pct":7.0},{"domain":"缺陷与交付","scope":"发布决策","name":"git-commit-message","problem":"根据变更写提交信息或 PR 标题","trigger":"已选定 diff，需要按 GitHub 或 GitLab 规范起草","english":"Draft a commit or PR title","example":"根据暂存区写一条 GitHub 提交信息，保留迁移说明。","other":"before-git-push","boundary":"需要判断能否安全发布","demo":10,"manual":false,"description":"Use when drafting, reviewing, or rewriting Git commit messages or final squash/MR/PR titles for GitLab or GitHub, including requests to write a commit message or 提交信息.","legacy":[],"count":10,"total":100,"pct":10.0},{"domain":"缺陷与交付","scope":"发布决策","name":"before-git-push","problem":"评估发布风险或仅核验证据","trigger":"推送前检查真实 diff，或点名只核验某个结果","english":"Review release risk or evidence","example":"评估这次配置变更的影响范围和回滚路径，只给结论，不推送。","other":"git-commit-message","boundary":"只需要写提交信息","demo":18,"manual":false,"description":"Use when assessing a diff for push, merge, deployment, or release risk, including blast radius and rollback readiness. 上线前检查、能否推送。","legacy":["superpowers-verification-before-completion"],"count":18,"total":100,"pct":18.0},{"domain":"开发与设计","scope":"理解与规划","name":"codebase-onboarding","problem":"读懂陌生仓库","trigger":"需要追踪调用链、模块职责或历史决策","english":"Trace an unfamiliar codebase","example":"从登录入口追到数据库，标出权限检查位置。","other":"takeover-agent-sessions","boundary":"目标是恢复其他会话的进度","demo":29,"manual":false,"description":"Use when joining an unfamiliar codebase, tracing a subsystem end to end, or mapping ownership and layers. 接手代码库、梳理调用链。","legacy":[],"count":29,"total":100,"pct":29.0},{"domain":"开发与设计","scope":"理解与规划","name":"superpowers-brainstorming","problem":"确定功能设计和取舍","trigger":"复杂需求仍有重要分歧，点名要求协作设计","english":"Discuss an open design","example":"一起比较离线同步的冲突处理方案，整理成设计稿。","other":"mattpocock-codebase-design","boundary":"方案已定，只需设计接口","demo":9,"manual":true,"description":"Use when the user requests collaborative design or a complex feature needs a written spec to resolve open tradeoffs. 按需协作设计。","legacy":[],"count":9,"total":100,"pct":9.0},{"domain":"开发与设计","scope":"边界与界面","name":"mattpocock-codebase-design","problem":"划分模块与接口","trigger":"编码前需要明确类型、职责和测试边界","english":"Design module interfaces","example":"拆分导入器的解析与存储职责，给出最小接口。","other":"codebase-onboarding","boundary":"只想读懂已有设计","demo":15,"manual":false,"description":"Use when designing module boundaries, deep modules, interfaces, types, or test seams before implementation (/architect). 模块设计、接口重构。","legacy":[],"count":15,"total":100,"pct":15.0},{"domain":"开发与设计","scope":"边界与界面","name":"google-stitch-frontend-taste-design","problem":"改善前端视觉层级","trigger":"页面布局、字体或配色需要设计评审","english":"Review frontend design","example":"检查这个仪表盘的层级与对比度，给出修改建议。","other":"heygen-hyperframes","boundary":"目标是视频场景构图","demo":12,"manual":false,"description":"Use when creating or reviewing frontend visual direction and the interface risks generic AI styling, weak hierarchy, incoherent color, repetitive layouts, poor typography, or decorative motion without purpose.","legacy":[],"count":12,"total":100,"pct":12.0},{"domain":"开发与设计","scope":"实现与隔离","name":"deslop-code","problem":"清理多余代码","trigger":"变更中有冗余封装、无用注释或不必要的防御逻辑","english":"Remove redundant code","example":"只清理本次 diff 的冗余封装，保持行为不变。","other":"unslop-writing","boundary":"清理对象是文档正文","demo":20,"manual":false,"description":"Use when cleaning AI-generated code, redundant abstractions, defensive checks, filler comments, or unsafe lint suppressions. 清理代码冗余。","legacy":[],"count":20,"total":100,"pct":20.0},{"domain":"开发与设计","scope":"实现与隔离","name":"superpowers-test-driven-development","problem":"用失败测试驱动实现","trigger":"点名 TDD 或关键行为变更需要先验证失败","english":"Develop with a failing test","example":"先写一个能复现重复扣款的测试，再修复幂等逻辑。","other":"superpowers-systematic-debugging","boundary":"还不清楚故障根因","demo":10,"manual":true,"description":"Use when the user requests TDD or a critical behavior change needs a failing regression test first. 测试驱动开发。","legacy":[],"count":10,"total":100,"pct":10.0},{"domain":"开发与设计","scope":"实现与隔离","name":"superpowers-using-git-worktrees","problem":"隔离工作区","trigger":"明确要求 worktree，或并行改动需要隔离","english":"Isolate work in Git","example":"在独立 worktree 修复问题，保留当前未提交的改动。","other":"parallel-swarm","boundary":"需要分配多名并发执行者","demo":5,"manual":true,"description":"Use when the user requests a Git worktree or a task needs workspace isolation from concurrent or uncommitted changes. 隔离工作区。","legacy":[],"count":5,"total":100,"pct":5.0},{"domain":"写作与会话","scope":"语言处理","name":"prompt-polish","problem":"把原始问题改写成双语提示词","trigger":"只需要改写提问，不需要执行任务","english":"Rewrite a bilingual prompt","example":"把“分析留存”改写成中英文提示词，保留数据限制。","other":"unslop-writing","boundary":"目标是直接润色成稿","demo":32,"manual":false,"description":"Use when the user wants a raw question or task rewritten as English and Chinese LLM prompts. 帮我优化提示词、改写提问、双语 Prompt。","legacy":[],"count":32,"total":100,"pct":32.0},{"domain":"写作与会话","scope":"语言处理","name":"consistent-term-translation-polish-guard","problem":"统一中英译文的术语","trigger":"翻译或校对时需要沿用术语表","english":"Translate with a glossary","example":"按附表翻译这份规格，保留 API 名称。","other":"prompt-polish","boundary":"需要两份可直接用的提示词","demo":16,"manual":false,"description":"Use when translating between English and Chinese or reviewing bilingual text for terminology and meaning. 中英互译、术语一致性。","legacy":[],"count":16,"total":100,"pct":16.0},{"domain":"写作与会话","scope":"语言处理","name":"unslop-writing","problem":"精简给人阅读的文字","trigger":"README、PR 正文或文章有套话和重复表述","english":"Edit prose and documentation","example":"精简 README 开头，保留所有版本限制。","other":"mattpocock-writing-for-agents","boundary":"读者是执行指令的智能体","demo":24,"manual":false,"description":"Use when editing human-facing prose, docs, READMEs, or PR drafts to remove buzzwords, filler, or robotic phrasing. 去除文案 AI 味。","legacy":[],"count":24,"total":100,"pct":24.0},{"domain":"写作与会话","scope":"会话进度","name":"i-have-adhd-actionable-output","problem":"简明回答或同步当前会话","trigger":"要求说人话、只读进度摘要或汇总待决事项","english":"Simplify a reply or recap this chat","example":"只读汇总本轮变更、CI 状态和需要我决定的事项。","other":"takeover-agent-sessions","boundary":"需要查找另一个会话","demo":14,"manual":false,"description":"Use when the user wants a simpler reply (/bro), an ADHD-friendly handoff, or a read-only progress and decisions recap in this chat (/ketchup). 说人话、同步当前进度。","legacy":["session-ketchup"],"count":14,"total":100,"pct":14.0},{"domain":"写作与会话","scope":"会话进度","name":"takeover-agent-sessions","problem":"接手续做其他会话","trigger":"任务来自另一窗口、工具或重启前的记录","english":"Resume another session","example":"找出上次窗口中断的工作，核对当前分支后继续。","other":"i-have-adhd-actionable-output","boundary":"只需总结当前聊天","demo":8,"manual":false,"description":"Use when recovering unfinished work from another chat, tool, window, or reboot across coding agents. 跨会话接管、恢复历史任务。","legacy":[],"count":8,"total":100,"pct":8.0},{"domain":"写作与会话","scope":"文档编排","name":"mattpocock-writing-for-agents","problem":"组织智能体指令","trigger":"起草或重排 AGENTS.md、CLAUDE.md 或 SKILL.md","english":"Structure agent instructions","example":"把 AGENTS.md 的详细流程拆成按需读取的引用。","other":"auditing-agent-skills","boundary":"需要批量扫描或行为压测","demo":6,"manual":false,"description":"Use when drafting or restructuring agent instructions, AGENTS.md, CLAUDE.md, SKILL.md, or context pointers for selective reading. 编写智能体文档。","legacy":[],"count":6,"total":100,"pct":6.0},{"domain":"智能体工程","scope":"输入与记忆","name":"architecting-agent-context","problem":"管理上下文与缓存","trigger":"上下文过长、首字延迟上升或缓存命中下降","english":"Manage context and caching","example":"定位多轮对话中导致前缀缓存失效的消息。","other":"architecting-agent-memory-rag","boundary":"需要跨会话检索","demo":12,"manual":false,"description":"Use when designing system prompts, context windows, message loops, or compaction, or diagnosing TTFT and KV cache misses. 上下文工程。","legacy":[],"count":12,"total":100,"pct":12.0},{"domain":"智能体工程","scope":"输入与记忆","name":"architecting-agent-memory-rag","problem":"设计长期记忆与检索","trigger":"涉及跨会话用户记忆、RAG 或混合检索","english":"Design memory and retrieval","example":"设计跨会话的偏好检索，区分用户和项目范围。","other":"architecting-agent-context","boundary":"只处理本次请求上下文","demo":8,"manual":false,"description":"Use when designing or auditing cross-session memory, retrieval, hybrid search, or RAG pipelines. 跨会话记忆、检索质量。 混合检索与重排。","legacy":[],"count":8,"total":100,"pct":8.0},{"domain":"智能体工程","scope":"工具与运行时","name":"designing-agent-tools-mcp","problem":"设计适合智能体调用的工具","trigger":"需要定义 MCP、CLI 参数、返回值或报错","english":"Define tool and MCP contracts","example":"为批量导入工具设计预览参数与可恢复错误。","other":"hardening-agent-harness","boundary":"故障发生在宿主控制循环","demo":13,"manual":false,"description":"Use when designing agent tools, CLIs, MCP schemas, discovery, or error handling for reliable tool calls. 工具接口设计。","legacy":[],"count":13,"total":100,"pct":13.0},{"domain":"智能体工程","scope":"工具与运行时","name":"engineering-async-realtime-agents","problem":"处理异步事件和实时交互","trigger":"输入来自 webhook、队列、语音流或 GUI","english":"Handle asynchronous events","example":"设计 webhook 去重和断线恢复流程。","other":"orchestrating-multi-agent-workflows","boundary":"核心问题是多个执行者如何协作","demo":5,"manual":false,"description":"Use when building event-driven agents, webhook or queue ingestion, real-time voice sessions, or GUI control loops. 异步事件、实时交互。","legacy":[],"count":5,"total":100,"pct":5.0},{"domain":"智能体工程","scope":"工具与运行时","name":"hardening-agent-harness","problem":"修复智能体运行时脆弱点","trigger":"出现提前结束、流卡死或错误恢复失效","english":"Harden agent runtimes","example":"扫描运行时，找出工具失败却报告完成的路径。","other":"auditing-agent-skills","boundary":"错误来自技能包或规则","demo":15,"manual":false,"description":"Use when diagnosing agent runtime failures, premature completion, fragile harness logic, or missing recovery and verification controls. 运行时加固。","legacy":[],"count":15,"total":100,"pct":15.0},{"domain":"智能体工程","scope":"任务编排","name":"orchestrating-multi-agent-workflows","problem":"决定是否采用多智能体架构","trigger":"需要划分角色、协作顺序或复核协议","english":"Design agent workflows","example":"比较单智能体与提案者加复核者的成本。","other":"parallel-swarm","boundary":"已决定在本轮并发执行","demo":7,"manual":false,"description":"Use when choosing single-agent or multi-agent architectures, designing workflow topologies, or defining coordination and review protocols. 多智能体架构。","legacy":[],"count":7,"total":100,"pct":7.0},{"domain":"智能体工程","scope":"任务编排","name":"managing-agent-todos","problem":"跨批次记录任务进度","trigger":"需要计数、持久状态或压缩后恢复","english":"Track persistent batch progress","example":"记录 18 个仓库的检查进度和每项证据。","other":"i-have-adhd-actionable-output","boundary":"只要当前会话摘要","demo":4,"manual":false,"description":"Use when a batch needs item counts and evidence, work must survive context compaction, or a harness needs persistent task tracking. 批量防漏项、压缩后恢复。","legacy":[],"count":4,"total":100,"pct":4.0},{"domain":"智能体工程","scope":"审计与评测","name":"auditing-agent-skills","problem":"审计现有技能及其触发边界","trigger":"扫描结构、发现触发冲突或做独立行为压测","english":"Audit or pressure-test skills","example":"检查这批技能的相邻触发条件，并列出反例。","other":"mattpocock-writing-for-agents","boundary":"从零起草文档结构","demo":26,"manual":false,"description":"Use when auditing or improving existing SKILL.md, AGENTS.md, or CLAUDE.md files, checking trigger overlap, or pressure-testing skill behavior. 技能审计、触发冲突、行为压测。","legacy":["superpowers-writing-skills"],"count":26,"total":100,"pct":26.0},{"domain":"智能体工程","scope":"审计与评测","name":"evaluating-evolving-agents","problem":"衡量模型和智能体改动","trigger":"比较评测结果、设计评分规则或成对实验","english":"Compare agent evaluations","example":"用相同任务比较两版智能体的成功率与不确定性。","other":"benchmark-checklist","boundary":"只核对性能测量","demo":10,"manual":false,"description":"Use when designing agent evaluations, pass metrics, verifiers, judge rubrics, trajectory attribution, or improvement loops. 智能体评测、自进化。","legacy":[],"count":10,"total":100,"pct":10.0},{"domain":"分析与协作","scope":"判断与取舍","name":"analyzing-risk-decisions","problem":"量化不确定条件下的损益","trigger":"方案有概率、损失或风险阈值需要比较","english":"Compare uncertain payoffs","example":"估算跨区容灾的盈亏平衡概率，列出假设。","other":"find-blind-spots","boundary":"尚不清楚遗漏了哪些前提","demo":18,"manual":false,"description":"Use when comparing payoffs under uncertainty, estimating loss thresholds, or choosing insurance, SLA, model, or QA tradeoffs. 风险决策、盈亏临界点。","legacy":[],"count":18,"total":100,"pct":18.0},{"domain":"分析与协作","scope":"判断与取舍","name":"find-blind-spots","problem":"发现遗漏的技术假设","trigger":"需要挑战架构选择、领域惯例或技术前提","english":"Find hidden assumptions","example":"找出迁移缓存层时最可能漏掉的前提和验证方法。","other":"yc-rejection-simulator","boundary":"评审对象是创业计划","demo":24,"manual":false,"description":"Use when looking for hidden assumptions, domain knowledge gaps, or unfamiliar framework conventions that could undermine a technical plan. 盲区排查。","legacy":[],"count":24,"total":100,"pct":24.0},{"domain":"分析与协作","scope":"判断与取舍","name":"yc-rejection-simulator","problem":"审查创业想法和商业证据","trigger":"用户要求用 YC 视角质疑产品、市场或申请材料","english":"Critique a startup pitch","example":"审查这份创业申请，指出最缺的客户证据。","other":"find-blind-spots","boundary":"目标是技术方案盲区","demo":7,"manual":false,"description":"Use when the user wants a blunt YC-style critique of a startup idea, pitch, business plan, or application. 创业项目拒绝理由模拟。","legacy":[],"count":7,"total":100,"pct":7.0},{"domain":"分析与协作","scope":"多方协作","name":"model-council","problem":"综合多个模型的独立意见","trigger":"明确要求跨模型会诊、比对或综合结论","english":"Compare multiple models","example":"让不同模型审查同一提案，保留分歧与证据。","other":"parallel-swarm","boundary":"只需多人分片，无需跨模型讨论","demo":12,"manual":false,"description":"Use when the user requests a model council, cross-model second opinion, debate, or synthesis of competing model outputs. 多模型会诊。","legacy":[],"count":12,"total":100,"pct":12.0},{"domain":"分析与协作","scope":"多方协作","name":"parallel-swarm","problem":"在当前会话分派并发任务","trigger":"用户明确要求多个执行者并发处理，且宿主允许","english":"Run parallel workers on request","example":"并发检查三个独立模块，汇总每个模块的证据。","other":"orchestrating-multi-agent-workflows","boundary":"只需设计未来的协作架构","demo":9,"manual":false,"description":"Use when the user explicitly requests concurrent workers in this session for independent slices or competing attempts (/swarm). 明确要求并发分工。","legacy":[],"count":9,"total":100,"pct":9.0},{"domain":"分析与协作","scope":"资料分析","name":"synthesizing-time-series-chronicles","problem":"把时间记录整理成编年史","trigger":"有带时间戳的事件、遥测或版本历史","english":"Summarize events over time","example":"按季度整理故障复盘记录，标出重复事件。","other":"i-have-adhd-actionable-output","boundary":"只要当前会话的最新状态","demo":14,"manual":false,"description":"Use when turning timestamped logs, incidents, changelogs, release notes, or telemetry into a chronology or flow diagram. 时间序列编年史。","legacy":[],"count":14,"total":100,"pct":14.0},{"domain":"分析与协作","scope":"资料分析","name":"file-singlify","problem":"找出重复文件与目录","trigger":"需要只读查重并提出保留方案","english":"Find duplicate files","example":"只读扫描备份盘，列出重复目录和哈希证据。","other":"deslop-code","boundary":"要去掉的是冗余代码逻辑","demo":16,"manual":false,"description":"Use when scanning files, directories, disks, or manifests for duplicate content or planning safe deduplication. 文件查重、去重。","legacy":[],"count":16,"total":100,"pct":16.0},{"domain":"教学与视频","scope":"课程与旁白","name":"english-course-director","problem":"从教材图片制作完整英语课","trigger":"需要教学节奏、跟读留白和成片验收","english":"Produce a narrated English lesson","example":"用这页教材设计一节课，提问后留出跟读时间。","other":"heygen-hyperframes","boundary":"只需编写场景","demo":34,"manual":false,"description":"Use when producing narrated English lessons from textbook images or illustrated learning materials.","legacy":[],"count":34,"total":100,"pct":34.0},{"domain":"教学与视频","scope":"课程与旁白","name":"elevenlabs-text-to-speech","problem":"生成带时间戳的旁白","trigger":"已有准确讲稿及获授权的音色、密钥和预算","english":"Synthesize narration with timestamps","example":"用已授权音色合成讲稿，返回字符对齐数据。","other":"heygen-media-use","boundary":"已有旁白，只需混音","demo":17,"manual":false,"description":"Use when generating narration with ElevenLabs, especially speech with alignment for captions and word highlights.","legacy":[],"count":17,"total":100,"pct":17.0},{"domain":"教学与视频","scope":"场景与渲染","name":"heygen-hyperframes","problem":"编排 HTML 场景和时间轴","trigger":"要创建或修改画面结构与动画节奏","english":"Compose HTML scenes","example":"按现有音轴编排词卡高亮，保留可编辑源文件。","other":"heygen-hyperframes-cli","boundary":"只需预览或导出","demo":19,"manual":false,"description":"Use when creating or editing HyperFrames HTML video compositions and deterministic scene timelines.","legacy":[],"count":19,"total":100,"pct":19.0},{"domain":"教学与视频","scope":"场景与渲染","name":"heygen-hyperframes-cli","problem":"检查、预览和渲染项目","trigger":"已有 HyperFrames 工程，需要本地执行或排错","english":"Render or diagnose video","example":"检查工程后导出 MP4，报告渲染错误。","other":"heygen-hyperframes","boundary":"需要修改场景代码","demo":14,"manual":false,"description":"Use when checking, previewing, rendering, or diagnosing a HyperFrames video project.","legacy":[],"count":14,"total":100,"pct":14.0},{"domain":"教学与视频","scope":"音轨与素材","name":"heygen-media-use","problem":"混合已有音轨和素材","trigger":"需要音量闪避、背景音乐或素材定位","english":"Mix existing tracks","example":"保留现有旁白，在说话时降低背景音乐音量。","other":"elevenlabs-text-to-speech","boundary":"需要重新生成教师旁白","demo":10,"manual":false,"description":"Use when placing existing video or audio assets and mixing narration, music, or sound effects in HyperFrames.","legacy":[],"count":10,"total":100,"pct":10.0},{"domain":"教学与视频","scope":"音轨与素材","name":"beltsh-ai-video-generation","problem":"按授权生成云端视频片段","trigger":"明确要求云端生成，并授权素材上传和费用","english":"Generate authorized cloud clips","example":"在授权预算内用 belt 生成一段云端背景素材。","other":"heygen-hyperframes-cli","boundary":"已有素材，只需本地渲染","demo":6,"manual":true,"description":"Use when the user explicitly requests cloud video generation or editing with belt and inference.sh. 按需生成云端视频素材。","legacy":[],"count":6,"total":100,"pct":6.0}],"bands":[[0,"#ca4949","\u003c10%"],[10,"#df782b","10–\u003c15%"],[15,"#c79a12","15–\u003c20%"],[20,"#80a937","20–\u003c30%"],[30,"#008567","≥30%"]],"version":"0.9.0","custom":false};
+const $=id=>document.getElementById(id), domains=[...new Set(rows.map(r=>r.domain))];
+const index=new Map(rows.map(r=>[r.name,r])), initial=Object.fromEntries(rows.map(r=>[r.name,r.demo]));
+let current=rows[0], customized=custom;
+const mode=r=>r.manual?"需点名":"可自动匹配";
+function element(tag,text,cls=""){
+  const e=document.createElement(tag); e.textContent=text; e.className=cls; return e;
+}
+function pct(p){
+  if(p===null)return "—";
+  return p>0&&p<.1?"<0.1%":Number(p.toFixed(1))+"%";
+}
+const ink=p=>p?bands.filter(b=>p>=b[0]).at(-1)[1]:"#a1a9b3";
+function note(msg,error=false){
+  $("status").textContent=msg; $("status").className=error?"error":"";
+}
+function tag(r){return "tag"+(r.manual?" manual":"")}
+function details(){
+  const r=current;
+  $("title").textContent=r.name; $("mode").textContent=mode(r); $("mode").className=tag(r);
+  $("fraction").textContent=r.domain+" / "+r.scope+" · "+(r.total?r.count+" / "+r.total+" = "+pct(r.pct):"暂无样本");
+  for(const [id,k] of [["problem","problem"],["en","english"],["trigger","trigger"],["boundary","boundary"],["desc","description"]]) $(id).textContent=r[k];
+  $("alias").textContent=r.legacy.length?"兼容入口（点名） "+r.legacy.join(", "):"";
+  $("other").textContent=r.other+" ↗"; $("other").onclick=()=>select(index.get(r.other),true);
+  $("sourceLink").href="https://github.com/host452b/polish/blob/main/skills/"+encodeURIComponent(r.name)+"/SKILL.md";
+  $("example").textContent="$"+r.name+" "+r.example; $("copy").textContent="复制示例";
+}
+function table(){
+  const q=$("query").value.toLowerCase().trim(), d=$("domain").value, f=$("filter").value;
+  const hits=rows.filter(r=>(!d||r.domain===d)&&(!f||(f==="legacy"?r.legacy.length:(f==="manual")===r.manual))&&
+    [r.name,r.domain,r.scope,r.problem,r.trigger,r.example,r.english,r.description,...r.legacy].join(" ").toLowerCase().includes(q));
+  $("matches").textContent=hits.length+" / "+rows.length;
+  $("list").replaceChildren();
+  for(const r of hits){
+    const tr=element("tr",""), td=element("td",""), a=element("button",r.name,"inline mono");
+    a.onclick=()=>select(r,true); td.append(a,element("div",r.domain+" / "+r.scope,"muted"));
+    if(r.legacy.length)td.append(element("small","旧名 "+r.legacy.join(", ")));
+    const m=element("td",""); m.append(element("span",mode(r),tag(r)));
+    const v=element("td",""), dot=element("span","","dot"); dot.style.background=ink(r.pct);
+    v.append(dot,pct(r.pct)); tr.append(td,element("td",r.problem),element("td",r.trigger),m,v); $("list").append(tr);
+  }
+  if(!hits.length){const tr=element("tr",""), td=element("td","没有匹配项，请更换关键词或清除筛选。"); td.colSpan=5; tr.append(td); $("list").append(tr)}
+}
+function attr(el,attrs){for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)}
+function draw(){
+  for(const d of domains){
+    const group=rows.filter(r=>r.domain===d), total=group.reduce((s,r)=>s+r.count,0);
+    for(const r of group){r.total=total; r.pct=total?100*r.count/total:null}
+  }
+  const group=rows.filter(r=>r.domain===current.domain), total=current.total;
+  const unit=Math.min(164/Math.max(1,total),34/Math.max(1,...group.map(r=>r.count)));
+  $("pick").replaceChildren(...group.map(r=>new Option(pct(r.pct)+" · "+r.name,r.name)));
+  $("pick").value=current.name;
+  const i=domains.indexOf(current.domain), svg=$("graph").children[i];
+  let left=Number(svg.dataset.mid)-total*unit/2;
+  for(const el of $("graph").children)el.classList.toggle("current",el===svg);
+  for(const b of $("tabs").children)b.setAttribute("aria-pressed",b.textContent===current.domain);
+  $("headline").textContent=current.domain+" · "+total+" 项";
+  $("basis").textContent=(customized?"自定义计数":"示例计数，非实际调用记录")+" · 分母为本类全部任务";
+  svg.querySelector(".rootCount").textContent=total+" 项";
+  attr(svg.querySelector(".rootBar"),{y:left,height:total*unit});
+  for(const scope of svg.querySelectorAll(".scope")){
+    const lanes=[...scope.querySelectorAll(".lane")], count=lanes.reduce((s,l)=>s+index.get(l.dataset.name).count,0);
+    let start=Number(scope.dataset.mid)-count*unit/2;
+    scope.querySelector(".scopeCount").textContent=count+" 项";
+    for(const rect of scope.querySelectorAll(".scopeBar"))attr(rect,{y:start,height:count*unit});
+    for(const lane of lanes){
+      const r=index.get(lane.dataset.name), y=Number(lane.dataset.y), w=r.count*unit, a=left+w/2, b=start+w/2;
+      left+=w; start+=w;
+      lane.classList.toggle("active",r===current);
+      attr(lane.querySelector(".hit"),{"aria-pressed":r===current,"aria-label":r.name+" "+pct(r.pct)+" "+mode(r)});
+      attr(lane.querySelector("path"),{d:`M133 ${a} C174 ${a} 178 ${b} 219 ${b} M334 ${b} C420 ${b} 428 ${y} 514 ${y}`,stroke:ink(r.pct),"stroke-width":w});
+      lane.querySelector(".mark").setAttribute("fill",ink(r.pct));
+      lane.querySelector(".amount").textContent=r.count; lane.querySelector(".pct").textContent=pct(r.pct);
+    }
+  }
+  table(); details();
+}
+function select(r,scroll=false){
+  current=r; $("inputs").replaceChildren();
+  for(const item of rows.filter(x=>x.domain===r.domain)){
+    const input=document.createElement("input"), label=element("label","");
+    Object.assign(input,{type:"number",min:0,max:999999,step:1,value:item.count});
+    input.onchange=()=>{
+      if(!input.value||!input.validity.valid){input.value=item.count;note("请输入 0 到 999999 的整数。",true);return}
+      item.count=input.valueAsNumber;customized=true;note("已按新计数计算");draw();
+    };
+    label.append(element("code",item.name),input); $("inputs").append(label);
+  }
+  draw();
+  if(scroll)$("detail").scrollIntoView({block:"center"});
+}
+$("version").textContent="v"+version+" / SKILL ROUTING";
+$("summary").textContent=domains.length+" 个大类 · "+new Set(rows.map(r=>r.scope)).size+" 个作用域 · "+rows.filter(r=>!r.manual).length+" 个可自动匹配 · "+rows.filter(r=>r.manual).length+" 个需点名 · "+rows.flatMap(r=>r.legacy).length+" 个旧名合并计数";
+for(const d of domains){
+  const b=element("button",d); b.onclick=()=>select(rows.find(r=>r.domain===d)); $("tabs").append(b);
+  $("domain").add(new Option(d,d));
+}
+for(const [,c,name] of [...bands,[null,"#a1a9b3","0 / 无数据"]]){
+  const dot=element("span","","dot"), label=element("span",""); dot.style.background=c;label.append(dot,name);$("legend").append(label);
+}
+for(const lane of document.querySelectorAll(".lane")){
+  lane.onclick=()=>select(index.get(lane.dataset.name));
+  lane.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();lane.onclick()}};
+}
+$("pick").onchange=()=>select(index.get($("pick").value),true);
+for(const id of ["query","domain","filter"])$(id).oninput=table;
+$("toggle").onclick=()=>{
+  $("edit").hidden=!$("edit").hidden;
+  $("toggle").setAttribute("aria-expanded",!$("edit").hidden);
+  $("toggle").textContent=$("edit").hidden?"调整任务数":"收起编辑";
+};
+$("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText($("example").textContent); $("copy").textContent="已复制"}
+  catch{const range=document.createRange();range.selectNodeContents($("example"));window.getSelection().removeAllRanges();window.getSelection().addRange(range);$("copy").textContent="请手动复制"}
+};
+function apply(counts,custom){
+  if(!counts||Object.keys(counts).length!==rows.length||!rows.every(r=>Number.isInteger(counts[r.name])&&counts[r.name]>=0&&counts[r.name]<=999999))
+    throw Error("invalid counts");
+  for(const r of rows)r.count=counts[r.name];
+  customized=custom;select(current);note(custom?"已导入全部计数":"已恢复初始计数");
+}
+$("reset").onclick=()=>apply(initial,false);
+$("upload").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+  const file=e.target.files[0]; if(!file)return;
+  try{if(file.size>1000000)throw Error("size");apply(JSON.parse(await file.text()),true)}
+  catch{note("导入失败。请使用导出的完整 JSON 结构和非负整数。",true)}
+  e.target.value="";
+};
+$("save").onclick=()=>{
+  const json=JSON.stringify(Object.fromEntries(rows.map(r=>[r.name,r.count])),null,2);
+  const a=document.createElement("a");a.download="polish-counts.json";a.href=URL.createObjectURL(new Blob([json],{type:"application/json"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+};
+select(current);
+</script>
+</body>
+</html>
