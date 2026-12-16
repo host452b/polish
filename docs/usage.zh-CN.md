@@ -56,6 +56,16 @@ Claude Code 中使用 `/polish:git-commit-message`；支持 skill 名称调用�
 
 ## 开发与设计
 
+### `game-playtest`
+
+试试 `$game-playtest 比较两个构建，在相同存档和路线下验证茶水间休息后体力是否恢复。`
+
+用 `verify` 核对实际运行目标，按 F2 生成本地反馈包，使用 `capture` 读取。
+`evaluate` 评估一次试玩，`compare` 对比两个会话的同一检查点。
+[Godot 4 适配器](../skills/game-playtest/references/godot.md)需接入测试构建并通过配套工具启用。
+已有录像也可直接按[评价指南](../skills/game-playtest/references/evaluation.md)分析。
+没有真人试玩证据时，重玩意愿和乐趣评分留空。
+
 ### Google Stitch 前端审美工作流
 
 `google-stitch-frontend-taste-design` 适配自

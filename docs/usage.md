@@ -56,6 +56,17 @@ See [skills/git-commit-message/SKILL.md](../skills/git-commit-message/SKILL.md) 
 
 ## Build and design
 
+### `game-playtest`
+
+Try `$game-playtest Compare the two builds at the same checkpoint. Verify the energy change after a break.`
+
+Use `verify` for the running target and `capture` for an F2 ticket.
+Use `evaluate` for one observation and `compare` for two sessions.
+The [Godot 4 adapter](../skills/game-playtest/references/godot.md) requires a test build with the autoload.
+It records local feedback only when the runner enables it.
+The [review rubric](../skills/game-playtest/references/evaluation.md) also works with existing recordings.
+Keep player enjoyment unverified without player evidence.
+
 ### Google Stitch frontend taste workflow
 
 `google-stitch-frontend-taste-design` is adapted from
