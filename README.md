@@ -101,9 +101,9 @@ Each example category has 100 hypothetical tasks. Each task has one primary skil
 
 示例中每类假设有 100 项任务，每项只计一个主技能。**类内分配概率 = 技能任务数 ÷ 本类总任务数**。红到绿按 10%、15%、20%、30% 分档，灰色表示零任务或无数据。示例无法推断真实调用率或技能质量。
 
-Codex clients that honor `allow_implicit_invocation` can match 37 skills automatically. Call the 4 entries marked “Manual” by name.
+Codex clients that honor `allow_implicit_invocation` can match 38 skills automatically. Call the 4 entries marked “Manual” by name.
 
-支持该策略的 Codex 客户端可自动匹配 37 项，另 4 项需点名。其他客户端可能列出全部 45 个名称。下面按任务选入口。
+支持该策略的 Codex 客户端可自动匹配 38 项，另 4 项需点名。其他客户端可能列出全部 46 个名称。下面按任务选入口。
 
 <!-- skill-index:start -->
 
@@ -129,6 +129,7 @@ Codex clients that honor `allow_implicit_invocation` can match 37 skills automat
 | 实现与隔离 | [`deslop-code`](skills/deslop-code/SKILL.md) | 清理多余代码<br>Remove redundant code | 变更中有冗余封装、无用注释或不必要的防御逻辑 |
 | 实现与隔离 | [`superpowers-test-driven-development`](skills/superpowers-test-driven-development/SKILL.md) · Manual 点名 | 用失败测试驱动实现<br>Develop with a failing test | 点名 TDD 或关键行为变更需要先验证失败 |
 | 实现与隔离 | [`superpowers-using-git-worktrees`](skills/superpowers-using-git-worktrees/SKILL.md) · Manual 点名 | 隔离工作区<br>Isolate work in Git | 明确要求 worktree，或并行改动需要隔离 |
+| 游戏试玩 | [`game-playtest`](skills/game-playtest/SKILL.md) | 核实运行版本并评估可玩体验<br>Verify game builds and compare playtests | 需要实际操作游戏、采集 Godot 反馈或比较两轮试玩 |
 
 ### Write and resume · 写作与会话
 
