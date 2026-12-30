@@ -198,15 +198,19 @@ Distilled and restructured from *AI Agents in Depth* ([`bojieli/ai-agent-book`](
 
 ## Analysis and collaboration
 
-### `find-blind-spots`
+### `unknown-unknowns`
+
+“We plan to run this scheduled job on three machines instead of one. What could we miss?”
+
+The four quadrants distinguish what you know from whether you recognize the limits of that knowledge.
 
 Use it when entering an unfamiliar technical domain, codebase, or framework ("what idioms or unspoken engineering conventions am I missing?") as well as for architectural, technology-selection, and post-launch verification blind spots. It separates awareness, evidence, confidence, and decision impact; a known unknown is not automatically a critical assumption. It uses visible context, checks whether the concern was already addressed, and defaults to one useful finding with a minimal test, pass/fail criteria, and the resulting decision branches. Pure product/market/business-loop critique routes to `yc-rejection-simulator`.
 
 Architecture, domain-inherent late-stage bottlenecks, technology selection, post-implementation recovery, and comparable-team practices are conditional lenses, not a mandatory production checklist. When a request omits high-importance constraints inherent to the target domain or system topology (for example inter-node latency, connection stability, and partial-failure reliability in a distributed system), it surfaces the highest-leverage `[领域隐含]` bottlenecks in `Unknown Unknowns` alongside residual-unknown safeguards without asserting user ignorance. An ASCII quadrant table is shown by default, with up to three numbered entries per quadrant ranked by importance and no invented filler. Research background remains available on demand.
 
-Example: `Use $find-blind-spots to identify one overlooked consequence of our architecture change, explain the evidence, and give the smallest test that would change our decision.` In Claude Code, invoke `/polish:find-blind-spots`.
+Example: `Use $unknown-unknowns to identify one overlooked consequence of our architecture change, explain the evidence, and give the smallest test that would change our decision.` In Claude Code, invoke `/polish:unknown-unknowns`.
 
-See [the skill](../skills/find-blind-spots/SKILL.md), [knowledge model](../skills/find-blind-spots/references/knowledge-model.md), [decision lenses](../skills/find-blind-spots/references/decision-lenses.md), and [prompt-strategy choices and sources](../skills/find-blind-spots/references/prompt-strategies.md).
+See [the skill](../skills/unknown-unknowns/SKILL.md), [knowledge model](../skills/unknown-unknowns/references/knowledge-model.md), [decision lenses](../skills/unknown-unknowns/references/decision-lenses.md), and [prompt-strategy choices and sources](../skills/unknown-unknowns/references/prompt-strategies.md).
 
 ### `analyzing-risk-decisions`
 
@@ -231,7 +235,7 @@ The reviewer focuses on one question that could change the decision. For an idea
 - Add `include scores` for separate Problem and Solution scores on a 0–100 scale.
 - Ask for `draw the unicorn vision` to replace the review with three acts about initial adoption, expansion, and scale.
 
-In Claude Code, use `/polish:yc-rejection-simulator`. The skill also critiques product loops, market assumptions, and non-code decisions. Use `find-blind-spots` for engineering or architecture questions.
+In Claude Code, use `/polish:yc-rejection-simulator`. The skill also critiques product loops, market assumptions, and non-code decisions. Use `unknown-unknowns` for engineering or architecture questions.
 
 See [the skill](../skills/yc-rejection-simulator/SKILL.md).
 

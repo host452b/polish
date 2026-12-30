@@ -1,9 +1,9 @@
 ---
-name: find-blind-spots
-description: Use when looking for hidden assumptions, domain knowledge gaps, or unfamiliar framework conventions that could undermine a technical plan. 盲区排查。
+name: unknown-unknowns
+description: Use when looking for hidden assumptions, domain knowledge gaps, or unfamiliar framework conventions that could undermine a technical plan. 盲区排查、我遗漏了什么、有哪些我没想到的技术前提？
 ---
 
-# find-blind-spots
+# unknown-unknowns
 
 找出当前技术与工程上下文中最值得补齐、能改变行动的 Knowledge gap（领域代码习惯、框架潜规则与工程惯例缺口）、Assumption gap（架构与选型假设缺口）、Domain-inherent bottleneck（当前需求未提及但所属领域或综合系统必考的隐含规则与后期核心瓶颈）、Implementation gap（实施缺口）或 Verification gap（上线与恢复验证缺口）。尤其适用于进入不熟悉的语言、框架、底层系统或陌生代码库时识别“老手默认遵守但新手容易踩坑”的惯例与系统演进命门，兼顾损失规避、资产复用简化与实施后的运行责任。默认回答一个主发现，附 ASCII 四象限表，用用户的语言解释到足以行动；纯产品、市场与非代码商业决策反方挑刺交由 `yc-rejection-simulator`。
 
@@ -25,6 +25,8 @@ Explicit invocation（显式调用）时完成盲点分析；Implicit invocation
 | Decision impact（决策影响） | 会改变路线／局部影响／暂不影响 | 若命题为假，具体哪个选择要变 |
 
 **Known Unknowns 是知道自己不知道；其中会改变方案的部分才是 Critical unverified assumptions（关键未验证假设）。** 不确定自己是否知道时，保留 Metacognitive uncertainty（元认知不确定）：先尝试找到已有解释、记录或演示能力，再核验，不硬塞进“知道／不知道”。
+
+四象限用一阶维度（对象层）表示是否掌握具体知识，用二阶维度（元层）表示是否觉察到自己的掌握状态。只依据当前材料判断，证据不足时保留不确定性。
 
 组织默认四象限表时，读取 [认知模型与来源](references/knowledge-model.md) 的四象限定义；研究背景仅在需要解释或引用理论时展开。需要架构、选型、上线或同行差距的扫描方向时，读取 [决策与生命周期视角](references/decision-lenses.md)，仅应用与当前阶段相关的部分。
 

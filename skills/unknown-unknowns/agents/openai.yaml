@@ -1,0 +1,6 @@
+interface:
+  display_name: "unknown-unknowns"
+  short_description: "发现技术方案里没想到的关键前提，并给出最小验证方法"
+  default_prompt: "使用 $unknown-unknowns，结合可访问的聊天与当前项目，找出一个我不熟悉的代码习惯、工程惯例或架构上线盲点，默认附 ASCII 四象限表并说明证据与最小验证。"
+policy:
+  allow_implicit_invocation: true

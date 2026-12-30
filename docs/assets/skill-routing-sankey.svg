@@ -422,12 +422,12 @@
 <text x="913" y="66" class="amount" text-anchor="end">18</text>
 <text x="1025" y="66" class="pct" font-weight="700" text-anchor="end">18%</text>
 </g>
-<g class="lane" data-name="find-blind-spots" data-y="109">
-<title>发现遗漏的技术假设</title>
+<g class="lane" data-name="unknown-unknowns" data-y="109">
+<title>发现技术方案中遗漏的关键前提</title>
 <rect class="hit"  x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
 <path d="M133 182.66666666666666 C174 182.66666666666666 178 116.79166666666666 219 116.79166666666666 M334 116.79166666666666 C420 116.79166666666666 428 109 514 109" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="34.0"/>
 <rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#80a937"/>
-<text x="538" y="114" class="mono" style="font-size:14.0px">find-blind-spots</text>
+<text x="538" y="114" class="mono" style="font-size:14.0px">unknown-unknowns</text>
 <text x="913" y="114" class="amount" text-anchor="end">24</text>
 <text x="1025" y="114" class="pct" font-weight="700" text-anchor="end">24%</text>
 </g>

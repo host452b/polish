@@ -162,7 +162,7 @@ A match does not authorize uploads, paid jobs, or publication.
 | Scope 作用域 | Skill | 解决什么问题 · Task | 什么时候用 |
 | --- | --- | --- | --- |
 | 判断与取舍 | [`analyzing-risk-decisions`](skills/analyzing-risk-decisions/SKILL.md) | 量化不确定条件下的损益<br>Compare uncertain payoffs | 方案有概率、损失或风险阈值需要比较 |
-| 判断与取舍 | [`find-blind-spots`](skills/find-blind-spots/SKILL.md) | 发现遗漏的技术假设<br>Find hidden assumptions | 需要挑战架构选择、领域惯例或技术前提 |
+| 判断与取舍 | [`unknown-unknowns`](skills/unknown-unknowns/SKILL.md) | 发现技术方案中遗漏的关键前提<br>Find hidden technical assumptions | 需要挑战架构选择、领域惯例或技术前提 |
 | 判断与取舍 | [`yc-rejection-simulator`](skills/yc-rejection-simulator/SKILL.md) | 审查创业想法和商业证据<br>Critique a startup pitch | 用户要求用 YC 视角质疑产品、市场或申请材料 |
 | 多方协作 | [`model-council`](skills/model-council/SKILL.md) | 综合多个模型的独立意见<br>Compare multiple models | 明确要求跨模型会诊、比对或综合结论 |
 | 多方协作 | [`parallel-swarm`](skills/parallel-swarm/SKILL.md) | 在当前会话分派并发任务<br>Run parallel workers on request | 用户明确要求多个执行者并发处理，且宿主允许 |
@@ -190,9 +190,14 @@ For a full lesson, use the [five core skills](docs/usage.md#lessons-and-video). 
 
 ## Migration
 
-The four old names remain available through 0.9. Each standalone legacy entry includes a short fallback.
+Replace `$find-blind-spots` with `$unknown-unknowns`. In Claude Code, use `/polish:unknown-unknowns`.
+The old command no longer works.
 
-0.9 系列保留四个旧名称。单装旧入口提供简版流程，完整流程请安装目标技能。旧名和新名共用一份计数。
+`find-blind-spots` 已改名为 `unknown-unknowns`，旧命令不再保留。直接描述任务仍可自动匹配。
+
+The four aliases below remain available through 0.9. Each standalone legacy entry includes a short fallback.
+
+0.9 系列保留下表中的四个旧名称。单装旧入口提供简版流程，完整流程请安装目标技能。旧名和新名共用一份计数。
 
 | Legacy name 旧名 | Current skill 目标 | Mode 使用模式 |
 | --- | --- | --- |
