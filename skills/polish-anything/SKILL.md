@@ -26,7 +26,7 @@ flowchart TD
     A[User Request] --> B[Define Criteria and Budget]
     B --> C[Study References]
     C --> D[Build a Restorable Baseline]
-    D --> E[Verify Actual Output]
+    D --> E[Challenge the Checks and Inspect the Output]
     E --> F{Material Issue and Feasible Fix?}
     F -->|Yes| G[Fix the Highest-Impact Issue]
     G --> H{Better Without Regression?}
@@ -38,7 +38,7 @@ flowchart TD
 
     F -->|No| J[Review the Draft Once]
     J --> K{Fresh Same-Model Subagent Available?}
-    K -->|Yes| Q[Independent Read-Only Review]
+    K -->|Yes| Q[Independent Review of One Draft or a Blind Pair]
     K -->|No| S[Separate Self-Review]
     Q --> T[Verify and Prioritize Findings]
     S --> T
@@ -84,19 +84,35 @@ Keep the same budget across retries, rebuilds, and recovery. Protect the remaini
 ## 3. Inspect, Prioritize and Refine
 
 Run, read, render, interact with, or recalculate the actual deliverable.
-Compare it with the references and criteria. Try a counterexample. Inspect details and edge cases.
+Compare it with the references and criteria. Inspect details and edge cases.
+
+### Can the check detect the defect?
+
+Choose a critical requirement where a plausible mistake could pass the current check.
+Use an existing failure or simulate one in an isolated copy. Preserve the original and all mandatory checks.
+When safe, run the same check on a known good example and the faulty one.
+
+- If the faulty example passes, add a check for the missing outcome. Repeat both cases.
+- If the good example fails, investigate the test setup first. Remove only the simulated obstacle if present. Can the same user reach the expected result now?
+- Trust the check only if the good example passes and the faulty one fails for the intended reason.
+- If you cannot run the comparison, distinguish a hypothetical failure from an observed one. Seek independent evidence.
+
+For example, an export with a blank final page can pass a page count check.
+Check that the final page shows the expected conclusion.
+
+### Which change should survive?
 
 - **P0** blocks the user's goal, breaks a mandatory requirement, or produces an incorrect result. Resolve it before claiming completion.
 - **P1** materially impairs usability, reliability, craftsmanship, or perceived polish. Address it after P0.
 - **P2** covers minor preferences. Never delay delivery or risk a regression for P2 alone.
 
-Treat P0 and P1 as material defects. A fix is feasible only if you can make and verify it within the remaining budget and permissions.
+Treat P0 and P1 as material defects. A fix is feasible only if you can make and test it within the remaining budget and permissions.
 Require a meaningful expected benefit relative to cost and risk.
 
 1. Fix the highest-impact material issue first. Compare the change with the best verified version under equivalent conditions.
 2. Keep the change only if it improves the result without a regression. Preserve the new best version.
 3. Otherwise, undo only your own change. Protect the user's work. Do not repeat a failed approach without new evidence.
-4. After repeated failures, revisit assumptions, criteria, and references. Rebuild the affected part if necessary. Never relax a requirement to pass.
+4. After repeated failures, identify the assumption shared by the attempts. Test it before another attempt. Rebuild the affected part if necessary. Never relax a requirement to pass.
 
 ## 4. Independent Review
 
@@ -105,18 +121,30 @@ Only the primary agent can start this stage, once per deliverable. Use the best 
 If you conduct this review as a subagent, return findings only. Do not edit, delegate, or restart this workflow.
 
 - Start a fresh subagent with the same model and no creation history when permitted.
-- Share only the original requirements, constraints, acceptance criteria, original references, and candidate within the permitted scope.
+- Share only the original requirements, constraints, acceptance criteria, original references, and relevant drafts within the permitted scope.
 - Exclude your rationale, self-assessment, and expected answers. Require a read-only review. Prohibit changes, further delegation, and recursive use of this workflow.
 - If you cannot obtain that review, test each criterion for counterexamples with a different method. Disclose that you performed a self-review.
 
-Use the same instructions for both the subagent and the self-review.
+If two viable drafts exist and the choice depends on judgment, compare them during this one review.
+Randomly label review copies A and B. Keep the mapping private until the reviewer records a verdict.
+Hide version clues such as filenames and change notes without changing evidence the user needs.
+Give each draft equivalent inputs and separate mutable state.
+If you cannot conceal authorship or order, disclose that limit. Never call self-review blind.
+With only one viable draft, review it directly.
+
+Use these instructions for both modes.
 
 > Assess the product and its engineering from the perspective of a demanding professional.
 > Identify the issue that most limits overall quality, craftsmanship, and perceived polish.
 > For each finding, report its location, evidence, severity, user impact, verification method, and remaining uncertainty.
+> Identify material concerns you excluded from scope and explain each exclusion.
+> For a pair, assess each draft against the criteria before comparing them. Choose A, B, a tie, or neither.
+> Explain which evidence determines the verdict. Flag any criterion you cannot assess.
 > If you find no material defects, say so.
 
-Verify the findings yourself. Dismiss unsupported claims and preferences that conflict with the user’s intent.
+Check each exclusion against the original request. Test the findings yourself.
+Either version can win. On a tie, keep the previous version if it still meets the criteria. If neither qualifies, address the blocking defects.
+Reject any preference that conflicts with a mandatory requirement or conceals a regression.
 Mark this stage complete even if a structural defect requires a rebuild.
 For the final refinement pass, apply section 3 to verified material issues in order of impact. Retest fixes yourself without another review.
 If no meaningful fix remains, proceed directly to final verification.
@@ -131,7 +159,7 @@ If no meaningful fix remains, proceed directly to final verification.
 ## 6. Completion Criteria
 
 Finish only when all mandatory criteria and tests pass, no material defects remain, and further changes offer no meaningful benefit.
-Report relevant limitations in the requested format.
+Report relevant limitations in the requested format. When useful, name the defect the check caught and why you kept this version.
 
 If recovery is infeasible, stop. Distinguish failed requirements from unverified ones. Explain the impact and the blocker.
 Provide the best usable partial result only if the user permits it. Never present it as complete.

@@ -50,9 +50,17 @@ This review neither probes systems nor certifies compliance.
 The [skill](../skills/polish-anything/SKILL.md) keeps the best verified version. It tests each change under the same conditions.
 If a change causes a regression, it restores the previous version without overwriting your work.
 
+Test a key check against a plausible error. A PDF can have the right page count and a blank final page.
+Use a copy to simulate the defect. The check must accept the original and reject the copy for the missing conclusion.
+If you cannot run the test safely, label the example as hypothetical.
+
 When possible, the primary agent starts one fresh subagent with the same model for a read-only review.
 Otherwise, it uses a different method for a self-review and reports that limitation.
 It verifies findings before it makes changes. It skips edits that offer no meaningful improvement.
+
+If two viable drafts require judgment, the agent can present them in random order during that review.
+The reviewer can choose either draft, declare a tie, or reject both. The reviewer explains any material exclusions.
+One draft needs no second version. Self-review cannot establish a blind verdict.
 
 The agent opens or runs the final deliverable. After a change, it repeats the affected tests.
 If it cannot resolve a material defect or verify a requirement, it reports the blocker.

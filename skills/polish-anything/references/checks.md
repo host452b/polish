@@ -3,17 +3,35 @@
 Select checks that match the deliverable. If the work spans formats, check each transfer.
 For example, a correction in a workbook must reach the chart in the final presentation.
 
+## Original design
+
+For a custom design, sketch a similar brief for a different client. Which choices survive a change of name?
+Keep familiar controls and required brand conventions. Rework interchangeable features that should express the client's specific needs.
+If a reference dominates the draft, describe one useful relationship. Close the reference and rebuild that relationship with the user's material.
+For a cluttered draft, try one pass with only spacing, scale, position, and removal. Preserve required content.
+
+## Handoffs
+
+Read the instructions as a recipient who cannot contact the author.
+Identify guesses that would change the next action. Explain how each answer changes the plan.
+For example, offline reading and offline editing require different recovery steps.
+Resolve these gaps from evidence before asking the user.
+
 ## Code and command-line tools
 
 Use the final package or release build in a clean temporary directory. Follow the user instructions to complete a real task.
 Check the output, exit status, and side effects. Try empty input, invalid input, or a retry after interruption.
 Check that existing data remains usable. If you tested only the source, report that the package remains untested.
+For a regression, hold the test fixed in an isolated copy. Remove only your fix and reproduce the original failure.
+Restore the fix. Check that the test passes. An unrelated build failure cannot prove the test detects the defect.
 
 ## Performance
 
 Keep hardware, inputs, precision, warmup, and timing boundaries constant. Check that results agree before you repeat measurements.
 Inspect variation and tail latency under the user's workload. Use a profiler to locate the bottleneck.
 Repeat the measurements on the target build under a representative load. Limit claims to the environment you tested.
+Before reporting a success rate, compare recorded outcomes with independent counts of attempts over the same period.
+Check for silent omissions such as timeouts before logging starts. If the denominator remains unknown, report counts and the gap.
 
 ## Websites and user interfaces
 
@@ -21,6 +39,9 @@ Open the final build in the target browser. Complete the main task from the norm
 Check small screens, long text, empty states, error recovery, and keyboard controls.
 Compare visual hierarchy, spacing, and feedback with the reference at the intended screen size.
 Screenshots show layout. Test interactions directly to check behavior.
+Hide the previous screen. Can the user identify the item, amount, and consequence at the decision point?
+Repeat a frequent action. Would an effect that helps on first use obstruct the hundredth attempt?
+Check the visible result of the action even if the network appears idle.
 
 ## Presentations and PDFs
 

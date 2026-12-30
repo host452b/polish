@@ -1,5 +1,17 @@
 # Third-Party Notices
 
+## polish-anything
+
+The following sources informed the review methods in `polish-anything`.
+This repository uses its own instructions and examples.
+
+- Anthropic — [testing the checks](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/agents/grader.md#L75), [comparing similar briefs](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/SKILL.md#L53), [refining existing elements](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/canvas-design/SKILL.md#L124), [blind review](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/agents/comparator.md#L3).
+- Superpowers — [handoffs](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/brainstorming/builder-check-prompt.md#L16), [review exclusions](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/code-reviewer.md#L45), [regression checks](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md#L84).
+- Impeccable — [working memory](https://github.com/pbakaus/impeccable/blob/f957fcad206b6534c9bf89064d015ae941c4b6cf/.pi/skills/critique/reference/cognitive-load.md#L49), [repeated use](https://github.com/pbakaus/impeccable/blob/f957fcad206b6534c9bf89064d015ae941c4b6cf/.pi/skills/delight/SKILL.md#L296).
+- Next.js — [failure controls](https://github.com/vercel/next.js/blob/0197fe2c843eaedd7e39cfef8f8fb9e86351842c/skills/next-cache-components-optimizer/reference/red-test-robustness.md#L10).
+- Turso — [missing events](https://github.com/tursodatabase/agent-skills/blob/34ced52fd1bd32e802622126e299cfa886d68441/skills/turso-db/references/cdc.md#L69).
+- Taste Skill — [studying references](https://github.com/leonxlnx/taste-skill/blob/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill/SKILL.md#L25).
+
 ## i-have-adhd actionable output
 
 `i-have-adhd-actionable-output` is selectively adapted from
