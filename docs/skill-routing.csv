@@ -5,7 +5,8 @@ domain,scope,name,problem,trigger,english,example,other,boundary,demo
 缺陷与交付,发布决策,git-commit-message,根据变更写提交信息或 PR 标题,已选定 diff，需要按 GitHub 或 GitLab 规范起草,Draft a commit or PR title,根据暂存区写一条 GitHub 提交信息，保留迁移说明。,before-git-push,需要判断能否安全发布,10
 缺陷与交付,发布决策,before-git-push,评估发布风险或仅核验证据,推送前检查真实 diff，或只核验某个结果,Review release risk or evidence,评估这次配置变更的影响范围和回滚路径，只给结论，不推送。,git-commit-message,只需要写提交信息,10
 缺陷与交付,安全审计,security-audit,复核安全设计与合规证据,对照政策审查权限设计、控制记录或已有审计报告,Review security controls and audit evidence,复核这份权限审计报告，哪些整改有证据支持，哪些还不能确认？,before-git-push,只需判断本次改动能否安全上线,8
-缺陷与交付,成品验收,polish-anything,把作品打磨到可直接交付,需要制作或修改成品并按真实使用场景验收,Refine and verify a final deliverable,把这份演示稿改到明天能直接汇报，导出 PDF 并逐页检查，发现问题就修好。,before-git-push,只评估本次改动的上线风险，不改代码,8
+缺陷与交付,成品验收,polish-anything,把作品打磨到可直接交付,需要制作或修改成品并按真实使用场景验收,Refine and verify a final deliverable,把这份演示稿改到明天能直接汇报，导出 PDF 并逐页检查，发现问题就修好。,before-git-push,只评估本次改动的上线风险，不改代码,4
+缺陷与交付,成品验收,evaluating-deliverables,判断成品是否合格或盲评两版,已有成品或验收标准，主要需要独立判断,Judge a deliverable or compare drafts,按原始需求盲评这两版报告，只给结论和证据，别改稿。,polish-anything,需要直接修改并导出可交付的定稿,4
 开发与设计,理解与规划,codebase-onboarding,读懂陌生仓库,需要追踪调用链、模块职责或历史决策,Trace an unfamiliar codebase,从登录入口追到数据库，标出权限检查位置。,takeover-agent-sessions,目标是恢复其他会话的进度,19
 开发与设计,理解与规划,superpowers-brainstorming,确定功能设计和取舍,功能设计还有多种方案，需要比较取舍,Discuss an open design,一起比较离线同步的冲突处理方案，整理成设计稿。,mattpocock-codebase-design,方案已定，只需设计接口,9
 开发与设计,边界与界面,mattpocock-codebase-design,划分模块与接口,编码前需要明确类型、职责和测试边界,Design module interfaces,拆分导入器的解析与存储职责，给出最小接口。,codebase-onboarding,只想读懂已有设计,15
@@ -26,7 +27,8 @@ domain,scope,name,problem,trigger,english,example,other,boundary,demo
 智能体工程,工具与运行时,hardening-agent-harness,修复智能体运行时脆弱点,出现提前结束、流卡死或错误恢复失效,Harden agent runtimes,扫描运行时，找出工具失败却报告完成的路径。,auditing-agent-skills,错误来自技能包或规则,15
 智能体工程,任务编排,orchestrating-multi-agent-workflows,决定是否采用多智能体架构,需要划分角色、协作顺序或复核协议,Design agent workflows,比较单智能体与提案者加复核者的成本。,parallel-swarm,已决定在本轮并发执行,7
 智能体工程,任务编排,managing-agent-todos,跨批次记录任务进度,需要计数、持久状态或压缩后恢复,Track persistent batch progress,记录 18 个仓库的检查进度和每项证据。,i-have-adhd-actionable-output,只要当前会话摘要,4
-智能体工程,审计与评测,auditing-agent-skills,审计现有技能及其触发边界,扫描结构、发现触发冲突或做独立行为压测,Audit or pressure-test skills,检查这批技能的相邻触发条件，并列出反例。,architecting-agent-context,需要设计上下文加载策略,26
+智能体工程,审计与评测,auditing-agent-skills,审计现有技能及其触发边界,扫描结构、发现触发冲突或做独立行为压测,Audit or pressure-test skills,检查这批技能的相邻触发条件，并列出反例。,architecting-agent-context,需要设计上下文加载策略,20
+智能体工程,审计与评测,distilling-prompt-techniques,从提示词和技能中蒸馏可复用技巧,要找关键原句、决策原理、迁移方法和边界,Extract reusable prompt techniques,逐个读这批技能和评分模板，挑出最巧妙的指令，标原句并解释为什么有效。,auditing-agent-skills,只检查技能结构或触发冲突,6
 智能体工程,审计与评测,evaluating-evolving-agents,衡量模型和智能体改动,比较评测结果、设计评分规则或成对实验,Compare agent evaluations,用相同任务比较两版智能体的成功率与不确定性。,benchmark-checklist,只核对性能测量,10
 分析与协作,判断与取舍,analyzing-risk-decisions,量化不确定条件下的损益,方案有概率、损失或风险阈值需要比较,Compare uncertain payoffs,估算跨区容灾的盈亏平衡概率，列出假设。,unknown-unknowns,尚不清楚遗漏了哪些前提,18
 分析与协作,判断与取舍,unknown-unknowns,发现技术方案中遗漏的关键前提,需要挑战架构选择、领域惯例或技术前提,Find hidden technical assumptions,找出迁移缓存层时最可能漏掉的前提和验证方法。,yc-rejection-simulator,评审对象是创业计划,24

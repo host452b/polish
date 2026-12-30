@@ -9,6 +9,7 @@ Write down the proposed claim, including the operation, workload, metric and uni
 
 | Question | Evidence to inspect |
 | --- | --- |
+| Which attempts leave no record? | For request success, group IDs by start time. Follow each ID through completion or the agreed cutoff, even after the issue window closes. Count each request once. Separate retries, timeouts and pending results. If counts might include duplicate successes, verify unique IDs before computing a rate. Report counts only when either total is uncertain. |
 | What work finished inside the timer? | Check the completion boundary for async, lazy or batched work. Count successful, correct outputs against expected work. Record failures, skipped inputs, retries and timeouts on each side. |
 | Are the runs comparable? | Match workload, hardware, build mode, warmup and concurrency. Record the intended differences. When comparing implementations, check that each uses its supported production configuration. |
 | How variable is the result? | Alternate repeated baseline and candidate runs under similar load. Report the sample count per side, statistic and spread. A single run can support a labeled ballpark after checking completion and errors. |

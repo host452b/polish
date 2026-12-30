@@ -112,7 +112,9 @@ After writing the spec document, look at it with fresh eyes:
 1. **Placeholder scan:** Any "TBD", "TODO", incomplete sections, or vague requirements? Fix them.
 2. **Internal consistency:** Do any sections contradict each other? Does the architecture match the feature descriptions?
 3. **Scope check:** Is this focused enough for a single implementation plan, or does it need decomposition?
-4. **Ambiguity check:** Could any requirement be interpreted two different ways? If so, pick one and make it explicit.
+4. **Handoff check:** Assume the implementer cannot contact the author. Which guesses would change the plan if wrong?
+   Compare the consequences of the plausible answers. For example, offline reading and offline editing require different recovery steps.
+   Resolve gaps from evidence. Ask only about consequential choices that remain open. Leave implementation details to the implementer.
 
 Fix any issues inline. No need to re-review — just fix and move on.
 

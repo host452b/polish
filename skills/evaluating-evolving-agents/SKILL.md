@@ -10,6 +10,9 @@ Turn agent iteration from anecdotal trajectory-reading into a scientific closed 
 ## Evaluation & Evolution Workflow
 
 1. **Define the Task Metric, Dual-Control Environment, and Verifier.**
+   - Try to pass the verifier with a deliberately faulty result in an isolated fixture. Keep the expected output format intact.
+     For example, preserve the success message but update the wrong record. Check that the verifier detects the specific error.
+     If it accepts both versions, strengthen the missing state check. Repeat both cases before scoring agents.
    - **Metric alignment:** Use `Pass@k` / `Best@k` ($1 - (1-p)^k$) for exploration/discovery where one verified hit suffices; require **`Pass^k`** ($p^k$; at $p=0.6, k=5$, `Pass@5 = 99.0%` vs `Pass^5 = 7.8%`) for production workflows where every customer run must succeed. Track **cost per successful task** (including failed retries) and p95/p99 tail latency.
    - **4-part reproducible task spec:** `ticket` + `user_scenario` (`known_info` separated from `task_instructions`, grounded in user-side tool outputs with patience caps) + resettable `initial_state` + `evaluation_criteria`.
    - **Verifier hierarchy:** Assert **environment state + scope non-collateral** (`FAIL_TO_PASS` + `PASS_TO_PASS` + verifying untouched records like roommate-only payment approvals) and **final user communication** separately ("did it right, explained it wrong"). Use **Rubric + Multi-Family LLM-as-a-Judge** only for open-ended quality: self-contained criteria, weighted tiers, position-swap + length-bias checks, and a **hard 0-score Veto on hallucination**.

@@ -57,6 +57,18 @@
 
 可与专业技能配合，按需查看[分领域验收示例](../skills/polish-anything/references/checks.md)。99% 表达品质追求，不代表测得的分数。快速草稿、机械修改和只读评审跳过这套流程。定稿不等于授权发布。
 
+### `evaluating-deliverables`
+
+「按需求盲评两版周报。哪些检查会让错误数据蒙混过关？先别改稿。」
+
+[成品验收](../skills/evaluating-deliverables/SKILL.md)默认只读。先拿正确和错误样本检验同一条标准，再给出结论、依据和下一项最有用的验证。例如两稿都有七类计数，一稿用 75 个分类项次代替 68 个不同条目作分母。只数类别会让两稿同时过关。
+
+两份独立文件可以用[盲评工具](../skills/evaluating-deliverables/scripts/blind_pair.py)随机分配 A、B。只把需求、验收标准、证据和两份副本交给评审者。共享目录里，评审者可能读到上层的对照表。无法隔离原稿与对照表，或稿内标记暴露了版本顺序时，要说明限制，按公开比较报告。
+
+旧稿可以胜出，也可能平局、两稿均不合格或证据不足。如果只授权修正胜稿一处，保留原稿，对副本做这项修改。再次盲评要重新随机编号，换一位没看过上轮材料的评审者。平局时保留合格的原稿。
+
+如果目标是直接改成可交付的定稿，用 `polish-anything`。如果要判断某次提交能否上线，用 `before-git-push`。
+
 ### `before-git-push`
 
 在 `git push`、提 PR、上线之前运行。它以资深发布工程师 / SRE 视角，**只依据真实 diff** 走一遍固定清单：最发虚的一行、未验证假设与盲区、老用户数据兼容风险（缓存、数据库 schema/迁移、持久化格式、API 契约）、最可能击穿的失败路径，以及回滚 + feature toggle 是否就绪。
@@ -164,6 +176,18 @@ Claude Code 中使用 `/polish:i-have-adhd-actionable-output`。
 见 [skill 正文](../skills/takeover-agent-sessions/SKILL.md) 和 [存储路径与解析坑点参考](../skills/takeover-agent-sessions/references/storage-and-pitfalls.md)。
 
 ## 智能体工程
+
+### `distilling-prompt-techniques`
+
+「逐个读这些技能，连同评审模板一起看。找出最能改变决策的原句，按价值排名，解释哪里能复用、哪里会失效。」
+
+[提示词蒸馏](../skills/distilling-prompt-techniques/SKILL.md)会区分来源原句、中文改写和分析。先问“拿掉这句话，智能体会做出什么不同决定”，再用另一个领域的案例检验能否迁移。相同手法合并，互相冲突的建议要说明各自成立的条件。
+
+[本地扫描工具](../skills/distilling-prompt-techniques/scripts/scan.py)可以列目录、查关键词、按文件和行号核验摘录。它只读文本，不执行样本。扫描命中数、实际读过的文件数和有原文证据的技能数要分开报告。核验通过只说明引文能定位。要判断行为是否真的改善，还需要对照实验。
+
+逐个分析时，给每个指定技能和评审模板单独记一行。区分未读、无法取得和读过但未入选。扫描器会列出嵌套技能。用 `--all-skills` 核验所有发现的技能，或用 `--targets` 指定范围。例如要求主文件和评分模板分别有引文时，清单写成 `["x/SKILL.md", "x/agents/grader.md"]`。
+
+仅检查技能结构和触发冲突用 `auditing-agent-skills`。只改写一条用户提问用 `prompt-polish`。
 
 ### AI Agent 与 Harness 工程系列（8 个 Skills）
 

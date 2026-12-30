@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 2510" width="1060" height="2510" role="img" aria-label="主技能分配，颜色表示类内任务占比">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 2606" width="1060" height="2606" role="img" aria-label="主技能分配，颜色表示类内任务占比">
 <style>text{font:16px system-ui,sans-serif;fill:#142f42}.mono{font:14px monospace}.small{font:13px system-ui,sans-serif;fill:#52647a}.pct{font-weight:700}</style>
 <rect width="100%" height="100%" rx="16" fill="white"/>
 <text x="20" y="38" style="font-size:24px;font-weight:700">任务如何分配到技能</text>
@@ -14,9 +14,9 @@
 <text x="538" y="26" class="small">主技能</text>
 <text x="913" y="26" class="small" text-anchor="end">任务数</text>
 <text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
-<text x="20" y="206.0" font-weight="700">缺陷与交付</text>
-<text x="20" y="229.0" class="rootCount small">100 项</text>
-<rect class="rootBar" x="126" y="173.22222222222223" width="7" height="75.55555555555556" fill="#28455b"/>
+<text x="20" y="230.0" font-weight="700">缺陷与交付</text>
+<text x="20" y="253.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="197.22222222222223" width="7" height="75.55555555555556" fill="#28455b"/>
 <g class="scope" data-mid="61">
 <text x="233" y="59" font-weight="600">故障定位</text>
 <text x="233" y="77" class="scopeCount small">45 项</text>
@@ -25,7 +25,7 @@
 <g class="lane" data-name="find-a-bug" data-y="61">
 <title>定位故障或探索未知缺陷</title>
 <rect class="hit"  x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 190.22222222222223 C174 190.22222222222223 178 61.0 219 61.0 M334 61.0 C420 61.0 428 61 514 61" fill="none" stroke="#008567" stroke-opacity=".64" stroke-width="34.0"/>
+<path d="M133 214.22222222222223 C174 214.22222222222223 178 61.0 219 61.0 M334 61.0 C420 61.0 428 61 514 61" fill="none" stroke="#008567" stroke-opacity=".64" stroke-width="34.0"/>
 <rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#008567"/>
 <text x="538" y="66" class="mono" style="font-size:14.0px">find-a-bug</text>
 <text x="913" y="66" class="amount" text-anchor="end">45</text>
@@ -40,7 +40,7 @@
 <g class="lane" data-name="benchmark-checklist" data-y="109">
 <title>核对性能结论是否成立</title>
 <rect class="hit"  x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 211.75555555555556 C174 211.75555555555556 178 130.35555555555555 219 130.35555555555555 M334 130.35555555555555 C420 130.35555555555555 428 109 514 109" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="9.066666666666666"/>
+<path d="M133 235.75555555555556 C174 235.75555555555556 178 130.35555555555555 219 130.35555555555555 M334 130.35555555555555 C420 130.35555555555555 428 109 514 109" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="9.066666666666666"/>
 <rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#df782b"/>
 <text x="538" y="114" class="mono" style="font-size:14.0px">benchmark-checklist</text>
 <text x="913" y="114" class="amount" text-anchor="end">12</text>
@@ -49,7 +49,7 @@
 <g class="lane" data-name="metric-hillclimb" data-y="157">
 <title>通过实验改善单个指标</title>
 <rect class="hit"  x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 218.93333333333334 C174 218.93333333333334 178 137.53333333333333 219 137.53333333333333 M334 137.53333333333333 C420 137.53333333333333 428 157 514 157" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="5.288888888888889"/>
+<path d="M133 242.93333333333334 C174 242.93333333333334 178 137.53333333333333 219 137.53333333333333 M334 137.53333333333333 C420 137.53333333333333 428 157 514 157" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="5.288888888888889"/>
 <rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#ca4949"/>
 <text x="538" y="162" class="mono" style="font-size:14.0px">metric-hillclimb</text>
 <text x="913" y="162" class="amount" text-anchor="end">7</text>
@@ -64,7 +64,7 @@
 <g class="lane" data-name="git-commit-message" data-y="205">
 <title>根据变更写提交信息或 PR 标题</title>
 <rect class="hit"  x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 225.35555555555555 C174 225.35555555555555 178 225.22222222222223 219 225.22222222222223 M334 225.22222222222223 C420 225.22222222222223 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="7.555555555555555"/>
+<path d="M133 249.35555555555555 C174 249.35555555555555 178 225.22222222222223 219 225.22222222222223 M334 225.22222222222223 C420 225.22222222222223 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="7.555555555555555"/>
 <rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#df782b"/>
 <text x="538" y="210" class="mono" style="font-size:14.0px">git-commit-message</text>
 <text x="913" y="210" class="amount" text-anchor="end">10</text>
@@ -73,7 +73,7 @@
 <g class="lane" data-name="before-git-push" data-y="253">
 <title>评估发布风险或仅核验证据</title>
 <rect class="hit"  x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 232.9111111111111 C174 232.9111111111111 178 232.77777777777777 219 232.77777777777777 M334 232.77777777777777 C420 232.77777777777777 428 253 514 253" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="7.555555555555555"/>
+<path d="M133 256.9111111111111 C174 256.9111111111111 178 232.77777777777777 219 232.77777777777777 M334 232.77777777777777 C420 232.77777777777777 428 253 514 253" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="7.555555555555555"/>
 <rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#df782b"/>
 <text x="538" y="258" class="mono" style="font-size:14.0px">before-git-push</text>
 <text x="913" y="258" class="amount" text-anchor="end">10</text>
@@ -88,30 +88,39 @@
 <g class="lane" data-name="security-audit" data-y="301">
 <title>复核安全设计与合规证据</title>
 <rect class="hit"  x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 239.71111111111108 C174 239.71111111111108 178 301.0 219 301.0 M334 301.0 C420 301.0 428 301 514 301" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="6.044444444444444"/>
+<path d="M133 263.7111111111111 C174 263.7111111111111 178 301.0 219 301.0 M334 301.0 C420 301.0 428 301 514 301" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="6.044444444444444"/>
 <rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#ca4949"/>
 <text x="538" y="306" class="mono" style="font-size:14.0px">security-audit</text>
 <text x="913" y="306" class="amount" text-anchor="end">8</text>
 <text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">8%</text>
 </g>
 </g>
-<g class="scope" data-mid="349">
-<text x="233" y="347" font-weight="600">成品验收</text>
-<text x="233" y="365" class="scopeCount small">8 项</text>
-<rect class="scopeBar" x="219" y="345.97777777777776" width="5" height="6.044444444444444" fill="#7592a7"/>
-<rect class="scopeBar" x="329" y="345.97777777777776" width="5" height="6.044444444444444" fill="#7592a7"/>
+<g class="scope" data-mid="373">
+<text x="233" y="371" font-weight="600">成品验收</text>
+<text x="233" y="389" class="scopeCount small">8 项</text>
+<rect class="scopeBar" x="219" y="369.97777777777776" width="5" height="6.044444444444444" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="369.97777777777776" width="5" height="6.044444444444444" fill="#7592a7"/>
 <g class="lane" data-name="polish-anything" data-y="349">
 <title>把作品打磨到可直接交付</title>
 <rect class="hit"  x="510" y="329" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 245.75555555555553 C174 245.75555555555553 178 349.0 219 349.0 M334 349.0 C420 349.0 428 349 514 349" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="6.044444444444444"/>
+<path d="M133 268.2444444444444 C174 268.2444444444444 178 371.4888888888889 219 371.4888888888889 M334 371.4888888888889 C420 371.4888888888889 428 349 514 349" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="3.022222222222222"/>
 <rect class="mark" x="514" y="337" width="6" height="24" rx="3" fill="#ca4949"/>
 <text x="538" y="354" class="mono" style="font-size:14.0px">polish-anything</text>
-<text x="913" y="354" class="amount" text-anchor="end">8</text>
-<text x="1025" y="354" class="pct" font-weight="700" text-anchor="end">8%</text>
+<text x="913" y="354" class="amount" text-anchor="end">4</text>
+<text x="1025" y="354" class="pct" font-weight="700" text-anchor="end">4%</text>
+</g>
+<g class="lane" data-name="evaluating-deliverables" data-y="397">
+<title>判断成品是否合格或盲评两版</title>
+<rect class="hit"  x="510" y="377" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 271.26666666666665 C174 271.26666666666665 178 374.5111111111111 219 374.5111111111111 M334 374.5111111111111 C420 374.5111111111111 428 397 514 397" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="3.022222222222222"/>
+<rect class="mark" x="514" y="385" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="402" class="mono" style="font-size:14.0px">evaluating-deliverables</text>
+<text x="913" y="402" class="amount" text-anchor="end">4</text>
+<text x="1025" y="402" class="pct" font-weight="700" text-anchor="end">4%</text>
 </g>
 </g>
 </g>
-<g transform="translate(0 496)"><path stroke="#dde5ea" d="M18 0H1042"/>
+<g transform="translate(0 544)"><path stroke="#dde5ea" d="M18 0H1042"/>
 <text x="20" y="26" class="small">大类</text>
 <text x="233" y="26" class="small">作用域</text>
 <text x="538" y="26" class="small">主技能</text>
@@ -217,7 +226,7 @@
 </g>
 </g>
 </g>
-<g transform="translate(0 950)"><path stroke="#dde5ea" d="M18 0H1042"/>
+<g transform="translate(0 998)"><path stroke="#dde5ea" d="M18 0H1042"/>
 <text x="20" y="26" class="small">大类</text>
 <text x="233" y="26" class="small">作用域</text>
 <text x="538" y="26" class="small">主技能</text>
@@ -284,24 +293,24 @@
 </g>
 </g>
 </g>
-<g transform="translate(0 1260)"><path stroke="#dde5ea" d="M18 0H1042"/>
+<g transform="translate(0 1308)"><path stroke="#dde5ea" d="M18 0H1042"/>
 <text x="20" y="26" class="small">大类</text>
 <text x="233" y="26" class="small">作用域</text>
 <text x="538" y="26" class="small">主技能</text>
 <text x="913" y="26" class="small" text-anchor="end">任务数</text>
 <text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
-<text x="20" y="254.0" font-weight="700">智能体工程</text>
-<text x="20" y="277.0" class="rootCount small">100 项</text>
-<rect class="rootBar" x="126" y="193.6153846153846" width="7" height="130.76923076923077" fill="#28455b"/>
+<text x="20" y="278.0" font-weight="700">智能体工程</text>
+<text x="20" y="301.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="201.0" width="7" height="164.0" fill="#28455b"/>
 <g class="scope" data-mid="85">
 <text x="233" y="83" font-weight="600">输入与记忆</text>
 <text x="233" y="101" class="scopeCount small">20 项</text>
-<rect class="scopeBar" x="219" y="71.92307692307692" width="5" height="26.153846153846153" fill="#7592a7"/>
-<rect class="scopeBar" x="329" y="71.92307692307692" width="5" height="26.153846153846153" fill="#7592a7"/>
+<rect class="scopeBar" x="219" y="68.6" width="5" height="32.8" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="68.6" width="5" height="32.8" fill="#7592a7"/>
 <g class="lane" data-name="architecting-agent-context" data-y="61">
 <title>管理上下文与缓存</title>
 <rect class="hit"  x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 201.46153846153845 C174 201.46153846153845 178 79.76923076923077 219 79.76923076923077 M334 79.76923076923077 C420 79.76923076923077 428 61 514 61" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="15.692307692307693"/>
+<path d="M133 210.84 C174 210.84 178 78.44 219 78.44 M334 78.44 C420 78.44 428 61 514 61" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="19.68"/>
 <rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#df782b"/>
 <text x="538" y="66" class="mono" style="font-size:14.0px">architecting-agent-context</text>
 <text x="913" y="66" class="amount" text-anchor="end">12</text>
@@ -310,7 +319,7 @@
 <g class="lane" data-name="architecting-agent-memory-rag" data-y="109">
 <title>设计长期记忆与检索</title>
 <rect class="hit"  x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 214.53846153846155 C174 214.53846153846155 178 92.84615384615384 219 92.84615384615384 M334 92.84615384615384 C420 92.84615384615384 428 109 514 109" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="10.461538461538462"/>
+<path d="M133 227.24 C174 227.24 178 94.84 219 94.84 M334 94.84 C420 94.84 428 109 514 109" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="13.12"/>
 <rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#ca4949"/>
 <text x="538" y="114" class="mono" style="font-size:14.0px">architecting-agent-memory-rag</text>
 <text x="913" y="114" class="amount" text-anchor="end">8</text>
@@ -320,12 +329,12 @@
 <g class="scope" data-mid="205">
 <text x="233" y="203" font-weight="600">工具与运行时</text>
 <text x="233" y="221" class="scopeCount small">33 项</text>
-<rect class="scopeBar" x="219" y="183.42307692307693" width="5" height="43.15384615384615" fill="#7592a7"/>
-<rect class="scopeBar" x="329" y="183.42307692307693" width="5" height="43.15384615384615" fill="#7592a7"/>
+<rect class="scopeBar" x="219" y="177.94" width="5" height="54.12" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="177.94" width="5" height="54.12" fill="#7592a7"/>
 <g class="lane" data-name="designing-agent-tools-mcp" data-y="157">
 <title>设计适合智能体调用的工具</title>
 <rect class="hit"  x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 228.26923076923077 C174 228.26923076923077 178 191.92307692307693 219 191.92307692307693 M334 191.92307692307693 C420 191.92307692307693 428 157 514 157" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="17.0"/>
+<path d="M133 244.46 C174 244.46 178 188.6 219 188.6 M334 188.6 C420 188.6 428 157 514 157" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="21.32"/>
 <rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#df782b"/>
 <text x="538" y="162" class="mono" style="font-size:14.0px">designing-agent-tools-mcp</text>
 <text x="913" y="162" class="amount" text-anchor="end">13</text>
@@ -334,7 +343,7 @@
 <g class="lane" data-name="engineering-async-realtime-agents" data-y="205">
 <title>处理异步事件和实时交互</title>
 <rect class="hit"  x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 240.03846153846155 C174 240.03846153846155 178 203.6923076923077 219 203.6923076923077 M334 203.6923076923077 C420 203.6923076923077 428 205 514 205" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="6.538461538461538"/>
+<path d="M133 259.22 C174 259.22 178 203.35999999999999 219 203.35999999999999 M334 203.35999999999999 C420 203.35999999999999 428 205 514 205" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="8.2"/>
 <rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#ca4949"/>
 <text x="538" y="210" class="mono" style="font-size:13.2px">engineering-async-realtime-agents</text>
 <text x="913" y="210" class="amount" text-anchor="end">5</text>
@@ -343,7 +352,7 @@
 <g class="lane" data-name="hardening-agent-harness" data-y="253">
 <title>修复智能体运行时脆弱点</title>
 <rect class="hit"  x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 253.11538461538464 C174 253.11538461538464 178 216.7692307692308 219 216.7692307692308 M334 216.7692307692308 C420 216.7692307692308 428 253 514 253" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="19.615384615384617"/>
+<path d="M133 275.62 C174 275.62 178 219.76 219 219.76 M334 219.76 C420 219.76 428 253 514 253" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="24.599999999999998"/>
 <rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#c79a12"/>
 <text x="538" y="258" class="mono" style="font-size:14.0px">hardening-agent-harness</text>
 <text x="913" y="258" class="amount" text-anchor="end">15</text>
@@ -353,12 +362,12 @@
 <g class="scope" data-mid="325">
 <text x="233" y="323" font-weight="600">任务编排</text>
 <text x="233" y="341" class="scopeCount small">11 项</text>
-<rect class="scopeBar" x="219" y="317.8076923076923" width="5" height="14.384615384615385" fill="#7592a7"/>
-<rect class="scopeBar" x="329" y="317.8076923076923" width="5" height="14.384615384615385" fill="#7592a7"/>
+<rect class="scopeBar" x="219" y="315.98" width="5" height="18.04" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="315.98" width="5" height="18.04" fill="#7592a7"/>
 <g class="lane" data-name="orchestrating-multi-agent-workflows" data-y="301">
 <title>决定是否采用多智能体架构</title>
 <rect class="hit"  x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 267.50000000000006 C174 267.50000000000006 178 322.3846153846154 219 322.3846153846154 M334 322.3846153846154 C420 322.3846153846154 428 301 514 301" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="9.153846153846153"/>
+<path d="M133 293.66 C174 293.66 178 321.72 219 321.72 M334 321.72 C420 321.72 428 301 514 301" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="11.479999999999999"/>
 <rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#ca4949"/>
 <text x="538" y="306" class="mono" style="font-size:12.4px">orchestrating-multi-agent-workflows</text>
 <text x="913" y="306" class="amount" text-anchor="end">7</text>
@@ -367,39 +376,48 @@
 <g class="lane" data-name="managing-agent-todos" data-y="349">
 <title>跨批次记录任务进度</title>
 <rect class="hit"  x="510" y="329" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 274.69230769230774 C174 274.69230769230774 178 329.5769230769231 219 329.5769230769231 M334 329.5769230769231 C420 329.5769230769231 428 349 514 349" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="5.230769230769231"/>
+<path d="M133 302.68 C174 302.68 178 330.74 219 330.74 M334 330.74 C420 330.74 428 349 514 349" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="6.56"/>
 <rect class="mark" x="514" y="337" width="6" height="24" rx="3" fill="#ca4949"/>
 <text x="538" y="354" class="mono" style="font-size:14.0px">managing-agent-todos</text>
 <text x="913" y="354" class="amount" text-anchor="end">4</text>
 <text x="1025" y="354" class="pct" font-weight="700" text-anchor="end">4%</text>
 </g>
 </g>
-<g class="scope" data-mid="421">
-<text x="233" y="419" font-weight="600">审计与评测</text>
-<text x="233" y="437" class="scopeCount small">36 项</text>
-<rect class="scopeBar" x="219" y="397.46153846153845" width="5" height="47.07692307692308" fill="#7592a7"/>
-<rect class="scopeBar" x="329" y="397.46153846153845" width="5" height="47.07692307692308" fill="#7592a7"/>
+<g class="scope" data-mid="445">
+<text x="233" y="443" font-weight="600">审计与评测</text>
+<text x="233" y="461" class="scopeCount small">36 项</text>
+<rect class="scopeBar" x="219" y="415.48" width="5" height="59.04" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="415.48" width="5" height="59.04" fill="#7592a7"/>
 <g class="lane" data-name="auditing-agent-skills" data-y="397">
 <title>审计现有技能及其触发边界</title>
 <rect class="hit"  x="510" y="377" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 294.3076923076923 C174 294.3076923076923 178 414.46153846153845 219 414.46153846153845 M334 414.46153846153845 C420 414.46153846153845 428 397 514 397" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="34.0"/>
+<path d="M133 322.36 C174 322.36 178 431.88 219 431.88 M334 431.88 C420 431.88 428 397 514 397" fill="none" stroke="#80a937" stroke-opacity=".64" stroke-width="32.8"/>
 <rect class="mark" x="514" y="385" width="6" height="24" rx="3" fill="#80a937"/>
 <text x="538" y="402" class="mono" style="font-size:14.0px">auditing-agent-skills</text>
-<text x="913" y="402" class="amount" text-anchor="end">26</text>
-<text x="1025" y="402" class="pct" font-weight="700" text-anchor="end">26%</text>
+<text x="913" y="402" class="amount" text-anchor="end">20</text>
+<text x="1025" y="402" class="pct" font-weight="700" text-anchor="end">20%</text>
 </g>
-<g class="lane" data-name="evaluating-evolving-agents" data-y="445">
-<title>衡量模型和智能体改动</title>
+<g class="lane" data-name="distilling-prompt-techniques" data-y="445">
+<title>从提示词和技能中蒸馏可复用技巧</title>
 <rect class="hit"  x="510" y="425" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 317.84615384615387 C174 317.84615384615387 178 438.0 219 438.0 M334 438.0 C420 438.0 428 445 514 445" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="13.076923076923077"/>
-<rect class="mark" x="514" y="433" width="6" height="24" rx="3" fill="#df782b"/>
-<text x="538" y="450" class="mono" style="font-size:14.0px">evaluating-evolving-agents</text>
-<text x="913" y="450" class="amount" text-anchor="end">10</text>
-<text x="1025" y="450" class="pct" font-weight="700" text-anchor="end">10%</text>
+<path d="M133 343.68000000000006 C174 343.68000000000006 178 453.20000000000005 219 453.20000000000005 M334 453.20000000000005 C420 453.20000000000005 428 445 514 445" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="9.84"/>
+<rect class="mark" x="514" y="433" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="450" class="mono" style="font-size:14.0px">distilling-prompt-techniques</text>
+<text x="913" y="450" class="amount" text-anchor="end">6</text>
+<text x="1025" y="450" class="pct" font-weight="700" text-anchor="end">6%</text>
+</g>
+<g class="lane" data-name="evaluating-evolving-agents" data-y="493">
+<title>衡量模型和智能体改动</title>
+<rect class="hit"  x="510" y="473" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 356.8 C174 356.8 178 466.32 219 466.32 M334 466.32 C420 466.32 428 493 514 493" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="16.4"/>
+<rect class="mark" x="514" y="481" width="6" height="24" rx="3" fill="#df782b"/>
+<text x="538" y="498" class="mono" style="font-size:14.0px">evaluating-evolving-agents</text>
+<text x="913" y="498" class="amount" text-anchor="end">10</text>
+<text x="1025" y="498" class="pct" font-weight="700" text-anchor="end">10%</text>
 </g>
 </g>
 </g>
-<g transform="translate(0 1762)"><path stroke="#dde5ea" d="M18 0H1042"/>
+<g transform="translate(0 1858)"><path stroke="#dde5ea" d="M18 0H1042"/>
 <text x="20" y="26" class="small">大类</text>
 <text x="233" y="26" class="small">作用域</text>
 <text x="538" y="26" class="small">主技能</text>
@@ -490,7 +508,7 @@
 </g>
 </g>
 </g>
-<g transform="translate(0 2168)"><path stroke="#dde5ea" d="M18 0H1042"/>
+<g transform="translate(0 2264)"><path stroke="#dde5ea" d="M18 0H1042"/>
 <text x="20" y="26" class="small">大类</text>
 <text x="233" y="26" class="small">作用域</text>
 <text x="538" y="26" class="small">主技能</text>

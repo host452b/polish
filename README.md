@@ -119,6 +119,7 @@ A match does not authorize uploads, paid jobs, or publication.
 | 发布决策 | [`before-git-push`](skills/before-git-push/SKILL.md) | 评估发布风险或仅核验证据<br>Review release risk or evidence | 推送前检查真实 diff，或只核验某个结果 |
 | 安全审计 | [`security-audit`](skills/security-audit/SKILL.md) | 复核安全设计与合规证据<br>Review security controls and audit evidence | 对照政策审查权限设计、控制记录或已有审计报告 |
 | 成品验收 | [`polish-anything`](skills/polish-anything/SKILL.md) | 把作品打磨到可直接交付<br>Refine and verify a final deliverable | 需要制作或修改成品并按真实使用场景验收 |
+| 成品验收 | [`evaluating-deliverables`](skills/evaluating-deliverables/SKILL.md) | 判断成品是否合格或盲评两版<br>Judge a deliverable or compare drafts | 已有成品或验收标准，主要需要独立判断 |
 
 ### Build and design · 开发与设计
 
@@ -155,6 +156,7 @@ A match does not authorize uploads, paid jobs, or publication.
 | 任务编排 | [`orchestrating-multi-agent-workflows`](skills/orchestrating-multi-agent-workflows/SKILL.md) | 决定是否采用多智能体架构<br>Design agent workflows | 需要划分角色、协作顺序或复核协议 |
 | 任务编排 | [`managing-agent-todos`](skills/managing-agent-todos/SKILL.md) | 跨批次记录任务进度<br>Track persistent batch progress | 需要计数、持久状态或压缩后恢复 |
 | 审计与评测 | [`auditing-agent-skills`](skills/auditing-agent-skills/SKILL.md) | 审计现有技能及其触发边界<br>Audit or pressure-test skills | 扫描结构、发现触发冲突或做独立行为压测 |
+| 审计与评测 | [`distilling-prompt-techniques`](skills/distilling-prompt-techniques/SKILL.md) | 从提示词和技能中蒸馏可复用技巧<br>Extract reusable prompt techniques | 要找关键原句、决策原理、迁移方法和边界 |
 | 审计与评测 | [`evaluating-evolving-agents`](skills/evaluating-evolving-agents/SKILL.md) | 衡量模型和智能体改动<br>Compare agent evaluations | 比较评测结果、设计评分规则或成对实验 |
 
 ### Analysis and collaboration · 分析与协作
