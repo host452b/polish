@@ -32,7 +32,6 @@ Do not put canonical skill instructions in a root-level `SKILL.md`. Root docs ar
 - Add a plain request to `docs/skill-routing.csv` without naming the skill. Give a nearby counterexample and its correct destination.
 - Check both examples when you change a trigger. Distinguish metadata checks from observed model choices.
 - Keep authorization checks inside the workflow. Matching a task grants no permission to upload, spend, or publish.
-- Keep `CLAUDE.md` as a thin import of this file; put shared repo policy here.
 
 ## Upstream maintenance
 
