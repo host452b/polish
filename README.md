@@ -117,6 +117,7 @@ A match does not authorize uploads, paid jobs, or publication.
 | 性能验证 | [`metric-hillclimb`](skills/metric-hillclimb/SKILL.md) | 通过实验改善单个指标<br>Optimize one metric | 已定义优化目标、测量方式和预算 |
 | 发布决策 | [`git-commit-message`](skills/git-commit-message/SKILL.md) | 根据变更写提交信息或 PR 标题<br>Draft a commit or PR title | 已选定 diff，需要按 GitHub 或 GitLab 规范起草 |
 | 发布决策 | [`before-git-push`](skills/before-git-push/SKILL.md) | 评估发布风险或仅核验证据<br>Review release risk or evidence | 推送前检查真实 diff，或只核验某个结果 |
+| 安全审计 | [`security-audit`](skills/security-audit/SKILL.md) | 复核安全设计与合规证据<br>Review security controls and audit evidence | 对照政策审查权限设计、控制记录或已有审计报告 |
 
 ### Build and design · 开发与设计
 
