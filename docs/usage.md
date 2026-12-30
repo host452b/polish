@@ -43,6 +43,19 @@ For machine-readable results, see the [JSON example and format checker](../skill
 Use `before-git-push` for release decisions and `hardening-agent-harness` for agent runtime failures.
 This review neither probes systems nor certifies compliance.
 
+### `polish-anything`
+
+“Prepare this deck for tomorrow’s board meeting. Export the PDF, inspect each page, and fix any defects.”
+
+The [skill](../skills/polish-anything/SKILL.md) uses the audience and the intended use to define what to check.
+It tests the result, fixes the most important defects, and checks the final files again.
+When permitted, one independent reviewer inspects the candidate without the author’s notes.
+If that review cannot run, the author checks the work another way and reports the limitation.
+
+Use the [domain examples](../skills/polish-anything/references/checks.md) alongside the relevant specialist skill.
+Skip this workflow for rough drafts, mechanical edits, and reviews that prohibit changes.
+A request for a final version does not authorize publication.
+
 ### `before-git-push`
 
 Run it right before `git push`, opening a PR, or shipping. Acting as a senior release engineer / SRE, it judges **only from the real diff** and walks a fixed checklist: the most fragile line, unverified assumptions and blind spots, old-user data-compatibility risk (cache, DB schema/migration, persisted format, API contract), the failure path most likely to break prod, and whether rollback + feature toggle are ready.
