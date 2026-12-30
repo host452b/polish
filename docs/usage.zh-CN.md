@@ -176,16 +176,20 @@ Claude Code 中使用 `/polish:i-have-adhd-actionable-output`。
 
 ## 分析与协作
 
-### `find-blind-spots`
+### `unknown-unknowns`
+
+「定时任务要从一台机器扩到三台，有什么我没想到的？」
+
+四象限从两个维度看问题。一阶看你是否掌握具体知识。二阶看你是否清楚自己掌握了什么、还缺什么。
 
 聚焦技术与工程盲区：特别适用于进入不熟悉的技术领域、语言/框架或陌生代码库时排查“我不熟的代码习惯（idioms）、框架潜规则或行业工程惯例”，也用于架构、技术选型、改造后恢复能力和同行工程实践差距审视。分别处理觉察、证据、信心和决策影响，明确“已知未知”不一定是关键假设；纯产品与非代码商业决策挑刺交由 `yc-rejection-simulator`。
 
 默认只给一个最有价值的发现，附 ASCII 四象限表，每格按重要程度用 1、2、3 编号、最多三项，有几项列几项，无证据不凑数；随后说明依据、最小验证及通过／失败后的选择。当需求与对话完全未提及所属领域或综合系统天然绕不开的高权重规则／后期核心瓶颈（如分布式系统的通信延迟、连接稳定性与部分失败可靠性）时，会在 `Unknown Unknowns` 主动点亮 1–2 项最高价值的 `[领域隐含]` 必考项并保留残余未知兜底，客观指出方案缺口而不做“用户不懂”的心理揣测。隐式触发仅在关键决策处轻量检查，保留主任务；已处理事项不反复提醒。
 
-示例：`使用 $find-blind-spots，基于当前聊天和项目证据，找出这次架构改造最容易遗漏的一个上线后问题，并给出最小验证和结果分支。`
-Claude Code 中使用 `/polish:find-blind-spots`。
+示例：`使用 $unknown-unknowns，基于当前聊天和项目证据，找出这次架构改造最容易遗漏的一个上线后问题，并给出最小验证和结果分支。`
+Claude Code 中使用 `/polish:unknown-unknowns`。
 
-见 [skill 正文](../skills/find-blind-spots/SKILL.md)、[认知模型与来源](../skills/find-blind-spots/references/knowledge-model.md)、[决策视角](../skills/find-blind-spots/references/decision-lenses.md) 和 [提示词策略取舍与来源](../skills/find-blind-spots/references/prompt-strategies.md)。
+见 [skill 正文](../skills/unknown-unknowns/SKILL.md)、[认知模型与来源](../skills/unknown-unknowns/references/knowledge-model.md)、[决策视角](../skills/unknown-unknowns/references/decision-lenses.md) 和 [提示词策略取舍与来源](../skills/unknown-unknowns/references/prompt-strategies.md)。
 
 ### `analyzing-risk-decisions`
 
@@ -210,7 +214,7 @@ Claude Code 中使用 `/polish:find-blind-spots`。
 - 加上 `带评分`，文末会分别给出 Problem 和 Solution 两项评分（0–100）及依据。
 - 指定 `反向推演`，则跳过拒信，用三幕写出从窄切口到意外扩张、再到规模化的可能路径。
 
-Claude Code 中使用 `/polish:yc-rejection-simulator`。也可用它审视产品闭环、市场假设与非代码决策。工程和架构盲区交给 `find-blind-spots`。
+Claude Code 中使用 `/polish:yc-rejection-simulator`。也可用它审视产品闭环、市场假设与非代码决策。工程和架构盲区交给 `unknown-unknowns`。
 
 见 [skill 正文](../skills/yc-rejection-simulator/SKILL.md)。
 

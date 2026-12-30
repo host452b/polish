@@ -1,6 +1,0 @@
-interface:
-  display_name: "find-blind-spots"
-  short_description: "识别陌生领域代码习惯、工程惯例、架构与上线验证盲点"
-  default_prompt: "使用 $find-blind-spots，结合可访问的聊天与当前项目，找出一个我不熟悉的代码习惯、工程惯例或架构上线盲点，默认附 ASCII 四象限表并说明证据与最小验证。"
-policy:
-  allow_implicit_invocation: true

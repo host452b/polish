@@ -28,9 +28,9 @@ domain,scope,name,problem,trigger,english,example,other,boundary,demo
 智能体工程,任务编排,managing-agent-todos,跨批次记录任务进度,需要计数、持久状态或压缩后恢复,Track persistent batch progress,记录 18 个仓库的检查进度和每项证据。,i-have-adhd-actionable-output,只要当前会话摘要,4
 智能体工程,审计与评测,auditing-agent-skills,审计现有技能及其触发边界,扫描结构、发现触发冲突或做独立行为压测,Audit or pressure-test skills,检查这批技能的相邻触发条件，并列出反例。,architecting-agent-context,需要设计上下文加载策略,26
 智能体工程,审计与评测,evaluating-evolving-agents,衡量模型和智能体改动,比较评测结果、设计评分规则或成对实验,Compare agent evaluations,用相同任务比较两版智能体的成功率与不确定性。,benchmark-checklist,只核对性能测量,10
-分析与协作,判断与取舍,analyzing-risk-decisions,量化不确定条件下的损益,方案有概率、损失或风险阈值需要比较,Compare uncertain payoffs,估算跨区容灾的盈亏平衡概率，列出假设。,find-blind-spots,尚不清楚遗漏了哪些前提,18
-分析与协作,判断与取舍,find-blind-spots,发现遗漏的技术假设,需要挑战架构选择、领域惯例或技术前提,Find hidden assumptions,找出迁移缓存层时最可能漏掉的前提和验证方法。,yc-rejection-simulator,评审对象是创业计划,24
-分析与协作,判断与取舍,yc-rejection-simulator,审查创业想法和商业证据,用户要求用 YC 视角质疑产品、市场或申请材料,Critique a startup pitch,审查这份创业申请，指出最缺的客户证据。,find-blind-spots,目标是技术方案盲区,7
+分析与协作,判断与取舍,analyzing-risk-decisions,量化不确定条件下的损益,方案有概率、损失或风险阈值需要比较,Compare uncertain payoffs,估算跨区容灾的盈亏平衡概率，列出假设。,unknown-unknowns,尚不清楚遗漏了哪些前提,18
+分析与协作,判断与取舍,unknown-unknowns,发现技术方案中遗漏的关键前提,需要挑战架构选择、领域惯例或技术前提,Find hidden technical assumptions,找出迁移缓存层时最可能漏掉的前提和验证方法。,yc-rejection-simulator,评审对象是创业计划,24
+分析与协作,判断与取舍,yc-rejection-simulator,审查创业想法和商业证据,用户要求用 YC 视角质疑产品、市场或申请材料,Critique a startup pitch,审查这份创业申请，指出最缺的客户证据。,unknown-unknowns,目标是技术方案盲区,7
 分析与协作,多方协作,model-council,综合多个模型的独立意见,明确要求跨模型会诊、比对或综合结论,Compare multiple models,让不同模型审查同一提案，保留分歧与证据。,parallel-swarm,只需多人分片，无需跨模型讨论,12
 分析与协作,多方协作,parallel-swarm,在当前会话分派并发任务,用户明确要求多个执行者并发处理，且宿主允许,Run parallel workers on request,并发检查三个独立模块，汇总每个模块的证据。,orchestrating-multi-agent-workflows,只需设计未来的协作架构,9
 分析与协作,资料分析,synthesizing-time-series-chronicles,把时间记录整理成编年史,有带时间戳的事件、遥测或版本历史,Summarize events over time,按季度整理故障复盘记录，标出重复事件。,i-have-adhd-actionable-output,只要当前会话的最新状态,14
