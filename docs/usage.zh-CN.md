@@ -105,20 +105,11 @@ Claude Code 中使用 `/polish:git-commit-message`；支持 skill 名称调用�
 
 ### `prompt-polish`
 
-输入一个原始问题或任务。它会判断任务类型，选择一组匹配的、纯文本提示词工程策略，然后只输出中英双语重构提示词：一个代码块，内含 `English Prompt` 和 `中文提示词`。
+请它优化一段提问或任务描述。默认回复只有一个代码块，内含 `English Prompt` 和 `中文提示词`。两版都可以单独复制使用，原任务留给目标模型执行。
 
-它是在帮你造更好的 prompt，不会替你回答原题。
+改写保留你的意图、语气和限制。清楚的请求可以很短。需要时，提示词会写明该核对哪些来源、如何验证结果、判断依赖哪些前提。只有缺少关键信息、无法继续时，才让目标模型追问。
 
-工作流程：
-
-1. **判类型** - 复杂推理、选择题、专业/合规、结构化输出、需求模糊等。
-2. **选组合** - 按任务类型选择 2-4 个策略组合。
-3. **重构** - 把策略写成具体角色句、步骤、答案锚点，并填入原始问题。
-4. **只输出提示词** - 一个代码块，包含 `English Prompt` 和 `中文提示词`，块外零说明。
-
-当前内置 15 项纯文本策略，例如 `Chain-of-Thought (CoT)`、`Step-Back Prompting`、`Tree of Thoughts (ToT)`、`Self-Contrast`、`Symbolic Placeholder`、`Role-Rule Double Bind`、`Flipped Interaction`、`Layered Prompt`。需要 API/解码控制或多次运行的策略被排除，保证输出始终可直接复制使用。
-
-完整策略模板、原理与来源见 [references/strategies.md](../references/strategies.md)。
+多项约束或步骤相互依赖时，参见[改写示例](../references/strategies.md)。
 
 ### `consistent-term-translation-polish-guard`
 

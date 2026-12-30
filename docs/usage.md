@@ -116,20 +116,11 @@ See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for pinned upstream revi
 
 ### `prompt-polish`
 
-Give it a raw question or task. It detects the task type, selects a matching combo of research-backed, text-only prompt-engineering strategies, and returns only bilingual rewritten prompts: one code block with `English Prompt` and `中文提示词`.
+Ask to improve a question or task for another model. By default, you get one code block with `English Prompt` and `中文提示词`. Each prompt stands alone. The skill leaves the task for the target model.
 
-It builds a better prompt; it does not answer the question for you.
+The rewrite keeps your intent, tone, and limits. A clear request can stay short. When necessary, the prompt tells the model which sources to check, how to verify the result, or which assumptions matter. It reserves questions for missing details that prevent progress.
 
-How it works:
-
-1. **Classify** - reasoning, multiple-choice, professional/compliance, structured output, vague requirements, etc.
-2. **Select** - pick a 2-4 strategy combo from a task-type to combo table.
-3. **Rewrite** - express each strategy as concrete role lines, steps, answer anchors, and fill in the original question.
-4. **Output prompts only** - a single code block containing `English Prompt` and `中文提示词`, nothing outside it.
-
-It ships 15 text-only strategies such as `Chain-of-Thought (CoT)`, `Step-Back Prompting`, `Tree of Thoughts (ToT)`, `Self-Contrast`, `Symbolic Placeholder`, `Role-Rule Double Bind`, `Flipped Interaction`, and `Layered Prompt`. Strategies that need API/decoding control or multiple runs are deliberately excluded so the output stays copy-pasteable.
-
-See [references/strategies.md](../references/strategies.md) for full strategy templates, rationale, and sources.
+See the [rewrite examples](../references/strategies.md) for tasks with multiple constraints or dependent steps.
 
 ### `consistent-term-translation-polish-guard`
 
