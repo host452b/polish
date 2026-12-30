@@ -10,7 +10,7 @@ Choose a task below for examples and technical details. The [interactive guide](
 
 ### `find-a-bug`
 
-Use it for exploratory defect testing starting from reading a repository, module contracts, or risk paths (or ambiguous failure investigations where premises remain unverified; when concrete error logs or reproducer symptoms are already supplied, prefer `superpowers-systematic-debugging`). Adapted from the user-supplied **Uncertainty-First Planning Protocol**, it separates `VERIFIED`, `USER-STATED`, `INFERRED`, and `UNKNOWN`, checks competing explanations, and tests the top 1–3 unknowns that could change the next action.
+Use `find-a-bug` to investigate reported failures or explore unknown defects in a module. Adapted from the user-supplied **Uncertainty-First Planning Protocol**, it separates `VERIFIED`, `USER-STATED`, `INFERRED`, and `UNKNOWN`, checks competing explanations, and tests the top 1–3 unknowns that could change the next action.
 
 It adapts to the project's actual files, contracts, tools, and runtime. Each investigation reports a gate (`GO`, `TEST FIRST`, `ASK USER`, `LIMITED EXPERIMENT`, or `STOP`), evidence boundaries, and a checkpoint. Once a root cause is confirmed in a Git repository, it runs a **30-second countdown prompt** (`scripts/prompt-regression-commit.sh`) that defaults to tracing the introducing **regression commit** on timeout or in non-interactive/autonomous runs. Repair proceeds when requested and supported by evidence; finding no confirmed bug is a valid result.
 
@@ -80,18 +80,16 @@ for the pinned source revision and Apache-2.0 attribution.
 
 ### Prefixed Superpowers workflow
 
-Use `superpowers-systematic-debugging` for a reported failure.
 Worktrees, brainstorming, and TDD are available on demand.
 See [the migration table](../README.md#migration) for verification and skill testing.
 
 These skills are adapted from [`obra/superpowers`](https://github.com/obra/superpowers). See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for the pinned upstream revision and MIT license.
 
-### Prefixed Matt Pocock engineering & agent-writing skills
+### Matt Pocock module design
 
-Two selected `mattpocock-*` skills are adapted from [`mattpocock/skills`](https://github.com/mattpocock/skills) as standalone, prefixed skills:
+This skill adapts [`mattpocock/skills`](https://github.com/mattpocock/skills).
 
-1. `mattpocock-codebase-design` fixes shared deep-module vocabulary (`module`, `interface`, `depth`, `seam`, `adapter`), pre-code `/architect` and boundary discipline, plus `DEEPENING.md` and `DESIGN-IT-TWICE.md`.
-2. `mattpocock-writing-for-agents` documents context pointers, information hierarchy, completion criteria, leading words, and pruning for `SKILL.md`, `AGENTS.md`, and `CLAUDE.md`.
+`mattpocock-codebase-design` fixes shared deep-module vocabulary (`module`, `interface`, `depth`, `seam`, `adapter`), pre-code `/architect` and boundary discipline, plus `DEEPENING.md` and `DESIGN-IT-TWICE.md`.
 
 In addition, selective high-signal supplements were cherry-picked into existing skills without duplicating triggers:
 

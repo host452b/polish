@@ -87,10 +87,8 @@ def main():
     local = (SKILLS_DIR / "prompt-polish/references/strategies.md").read_text()
     check(local == canonical.replace("../skills/prompt-polish/SKILL.md", "../SKILL.md"),
           "Refresh the portable prompt-polish reference and its return link")
-    lookup = "prompt-regression-commit.sh"
-    check((SKILLS_DIR / "find-a-bug/scripts" / lookup).read_bytes() ==
-          (SKILLS_DIR / "superpowers-systematic-debugging" / lookup).read_bytes(),
-          "Regression lookup scripts differ")
+    lookup = SKILLS_DIR / "find-a-bug/scripts/prompt-regression-commit.sh"
+    check(lookup.is_file() and lookup.stat().st_size > 0, "Missing regression lookup script")
     eligible = [lengths[n] for n in lengths if n not in LEGACY and n not in ON_DEMAND]
     print(f"polish {versions.pop()} | {len(lengths)} entries | {len(eligible)} implicit | "
           f"{len(ON_DEMAND)} on demand | {len(LEGACY)} legacy")
