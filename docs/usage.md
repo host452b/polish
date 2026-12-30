@@ -251,7 +251,6 @@ The scan logic lives in `skills/file-singlify/scripts/scan_file_singlify.py` (ma
 
 The `heygen-` and `elevenlabs-` prefixes identify the upstream sources.
 The core four external skills are selective adaptations from two repositories.
-`beltsh-ai-video-generation` adds optional cloud video generation from a third repository.
 `english-course-director` supplies the local teaching rules.
 
 | Task | Skill |
@@ -261,7 +260,6 @@ The core four external skills are selective adaptations from two repositories.
 | Existing assets, mixing, and ducking | `heygen-media-use` |
 | Narration and actual audio alignment | `elevenlabs-text-to-speech` |
 | Teaching decisions and acceptance gates | `english-course-director` |
-| Optional cloud video generation | `beltsh-ai-video-generation` |
 
 Invoke `$english-course-director` to produce a lesson from textbook images.
 Use `/polish:english-course-director` in Claude Code.
@@ -270,17 +268,6 @@ Install the five core skills together when using individual skill installation:
 ```bash
 npx skills add host452b/polish --skill heygen-hyperframes --skill heygen-hyperframes-cli --skill heygen-media-use --skill elevenlabs-text-to-speech --skill english-course-director
 ```
-
-Try “Generate a five-second AI video of waves on a beach” or “Turn this photo into an AI video.”
-You can omit the provider name. Requests for prompts or local exports skip this workflow.
-Before uploading files or starting a paid job, the agent checks your authorization for the provider, files, and cost.
-
-```bash
-npx skills add host452b/polish --skill beltsh-ai-video-generation
-```
-
-The generator requires the belt CLI, inference.sh authentication, and an authorized generation budget.
-It does not replace HyperFrames rendering or ElevenLabs teacher narration.
 
 The CLI skill pins HyperFrames independently from the polish plugin version.
 Local rendering needs Node.js 22.19+, FFmpeg, and FFprobe.

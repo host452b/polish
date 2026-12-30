@@ -26,10 +26,6 @@ Read [pronunciation](references/pronunciation.md) when spoken forms are ambiguou
 - Use the actual narration alignment as the master clock.
 - Preserve editable scene sources and original assets.
 
-Consider `beltsh-ai-video-generation` when the user requests new AI footage for the lesson.
-A request to assemble a lesson from existing assets does not request AI footage.
-Respect the chosen provider and check upload and cost authorization before cloud generation.
-If that optional skill is unavailable, report the missing capability when generated footage is necessary.
 Keep textbook illustrations and teacher narration under the production rules above.
 
 Use supplied samples as the visual benchmark.

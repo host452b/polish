@@ -237,7 +237,6 @@ Claude Code 中使用 `/polish:yc-rejection-simulator`。也可用它审视产�
 ### 英语教学视频制作
 
 `heygen-` 与 `elevenlabs-` 前缀表明来源。首版移植两个上游仓库中的四个外部 Skill，另加本地业务 Skill `english-course-director`。
-可选的 `beltsh-ai-video-generation` 来自第三个仓库 `beltsh/superpowers`，负责云端素材生成。
 
 | 职责 | Skill |
 | --- | --- |
@@ -246,25 +245,15 @@ Claude Code 中使用 `/polish:yc-rejection-simulator`。也可用它审视产�
 | 已有素材、混音与音量闪避 | `heygen-media-use` |
 | 旁白生成及实际音频对齐 | `elevenlabs-text-to-speech` |
 | 教学规则与三项验收 | `english-course-director` |
-| 按需云端视频生成 | `beltsh-ai-video-generation` |
 
 使用 `$english-course-director` 从教材图片制作课程；Claude Code 使用 `/polish:english-course-director`。
-按单个 Skill 安装时，需同时安装五个核心项；`beltsh-ai-video-generation` 按需追加。完整插件包含这六项。
+按单个 Skill 安装时，请同时安装上述五项。
 只安装教学相关技能时，在终端执行以下命令。
 
 ```bash
 npx skills add host452b/polish --skill heygen-hyperframes --skill heygen-hyperframes-cli --skill heygen-media-use --skill elevenlabs-text-to-speech --skill english-course-director
 ```
 
-直接说「帮我生成一段 5 秒的 AI 视频，海浪轻轻拍打沙滩」或「用这张图生成视频」即可，无需指定服务商。
-「生成 ai-video-generation，做一段海浪视频」也属于生成请求。只问原理、写提示词或在本地导出已有素材时，跳过生成流程。
-执行前需核实服务商、上传素材和费用授权。
-
-```bash
-npx skills add host452b/polish --skill beltsh-ai-video-generation
-```
-
-可选生成器需要 belt CLI、inference.sh 登录和已授权的生成预算，不替换本地渲染或教师旁白。
 HyperFrames CLI 独立固定版本，本地渲染要求 Node.js 22.19+、FFmpeg 和 FFprobe。
 ElevenLabs 合成需要已有授权的 API Key、音色与预算。
 时间轴流程使用带时间戳接口，普通音频合成示例不会自动返回对齐数据。

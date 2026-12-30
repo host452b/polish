@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 2462" width="1060" height="2462" role="img" aria-label="主技能分配，颜色表示类内任务占比">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 2414" width="1060" height="2414" role="img" aria-label="主技能分配，颜色表示类内任务占比">
 <style>text{font:16px system-ui,sans-serif;fill:#142f42}.mono{font:14px monospace}.small{font:13px system-ui,sans-serif;fill:#52647a}.pct{font-weight:700}</style>
 <rect width="100%" height="100%" rx="16" fill="white"/>
 <text x="20" y="38" style="font-size:24px;font-weight:700">任务如何分配到技能</text>
@@ -466,9 +466,9 @@
 <text x="538" y="26" class="small">主技能</text>
 <text x="913" y="26" class="small" text-anchor="end">任务数</text>
 <text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
-<text x="20" y="182.0" font-weight="700">教学与视频</text>
-<text x="20" y="205.0" class="rootCount small">100 项</text>
-<rect class="rootBar" x="126" y="137.0" width="7" height="100.0" fill="#28455b"/>
+<text x="20" y="158.0" font-weight="700">教学与视频</text>
+<text x="20" y="181.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="113.0" width="7" height="100.0" fill="#28455b"/>
 <g class="scope" data-mid="85">
 <text x="233" y="83" font-weight="600">课程与旁白</text>
 <text x="233" y="101" class="scopeCount small">51 项</text>
@@ -477,7 +477,7 @@
 <g class="lane" data-name="english-course-director" data-y="61">
 <title>从教材图片制作完整英语课</title>
 <rect class="hit"  x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 154.0 C174 154.0 178 76.5 219 76.5 M334 76.5 C420 76.5 428 61 514 61" fill="none" stroke="#008567" stroke-opacity=".64" stroke-width="34.0"/>
+<path d="M133 130.0 C174 130.0 178 76.5 219 76.5 M334 76.5 C420 76.5 428 61 514 61" fill="none" stroke="#008567" stroke-opacity=".64" stroke-width="34.0"/>
 <rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#008567"/>
 <text x="538" y="66" class="mono" style="font-size:14.0px">english-course-director</text>
 <text x="913" y="66" class="amount" text-anchor="end">34</text>
@@ -486,7 +486,7 @@
 <g class="lane" data-name="elevenlabs-text-to-speech" data-y="109">
 <title>生成带时间戳的旁白</title>
 <rect class="hit"  x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 179.5 C174 179.5 178 102.0 219 102.0 M334 102.0 C420 102.0 428 109 514 109" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="17.0"/>
+<path d="M133 155.5 C174 155.5 178 102.0 219 102.0 M334 102.0 C420 102.0 428 109 514 109" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="17.0"/>
 <rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#c79a12"/>
 <text x="538" y="114" class="mono" style="font-size:14.0px">elevenlabs-text-to-speech</text>
 <text x="913" y="114" class="amount" text-anchor="end">17</text>
@@ -501,7 +501,7 @@
 <g class="lane" data-name="heygen-hyperframes" data-y="157">
 <title>编排 HTML 场景和时间轴</title>
 <rect class="hit"  x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 197.5 C174 197.5 178 174.0 219 174.0 M334 174.0 C420 174.0 428 157 514 157" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="19.0"/>
+<path d="M133 173.5 C174 173.5 178 174.0 219 174.0 M334 174.0 C420 174.0 428 157 514 157" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="19.0"/>
 <rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#c79a12"/>
 <text x="538" y="162" class="mono" style="font-size:14.0px">heygen-hyperframes</text>
 <text x="913" y="162" class="amount" text-anchor="end">19</text>
@@ -510,35 +510,26 @@
 <g class="lane" data-name="heygen-hyperframes-cli" data-y="205">
 <title>检查、预览和渲染项目</title>
 <rect class="hit"  x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 214.0 C174 214.0 178 190.5 219 190.5 M334 190.5 C420 190.5 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="14.0"/>
+<path d="M133 190.0 C174 190.0 178 190.5 219 190.5 M334 190.5 C420 190.5 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="14.0"/>
 <rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#df782b"/>
 <text x="538" y="210" class="mono" style="font-size:14.0px">heygen-hyperframes-cli</text>
 <text x="913" y="210" class="amount" text-anchor="end">14</text>
 <text x="1025" y="210" class="pct" font-weight="700" text-anchor="end">14%</text>
 </g>
 </g>
-<g class="scope" data-mid="277">
-<text x="233" y="275" font-weight="600">音轨与素材</text>
-<text x="233" y="293" class="scopeCount small">16 项</text>
-<rect class="scopeBar" x="219" y="269.0" width="5" height="16.0" fill="#7592a7"/>
-<rect class="scopeBar" x="329" y="269.0" width="5" height="16.0" fill="#7592a7"/>
+<g class="scope" data-mid="253">
+<text x="233" y="251" font-weight="600">音轨与素材</text>
+<text x="233" y="269" class="scopeCount small">16 项</text>
+<rect class="scopeBar" x="219" y="245.0" width="5" height="16.0" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="245.0" width="5" height="16.0" fill="#7592a7"/>
 <g class="lane" data-name="heygen-media-use" data-y="253">
 <title>混合已有音轨和素材</title>
 <rect class="hit"  x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 226.0 C174 226.0 178 274.0 219 274.0 M334 274.0 C420 274.0 428 253 514 253" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="10.0"/>
-<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#df782b"/>
+<path d="M133 205.0 C174 205.0 178 253.0 219 253.0 M334 253.0 C420 253.0 428 253 514 253" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="16.0"/>
+<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#c79a12"/>
 <text x="538" y="258" class="mono" style="font-size:14.0px">heygen-media-use</text>
-<text x="913" y="258" class="amount" text-anchor="end">10</text>
-<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">10%</text>
-</g>
-<g class="lane" data-name="beltsh-ai-video-generation" data-y="301">
-<title>生成 AI 视频片段</title>
-<rect class="hit"  x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 234.0 C174 234.0 178 282.0 219 282.0 M334 282.0 C420 282.0 428 301 514 301" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="6.0"/>
-<rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#ca4949"/>
-<text x="538" y="306" class="mono" style="font-size:14.0px">beltsh-ai-video-generation</text>
-<text x="913" y="306" class="amount" text-anchor="end">6</text>
-<text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">6%</text>
+<text x="913" y="258" class="amount" text-anchor="end">16</text>
+<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">16%</text>
 </g>
 </g>
 </g>

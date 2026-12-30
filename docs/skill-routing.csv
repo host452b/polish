@@ -37,5 +37,4 @@ domain,scope,name,problem,trigger,english,example,other,boundary,demo
 教学与视频,课程与旁白,elevenlabs-text-to-speech,生成带时间戳的旁白,已有准确讲稿及获授权的音色、密钥和预算,Synthesize narration with timestamps,用已授权音色合成讲稿，返回字符对齐数据。,heygen-media-use,已有旁白，只需混音,17
 教学与视频,场景与渲染,heygen-hyperframes,编排 HTML 场景和时间轴,要创建或修改画面结构与动画节奏,Compose HTML scenes,按现有音轴编排词卡高亮，保留可编辑源文件。,heygen-hyperframes-cli,只需预览或导出,19
 教学与视频,场景与渲染,heygen-hyperframes-cli,检查、预览和渲染项目,已有 HyperFrames 工程，需要本地执行或排错,Render or diagnose video,检查工程后导出 MP4，报告渲染错误。,heygen-hyperframes,需要修改场景代码,14
-教学与视频,音轨与素材,heygen-media-use,混合已有音轨和素材,需要音量闪避、背景音乐或素材定位,Mix existing tracks,保留现有旁白，在说话时降低背景音乐音量。,elevenlabs-text-to-speech,需要重新生成教师旁白,10
-教学与视频,音轨与素材,beltsh-ai-video-generation,生成 AI 视频片段,文生视频、图生视频或用 belt 编辑视频，执行前核实上传和费用授权,Generate AI video from text or images,帮我生成一段 5 秒的 AI 视频，海浪轻轻拍打沙滩。,heygen-hyperframes-cli,已有素材，只需本地渲染,6
+教学与视频,音轨与素材,heygen-media-use,混合已有音轨和素材,需要音量闪避、背景音乐或素材定位,Mix existing tracks,保留现有旁白，在说话时降低背景音乐音量。,elevenlabs-text-to-speech,需要重新生成教师旁白,16
