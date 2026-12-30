@@ -12,6 +12,13 @@ class RoutingTests(unittest.TestCase):
         cls.rows = routing.load_catalog()
         cls.counts = {r["name"]: 0 for r in cls.rows}
 
+    def test_automatic_discovery(self):
+        for row in self.rows:
+            with self.subTest(skill=row["name"]):
+                self.assertFalse(row["manual"])
+                self.assertNotIn(row["name"], row["example"])
+                self.assertNotEqual(row["other"], row["name"])
+
     def test_demo_totals_and_legacy_names(self):
         self.assertTrue(routing.LEGACY.keys().isdisjoint(self.counts))
         for group in routing.allocate(self.rows).values():

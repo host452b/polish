@@ -80,7 +80,9 @@ for the pinned source revision and Apache-2.0 attribution.
 
 ### Prefixed Superpowers workflow
 
-Worktrees, brainstorming, and TDD are available on demand.
+Describe the outcome in your own words. For example, ask for a separate checkout to preserve unfinished work.
+Ask to compare feature designs or reproduce a bug with a failing test before the fix.
+Codex can select the relevant skill from these requests.
 See [the migration table](../README.md#migration) for verification and skill testing.
 
 These skills are adapted from [`obra/superpowers`](https://github.com/obra/superpowers). See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for the pinned upstream revision and MIT license.
@@ -249,7 +251,6 @@ The scan logic lives in `skills/file-singlify/scripts/scan_file_singlify.py` (ma
 
 The `heygen-` and `elevenlabs-` prefixes identify the upstream sources.
 The core four external skills are selective adaptations from two repositories.
-`beltsh-ai-video-generation` adds optional cloud video generation from a third repository.
 `english-course-director` supplies the local teaching rules.
 
 | Task | Skill |
@@ -259,7 +260,6 @@ The core four external skills are selective adaptations from two repositories.
 | Existing assets, mixing, and ducking | `heygen-media-use` |
 | Narration and actual audio alignment | `elevenlabs-text-to-speech` |
 | Teaching decisions and acceptance gates | `english-course-director` |
-| Optional cloud video generation | `beltsh-ai-video-generation` |
 
 Invoke `$english-course-director` to produce a lesson from textbook images.
 Use `/polish:english-course-director` in Claude Code.
@@ -268,15 +268,6 @@ Install the five core skills together when using individual skill installation:
 ```bash
 npx skills add host452b/polish --skill heygen-hyperframes --skill heygen-hyperframes-cli --skill heygen-media-use --skill elevenlabs-text-to-speech --skill english-course-director
 ```
-
-Add the optional generator only for an explicit request with authorized uploads and costs.
-
-```bash
-npx skills add host452b/polish --skill beltsh-ai-video-generation
-```
-
-The generator requires the belt CLI, inference.sh authentication, and an authorized generation budget.
-It does not replace HyperFrames rendering or ElevenLabs teacher narration.
 
 The CLI skill pins HyperFrames independently from the polish plugin version.
 Local rendering needs Node.js 22.19+, FFmpeg, and FFprobe.

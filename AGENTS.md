@@ -27,6 +27,11 @@ Do not put canonical skill instructions in a root-level `SKILL.md`. Root docs ar
 - Keep every skill directory name, `SKILL.md` frontmatter `name`, invocation identifier, and `agents/openai.yaml` `interface.display_name` identical in lowercase kebab-case. Use that same name in README skill lists; invocation syntax may add `$` or the `/polish:` namespace.
 - Keep README wording collection-oriented: this repo is a growing personal skill collection, not a single-purpose prompt-polish repo.
 - When adding a new skill, add it under `skills/<new-skill-name>/SKILL.md` and update README plus plugin metadata only as needed.
+- Enable automatic matching for every active skill. Only existing legacy aliases may disable `allow_implicit_invocation`.
+- Describe the user's task in `SKILL.md`. Include cues that distinguish similar tasks.
+- Add a plain request to `docs/skill-routing.csv` without naming the skill. Give a nearby counterexample and its correct destination.
+- Check both examples when you change a trigger. Distinguish metadata checks from observed model choices.
+- Keep authorization checks inside the workflow. Matching a task grants no permission to upload, spend, or publish.
 - Keep `CLAUDE.md` as a thin import of this file; put shared repo policy here.
 
 ## Upstream maintenance
@@ -51,5 +56,6 @@ for skill in skills/*/SKILL.md; do
 done
 python3 /Users/joejiang/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py .
 python3 -B scripts/validate_skill_routing.py  # Requires PyYAML
+python3 -B scripts/test_skill_routing.py
 git diff --check
 ```

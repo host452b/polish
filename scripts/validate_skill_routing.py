@@ -10,14 +10,6 @@ import yaml
 from generate_skill_routing_sankey import LEGACY, ROOT, SKILLS_DIR, artifacts, load_catalog
 from validate_superpowers_port import LINK_RE, markdown_without_fenced_code
 
-# Check the release policy independently of the generated index.
-ON_DEMAND = {
-    "beltsh-ai-video-generation",
-    "superpowers-brainstorming",
-    "superpowers-test-driven-development",
-    "superpowers-using-git-worktrees",
-}
-
 
 def check(condition, message):
     if not condition:
@@ -52,7 +44,10 @@ def main():
             check(path.parts[:2] == ("skills", item["skill"]) and (ROOT / path).exists(), str(path))
 
     rows = load_catalog()
-    check({r["name"] for r in rows if r["manual"]} == ON_DEMAND, "On-demand entries")
+    for row in rows:
+        example = row["example"].strip()
+        check(example and row["name"] not in example and not example.startswith(("$", "/polish:")),
+              f"{row['name']}: use a natural request without a skill command")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for name in [r["name"] for r in rows] + list(LEGACY):
         check(readme.count(f"](skills/{name}/SKILL.md)") == 1, f"{name}: README link count")
@@ -74,7 +69,7 @@ def main():
         check(desc.startswith("Use when ") and len(desc) <= 250, f"{name}: trigger description")
         lengths[name] = len(desc)
         implicit = agent.get("policy", {}).get("allow_implicit_invocation", True)
-        check(implicit is (name not in LEGACY and name not in ON_DEMAND), f"{name}: policy and chart differ")
+        check(implicit is (name not in LEGACY), f"{name}: only legacy aliases can disable automatic matching")
         if name in LEGACY:
             dest = SKILLS_DIR / LEGACY[name]
             owner = SKILLS_DIR / Path(LEGACY[name]).parts[0]
@@ -89,9 +84,9 @@ def main():
           "Refresh the portable prompt-polish reference and its return link")
     lookup = SKILLS_DIR / "find-a-bug/scripts/prompt-regression-commit.sh"
     check(lookup.is_file() and lookup.stat().st_size > 0, "Missing regression lookup script")
-    eligible = [lengths[n] for n in lengths if n not in LEGACY and n not in ON_DEMAND]
+    eligible = [lengths[n] for n in lengths if n not in LEGACY]
     print(f"polish {versions.pop()} | {len(lengths)} entries | {len(eligible)} implicit | "
-          f"{len(ON_DEMAND)} on demand | {len(LEGACY)} legacy")
+          f"{len(LEGACY)} legacy")
     print(f"Description characters: {sum(lengths.values())} total, "
           f"{sum(eligible)} implicit, {max(lengths.values())} longest")
 
