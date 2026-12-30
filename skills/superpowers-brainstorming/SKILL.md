@@ -1,14 +1,17 @@
 ---
 name: superpowers-brainstorming
-description: Use when the user requests collaborative design or a complex feature needs a written spec to resolve open tradeoffs. 按需协作设计。
+description: Use when comparing feature designs or resolving open requirements before implementation. Skip routine edits and settled designs. 比较方案、澄清需求、权衡取舍。
 ---
 
 # Brainstorming Ideas Into Designs
 
-Use the full design review for explicit brainstorming requests or complex decisions with unresolved tradeoffs.
-For a routine edit with clear requirements, skip the spec and approval steps. Stop this workflow.
-If an approved design still covers the change, reuse it and stop this workflow.
-For a new design, resolve the open decisions with the user before implementation.
+For a comparison, explain the tradeoffs and recommend an option in chat.
+Ask only about missing constraints that could change the decision.
+Stop after answering unless the user requested more work.
+Skip design review when the user already chose a solution.
+
+Use the full review below only for a requested written design with unresolved decisions.
+Keep chat-only requests in chat. Follow the repository and user instructions for file changes and commits.
 
 ## Checklist
 
@@ -19,7 +22,7 @@ You MUST create a task for each of these items and complete them in order:
 3. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria
 4. **Propose 2-3 approaches** — with trade-offs and your recommendation
 5. **Present design** — in sections scaled to their complexity, get user approval after each section
-6. **Write design doc** — save to the project spec directory (docs/superpowers/specs/YYYY-MM-DD-&lt;topic&gt;-design.md) and commit
+6. **Write design doc** — save to the project spec directory (docs/superpowers/specs/YYYY-MM-DD-&lt;topic&gt;-design.md) when the task calls for a file
 7. **Spec self-review** — quick inline check for placeholders, contradictions, ambiguity, scope (see below)
 8. **User reviews written spec** — ask user to review the spec file before proceeding
 9. **Transition to implementation planning** — use an available planning skill when one exists; otherwise create a detailed implementation plan directly
@@ -101,7 +104,7 @@ digraph brainstorming {
 - Write the validated design (spec) to the project spec directory (docs/superpowers/specs/YYYY-MM-DD-&lt;topic&gt;-design.md)
   - (User preferences for spec location override this default)
 - Use elements-of-style:writing-clearly-and-concisely skill if available
-- Commit the design document to git
+- Commit the file only when the user or repository instructions authorize a commit.
 
 **Spec Self-Review:**
 After writing the spec document, look at it with fresh eyes:
@@ -116,7 +119,7 @@ Fix any issues inline. No need to re-review — just fix and move on.
 **User Review Gate:**
 After the spec review loop passes, ask the user to review the written spec before proceeding:
 
-> "Spec written and committed to `<path>`. Please review it and let me know if you want to make any changes before we start writing out the implementation plan."
+> "Spec ready at `<path>`. Please review it and let me know if you want to make any changes before we start writing out the implementation plan."
 
 Wait for the user's response. If they request changes, make them and re-run the spec review loop. Only proceed once the user approves.
 

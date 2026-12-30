@@ -110,7 +110,6 @@
 <path d="M133 191.54 C174 191.54 178 100.58 219 100.58 M334 100.58 C420 100.58 428 109 514 109" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="14.76"/>
 <rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#ca4949"/>
 <text x="538" y="114" class="mono" style="font-size:14.0px">superpowers-brainstorming</text>
-<text x="814" y="114" class="small">点名</text>
 <text x="913" y="114" class="amount" text-anchor="end">9</text>
 <text x="1025" y="114" class="pct" font-weight="700" text-anchor="end">9%</text>
 </g>
@@ -159,7 +158,6 @@
 <path d="M133 284.2 C174 284.2 178 313.3 219 313.3 M334 313.3 C420 313.3 428 301 514 301" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="16.4"/>
 <rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#df782b"/>
 <text x="538" y="306" class="mono" style="font-size:12.4px">superpowers-test-driven-development</text>
-<text x="814" y="306" class="small">点名</text>
 <text x="913" y="306" class="amount" text-anchor="end">10</text>
 <text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">10%</text>
 </g>
@@ -169,7 +167,6 @@
 <path d="M133 296.5 C174 296.5 178 325.6 219 325.6 M334 325.6 C420 325.6 428 349 514 349" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="8.2"/>
 <rect class="mark" x="514" y="337" width="6" height="24" rx="3" fill="#ca4949"/>
 <text x="538" y="354" class="mono" style="font-size:14.0px">superpowers-using-git-worktrees</text>
-<text x="814" y="354" class="small">点名</text>
 <text x="913" y="354" class="amount" text-anchor="end">5</text>
 <text x="1025" y="354" class="pct" font-weight="700" text-anchor="end">5%</text>
 </g>
@@ -540,7 +537,6 @@
 <path d="M133 234.0 C174 234.0 178 282.0 219 282.0 M334 282.0 C420 282.0 428 301 514 301" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="6.0"/>
 <rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#ca4949"/>
 <text x="538" y="306" class="mono" style="font-size:14.0px">beltsh-ai-video-generation</text>
-<text x="814" y="306" class="small">点名</text>
 <text x="913" y="306" class="amount" text-anchor="end">6</text>
 <text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">6%</text>
 </g>

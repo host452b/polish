@@ -1,6 +1,6 @@
 ---
 name: superpowers-test-driven-development
-description: Use when the user requests TDD or a critical behavior change needs a failing regression test first. 测试驱动开发。
+description: Use when a fix needs a failing regression test first, a critical behavior change needs test coverage before implementation, or the user requests TDD. 先复现失败再修复，测试驱动开发。
 ---
 
 # Test-Driven Development (TDD)
@@ -15,7 +15,9 @@ Write the test first. Watch it fail. Write minimal code to pass.
 
 ## Scope
 
-Use this cycle for requested TDD or critical behavior changes.
+Use this cycle for test-first development or a critical behavior change with a known expected result.
+For diagnosis alone, investigate the failure without changing code.
+When the expected result is unclear, establish it before writing the test.
 Skip it for routine documentation, generated files, and configuration edits unless requested.
 Preserve all existing work. Never discard changes to recreate a failing test.
 If implementation exists, test the original behavior in isolation when possible.

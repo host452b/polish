@@ -17,9 +17,9 @@ codex plugin marketplace add host452b/polish
 codex plugin add polish@polish
 ```
 
-Start a new thread. Try `$prompt-polish Rewrite my question as a bilingual prompt.`
+Start a new thread. Try “Turn my question about user retention into a prompt in English and Chinese.”
 
-安装后新开对话，试试 `$prompt-polish 把“如何分析用户留存”改写成中英文提示词。`
+安装后新开对话，直接说「把如何分析用户留存改写成中英文提示词」。
 
 <details>
 <summary>Update and verify in Codex · 更新与核验</summary>
@@ -101,9 +101,10 @@ Each example category has 100 hypothetical tasks. Each task has one primary skil
 
 示例中每类假设有 100 项任务，每项只计一个主技能。**类内分配概率 = 技能任务数 ÷ 本类总任务数**。红到绿按 10%、15%、20%、30% 分档，灰色表示零任务或无数据。示例无法推断真实调用率或技能质量。
 
-Codex clients that honor `allow_implicit_invocation` can match 36 skills automatically. Call the 4 entries marked “Manual” by name.
+Describe the task in your own words. Codex can match every current skill automatically. You can still name a skill to choose it directly.
+A match does not authorize uploads, paid jobs, or publication.
 
-支持该策略的 Codex 客户端可自动匹配 36 项，另 4 项需点名。其他客户端可能列出全部 44 个名称。下面按任务选入口。
+直接描述需求即可，所有正式技能都支持自动匹配，也可以主动指定。只有兼容旧名需要点名。上传、付费和发布仍需相应授权。
 
 <!-- skill-index:start -->
 
@@ -115,19 +116,19 @@ Codex clients that honor `allow_implicit_invocation` can match 36 skills automat
 | 性能验证 | [`benchmark-checklist`](skills/benchmark-checklist/SKILL.md) | 核对性能结论是否成立<br>Check benchmark claims | 已有耗时、吞吐量或加速比，需要核查测量方法 |
 | 性能验证 | [`metric-hillclimb`](skills/metric-hillclimb/SKILL.md) | 通过实验改善单个指标<br>Optimize one metric | 已定义优化目标、测量方式和预算 |
 | 发布决策 | [`git-commit-message`](skills/git-commit-message/SKILL.md) | 根据变更写提交信息或 PR 标题<br>Draft a commit or PR title | 已选定 diff，需要按 GitHub 或 GitLab 规范起草 |
-| 发布决策 | [`before-git-push`](skills/before-git-push/SKILL.md) | 评估发布风险或仅核验证据<br>Review release risk or evidence | 推送前检查真实 diff，或点名只核验某个结果 |
+| 发布决策 | [`before-git-push`](skills/before-git-push/SKILL.md) | 评估发布风险或仅核验证据<br>Review release risk or evidence | 推送前检查真实 diff，或只核验某个结果 |
 
 ### Build and design · 开发与设计
 
 | Scope 作用域 | Skill | 解决什么问题 · Task | 什么时候用 |
 | --- | --- | --- | --- |
 | 理解与规划 | [`codebase-onboarding`](skills/codebase-onboarding/SKILL.md) | 读懂陌生仓库<br>Trace an unfamiliar codebase | 需要追踪调用链、模块职责或历史决策 |
-| 理解与规划 | [`superpowers-brainstorming`](skills/superpowers-brainstorming/SKILL.md) · Manual 点名 | 确定功能设计和取舍<br>Discuss an open design | 复杂需求仍有重要分歧，点名要求协作设计 |
+| 理解与规划 | [`superpowers-brainstorming`](skills/superpowers-brainstorming/SKILL.md) | 确定功能设计和取舍<br>Discuss an open design | 功能设计还有多种方案，需要比较取舍 |
 | 边界与界面 | [`mattpocock-codebase-design`](skills/mattpocock-codebase-design/SKILL.md) | 划分模块与接口<br>Design module interfaces | 编码前需要明确类型、职责和测试边界 |
 | 边界与界面 | [`google-stitch-frontend-taste-design`](skills/google-stitch-frontend-taste-design/SKILL.md) | 改善前端视觉层级<br>Review frontend design | 页面布局、字体或配色需要设计评审 |
 | 实现与隔离 | [`deslop-code`](skills/deslop-code/SKILL.md) | 清理多余代码<br>Remove redundant code | 变更中有冗余封装、无用注释或不必要的防御逻辑 |
-| 实现与隔离 | [`superpowers-test-driven-development`](skills/superpowers-test-driven-development/SKILL.md) · Manual 点名 | 用失败测试驱动实现<br>Develop with a failing test | 点名 TDD 或关键行为变更需要先验证失败 |
-| 实现与隔离 | [`superpowers-using-git-worktrees`](skills/superpowers-using-git-worktrees/SKILL.md) · Manual 点名 | 隔离工作区<br>Isolate work in Git | 明确要求 worktree，或并行改动需要隔离 |
+| 实现与隔离 | [`superpowers-test-driven-development`](skills/superpowers-test-driven-development/SKILL.md) | 用失败测试驱动实现<br>Develop with a failing test | 先写失败测试再修复，或关键行为需要回归保护 |
+| 实现与隔离 | [`superpowers-using-git-worktrees`](skills/superpowers-using-git-worktrees/SKILL.md) | 隔离工作区<br>Isolate work in Git | 需要保留当前改动，在独立工作区开发 |
 | 游戏试玩 | [`game-playtest`](skills/game-playtest/SKILL.md) | 核实运行版本并评估可玩体验<br>Verify game builds and compare playtests | 需要实际操作游戏、采集 Godot 反馈或比较两轮试玩 |
 
 ### Write and resume · 写作与会话
@@ -175,7 +176,7 @@ Codex clients that honor `allow_implicit_invocation` can match 36 skills automat
 | 场景与渲染 | [`heygen-hyperframes`](skills/heygen-hyperframes/SKILL.md) | 编排 HTML 场景和时间轴<br>Compose HTML scenes | 要创建或修改画面结构与动画节奏 |
 | 场景与渲染 | [`heygen-hyperframes-cli`](skills/heygen-hyperframes-cli/SKILL.md) | 检查、预览和渲染项目<br>Render or diagnose video | 已有 HyperFrames 工程，需要本地执行或排错 |
 | 音轨与素材 | [`heygen-media-use`](skills/heygen-media-use/SKILL.md) | 混合已有音轨和素材<br>Mix existing tracks | 需要音量闪避、背景音乐或素材定位 |
-| 音轨与素材 | [`beltsh-ai-video-generation`](skills/beltsh-ai-video-generation/SKILL.md) · Manual 点名 | 按授权生成云端视频片段<br>Generate authorized cloud clips | 明确要求云端生成，并授权素材上传和费用 |
+| 音轨与素材 | [`beltsh-ai-video-generation`](skills/beltsh-ai-video-generation/SKILL.md) | 按授权生成云端视频片段<br>Generate authorized cloud clips | 需要云端生成或编辑视频，执行前核实上传和费用授权 |
 
 <!-- skill-index:end -->
 

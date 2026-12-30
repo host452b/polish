@@ -61,9 +61,9 @@ table,tbody,tr,td{display:block;min-width:0}thead{display:none}tr{padding:12px;b
 </section>
 <div class="row" id="directory"><h2>全部技能</h2><small>按名称、问题或旧名称搜索。筛选只改变列表，分母保持不变。</small></div>
 <section class="panel"><div class="tools"><input id="query" type="search" placeholder="搜索技能、场景、触发词或旧名称…" aria-label="搜索技能"><select id="domain" aria-label="大类"><option value="">所有大类</option></select>
-<select id="filter" aria-label="调用策略"><option value="">所有调用方式</option><option value="auto">可自动匹配</option><option value="manual">需点名</option><option value="legacy">有旧名称</option></select><small id="matches"></small></div>
+<select id="filter" aria-label="旧名筛选"><option value="">全部技能</option><option value="legacy">有旧名称</option></select><small id="matches"></small></div>
 <div class="scroll"><table><thead><tr><th>主技能与大类</th><th>问题</th><th>触发条件</th><th>调用方式</th><th>类内占比</th></tr></thead><tbody id="list"></tbody></table></div></section>
-<footer>分配概率 P(主技能 | 大类) = 主技能任务数 ÷ 本类任务总数。空类显示「—」。示例为人为设定的情景，不含会话记录，无法估计模型触发准确率。点名策略以支持 allow_implicit_invocation 的客户端为准。</footer>
+<footer>分配概率 P(主技能 | 大类) = 主技能任务数 ÷ 本类任务总数。空类显示「—」。示例为人为设定的情景，不含会话记录，无法估计模型触发准确率。直接描述任务即可。匹配技能不会自动授权上传、付费或发布。</footer>
 </main>
 <script>
 "use strict";
@@ -92,11 +92,11 @@ function details(){
   $("alias").textContent=r.legacy.length?"兼容入口（点名） "+r.legacy.join(", "):"";
   $("other").textContent=r.other+" ↗"; $("other").onclick=()=>select(index.get(r.other),true);
   $("sourceLink").href="https://github.com/host452b/polish/blob/main/skills/"+encodeURIComponent(r.name)+"/SKILL.md";
-  $("example").textContent="$"+r.name+" "+r.example; $("copy").textContent="复制示例";
+  $("example").textContent=r.example; $("copy").textContent="复制示例";
 }
 function table(){
   const q=$("query").value.toLowerCase().trim(), d=$("domain").value, f=$("filter").value;
-  const hits=rows.filter(r=>(!d||r.domain===d)&&(!f||(f==="legacy"?r.legacy.length:(f==="manual")===r.manual))&&
+  const hits=rows.filter(r=>(!d||r.domain===d)&&(!f||r.legacy.length)&&
     [r.name,r.domain,r.scope,r.problem,r.trigger,r.example,r.english,r.description,...r.legacy].join(" ").toLowerCase().includes(q));
   $("matches").textContent=hits.length+" / "+rows.length;
   $("list").replaceChildren();
@@ -160,7 +160,7 @@ function select(r,scroll=false){
   if(scroll)$("detail").scrollIntoView({block:"center"});
 }
 $("version").textContent="v"+version+" / SKILL ROUTING";
-$("summary").textContent=domains.length+" 个大类 · "+new Set(rows.map(r=>r.scope)).size+" 个作用域 · "+rows.filter(r=>!r.manual).length+" 个可自动匹配 · "+rows.filter(r=>r.manual).length+" 个需点名 · "+rows.flatMap(r=>r.legacy).length+" 个旧名合并计数";
+$("summary").textContent=domains.length+" 个大类 · "+new Set(rows.map(r=>r.scope)).size+" 个作用域 · "+rows.filter(r=>!r.manual).length+" 个可自动匹配 · "+rows.flatMap(r=>r.legacy).length+" 个旧名合并计数";
 for(const d of domains){
   const b=element("button",d); b.onclick=()=>select(rows.find(r=>r.domain===d)); $("tabs").append(b);
   $("domain").add(new Option(d,d));

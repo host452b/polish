@@ -1,18 +1,19 @@
 ---
 name: superpowers-using-git-worktrees
-description: Use when the user requests a Git worktree or a task needs workspace isolation from concurrent or uncommitted changes. 隔离工作区。
+description: Use when a Git change needs a separate checkout to protect overlapping edits, concurrent work, or an active branch. 隔离并行改动，保留未提交的工作。
 ---
 
 # Using Git Worktrees
 
 ## Overview
 
-Use this workflow only for requested worktrees or changes that need isolation.
+Use isolation for a requested separate checkout or when the planned writes could conflict with existing work.
+Skip creation for read-only tasks. Unrelated local edits alone do not require a new checkout.
+Check the requested base revision before creating a workspace.
+If the task needs uncommitted edits, preserve them and verify that the chosen workspace contains them.
 For routine work in a suitable checkout, keep the current workspace and stop. Prefer your platform's native worktree tools. Fall back to manual git worktrees only when no native tool is available.
 
 **Core principle:** Detect existing isolation first. Then use native tools. Then fall back to git. Never fight the harness.
-
-**Announce at start:** "I'm using the using-git-worktrees skill to set up an isolated workspace."
 
 ## Step 0: Detect Existing Isolation
 
@@ -39,11 +40,8 @@ Report with branch state:
 
 **If `GIT_DIR == GIT_COMMON` (or in a submodule):** You are in a normal repo checkout.
 
-Has the user already indicated their worktree preference in your instructions? If not, ask for consent before creating a worktree:
-
-> "Would you like me to set up an isolated worktree? It protects your current branch from changes."
-
-Honor any existing declared preference without asking. If the user declines consent, work in place and skip to Step 2.
+A request to work separately already authorizes isolation. Respect the user's choice to work in place.
+If the user requires in-place edits, preserve overlapping changes and resolve any ambiguity before writing.
 
 ## Step 1: Create Isolated Workspace
 
@@ -51,11 +49,8 @@ Honor any existing declared preference without asking. If the user declines cons
 
 ### 1a. Native Worktree Tools (preferred)
 
-The user has asked for an isolated workspace (Step 0 consent). Do you already have a way to create a worktree? It might be a tool with a name like `EnterWorktree`, `WorktreeCreate`, a `/worktree` command, or a `--worktree` flag. If you do, use it and skip to Step 2.
-
-Native tools handle directory placement, branch creation, and cleanup automatically. Using `git worktree add` when you have a native tool creates phantom state your harness can't see or manage.
-
-Only proceed to Step 1b if you have no native worktree tool available.
+Use a native workspace tool when available. Verify its path, branch, and base before project setup.
+Otherwise use Git below.
 
 ### 1b. Git Worktree Fallback
 
@@ -74,59 +69,30 @@ Follow this priority order. Explicit user preference always beats observed files
    ```
    If found, use it. If both exist, `.worktrees` wins.
 
-3. **If there is no other guidance available**, default to `.worktrees/` at the project root.
+3. Otherwise use an external temporary directory.
 
-#### Safety Verification (project-local directories only)
+Check the selected local directory with `git check-ignore -q -- "$LOCATION"`.
+If Git tracks it or the check fails, use an external directory.
+Keep the project's ignore rules unchanged.
 
-**MUST verify directory is ignored before creating worktree:**
-
-```bash
-git check-ignore -q .worktrees 2>/dev/null || git check-ignore -q worktrees 2>/dev/null
-```
-
-**If NOT ignored:** Add to .gitignore, commit the change, then proceed.
-
-**Why critical:** Prevents accidentally committing worktree contents to repository.
-
-#### Create the Worktree
+For an external workspace, create a unique parent outside the repository.
+Use the verified base and a new branch for this task.
 
 ```bash
-# Determine path based on chosen location
-path="$LOCATION/$BRANCH_NAME"
-
-git worktree add "$path" -b "$BRANCH_NAME"
-cd "$path"
+LOCATION=$(mktemp -d) || exit 1
+path="$LOCATION/checkout"
+git worktree add -b "$BRANCH_NAME" "$path" "$BASE" && cd "$path"
 ```
 
-**Sandbox fallback:** If `git worktree add` fails with a permission error (sandbox denial), tell the user the sandbox blocked worktree creation and you're working in the current directory instead. Then run setup and baseline tests in place.
+Verify the checkout before writing. If isolation fails, preserve the original workspace and report the blocker.
 
 ## Step 2: Project Setup
 
-Auto-detect and run appropriate setup:
-
-```bash
-# Node.js
-if [ -f package.json ]; then npm install; fi
-
-# Rust
-if [ -f Cargo.toml ]; then cargo build; fi
-
-# Python
-if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-if [ -f pyproject.toml ]; then poetry install; fi
-
-# Go
-if [ -f go.mod ]; then go mod download; fi
-```
+Follow the project's documented setup. Reuse existing tools and install only dependencies needed for this task.
 
 ## Step 3: Verify Clean Baseline
 
-Run tests to ensure workspace starts clean:
-
-```bash
-# Use project-appropriate command
-npm test / cargo test / pytest / go test ./...
-```
+Run the project’s relevant baseline checks before editing. Report any checks you cannot run.
 
 **If tests fail:** Report failures, ask whether to proceed or investigate.
 
@@ -151,9 +117,9 @@ Ready to implement <feature-name>
 | `.worktrees/` exists | Use it (verify ignored) |
 | `worktrees/` exists | Use it (verify ignored) |
 | Both exist | Use `.worktrees/` |
-| Neither exists | Check instruction file, then default `.worktrees/` |
-| Directory not ignored | Add to .gitignore + commit |
-| Permission error on create | Sandbox fallback, work in place |
+| Neither exists | Use an external temporary directory |
+| Directory not ignored | Use an external temporary directory |
+| Permission error on create | Preserve the original checkout and report the failure |
 | Tests fail during baseline | Report failures + ask |
 | No package.json/Cargo.toml | Skip dependency install |
 

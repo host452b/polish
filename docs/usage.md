@@ -80,7 +80,9 @@ for the pinned source revision and Apache-2.0 attribution.
 
 ### Prefixed Superpowers workflow
 
-Worktrees, brainstorming, and TDD are available on demand.
+Describe the outcome in your own words. For example, ask for a separate checkout to preserve unfinished work.
+Ask to compare feature designs or reproduce a bug with a failing test before the fix.
+Codex can select the relevant skill from these requests.
 See [the migration table](../README.md#migration) for verification and skill testing.
 
 These skills are adapted from [`obra/superpowers`](https://github.com/obra/superpowers). See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for the pinned upstream revision and MIT license.

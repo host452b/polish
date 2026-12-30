@@ -1,6 +1,6 @@
 ---
 name: beltsh-ai-video-generation
-description: Use when the user explicitly requests cloud video generation or editing with belt and inference.sh. 按需生成云端视频素材。
+description: Use when creating or editing footage in the cloud with belt or inference.sh, or when the user requests cloud footage without choosing a provider. Exclude local rendering. 云端生成或编辑视频片段。
 license: MIT
 ---
 
@@ -9,7 +9,10 @@ license: MIT
 Adapted from [beltsh/superpowers](PROVENANCE.md), which identifies inference.sh as its source.
 Requires the `belt` CLI, an authenticated inference.sh account, and access to the selected model.
 
-Use this workflow only when the user explicitly requests cloud footage and authorizes relevant uploads and costs.
+Check the requested provider and output first. Respect any provider the user selected.
+For a local render or a request to mix existing clips, skip this workflow.
+Before any upload or paid job, verify the user authorized the material, provider, and cost.
+Ask only for missing authorization. A request for advice alone does not authorize a job.
 Never send a lesson to the service as a fallback for local rendering.
 
 ## Workflow

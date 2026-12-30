@@ -74,7 +74,7 @@ Claude Code 中使用 `/polish:git-commit-message`；支持 skill 名称调用�
 
 ### Prefixed Superpowers 工作流
 
-工作区隔离、设计讨论和 TDD 按需调用。验证与技能测试见[迁移表](../README.md#migration)。
+直接说「另开工作区，保留未提交的代码」「帮我比较这两个设计方案」或「先写失败测试再修复」。Codex 可以根据任务匹配技能。验证与技能测试见[迁移表](../README.md#migration)。
 
 这些 skills 适配自 [`obra/superpowers`](https://github.com/obra/superpowers)。固定的上游版本和 MIT license 见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
 
