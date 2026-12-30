@@ -47,11 +47,15 @@ This review neither probes systems nor certifies compliance.
 
 “Prepare this deck for tomorrow’s board meeting. Export the PDF, inspect each page, and fix any defects.”
 
-The [skill](../skills/polish-anything/SKILL.md) uses the audience and the intended use to define what to check.
-It tests the result, fixes the most important defects, and checks the final files again.
-When the environment permits, a new subagent uses the same model to conduct an independent, read-only review.
-It assesses the draft from the perspective of a demanding professional.
-The author verifies the findings before one more round of comprehensive refinement.
+The [skill](../skills/polish-anything/SKILL.md) keeps the best verified version. It tests each change under the same conditions.
+If a change causes a regression, it restores the previous version without overwriting your work.
+
+When possible, the primary agent starts one fresh subagent with the same model for a read-only review.
+Otherwise, it uses a different method for a self-review and reports that limitation.
+It verifies findings before it makes changes. It skips edits that offer no meaningful improvement.
+
+The agent opens or runs the final deliverable. After a change, it repeats the affected tests.
+If it cannot resolve a material defect or verify a requirement, it reports the blocker.
 
 Use the [domain examples](../skills/polish-anything/references/checks.md) alongside the relevant specialist skill.
 Skip this workflow for rough drafts, mechanical edits, and reviews that prohibit changes.
