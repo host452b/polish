@@ -3,7 +3,8 @@ domain,scope,name,problem,trigger,english,example,other,boundary,demo
 缺陷与交付,性能验证,benchmark-checklist,核对性能结论是否成立,已有耗时、吞吐量或加速比，需要核查测量方法,Check benchmark claims,检查这次 2 倍加速是否漏算了 GPU 同步时间。,metric-hillclimb,需要反复实验来改善数值,12
 缺陷与交付,性能验证,metric-hillclimb,通过实验改善单个指标,已定义优化目标、测量方式和预算,Optimize one metric,固定基准和输入，用五轮实验降低 P95 延迟。,benchmark-checklist,只需核查现有结果,7
 缺陷与交付,发布决策,git-commit-message,根据变更写提交信息或 PR 标题,已选定 diff，需要按 GitHub 或 GitLab 规范起草,Draft a commit or PR title,根据暂存区写一条 GitHub 提交信息，保留迁移说明。,before-git-push,需要判断能否安全发布,10
-缺陷与交付,发布决策,before-git-push,评估发布风险或仅核验证据,推送前检查真实 diff，或只核验某个结果,Review release risk or evidence,评估这次配置变更的影响范围和回滚路径，只给结论，不推送。,git-commit-message,只需要写提交信息,18
+缺陷与交付,发布决策,before-git-push,评估发布风险或仅核验证据,推送前检查真实 diff，或只核验某个结果,Review release risk or evidence,评估这次配置变更的影响范围和回滚路径，只给结论，不推送。,git-commit-message,只需要写提交信息,10
+缺陷与交付,安全审计,security-audit,复核安全设计与合规证据,对照政策审查权限设计、控制记录或已有审计报告,Review security controls and audit evidence,复核这份权限审计报告，哪些整改有证据支持，哪些还不能确认？,before-git-push,只需判断本次改动能否安全上线,8
 开发与设计,理解与规划,codebase-onboarding,读懂陌生仓库,需要追踪调用链、模块职责或历史决策,Trace an unfamiliar codebase,从登录入口追到数据库，标出权限检查位置。,takeover-agent-sessions,目标是恢复其他会话的进度,19
 开发与设计,理解与规划,superpowers-brainstorming,确定功能设计和取舍,功能设计还有多种方案，需要比较取舍,Discuss an open design,一起比较离线同步的冲突处理方案，整理成设计稿。,mattpocock-codebase-design,方案已定，只需设计接口,9
 开发与设计,边界与界面,mattpocock-codebase-design,划分模块与接口,编码前需要明确类型、职责和测试边界,Design module interfaces,拆分导入器的解析与存储职责，给出最小接口。,codebase-onboarding,只想读懂已有设计,15

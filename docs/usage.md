@@ -32,6 +32,17 @@ See [skills/find-a-bug/references/repository-sweep.md](../skills/find-a-bug/refe
 
 Use `$benchmark-checklist` to review a measured speedup or regression before reporting it. For example, ask whether a higher GPU submission rate supports a claim about completed requests per second. In Claude Code, invoke `/polish:benchmark-checklist`.
 
+### `security-audit`
+
+“Compare the quarterly access review with our policy. Which remediation claims have enough evidence?”
+
+The [security review](../skills/security-audit/SKILL.md) covers designs, access controls, and existing audit records.
+A closed ticket can document a decision. Evidence from the relevant period and environment must support the actual outcome.
+For machine-readable results, see the [JSON example and format checker](../skills/security-audit/references/report.md).
+
+Use `before-git-push` for release decisions and `hardening-agent-harness` for agent runtime failures.
+This review neither probes systems nor certifies compliance.
+
 ### `before-git-push`
 
 Run it right before `git push`, opening a PR, or shipping. Acting as a senior release engineer / SRE, it judges **only from the real diff** and walks a fixed checklist: the most fragile line, unverified assumptions and blind spots, old-user data-compatibility risk (cache, DB schema/migration, persisted format, API contract), the failure path most likely to break prod, and whether rollback + feature toggle are ready.

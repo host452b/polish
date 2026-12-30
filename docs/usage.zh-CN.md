@@ -32,6 +32,15 @@
 
 在报告加速或回退前，使用 `$benchmark-checklist` 核对测量证据。例如，“GPU 请求提交速率提高了，现有数据能支持完成吞吐提升的结论吗？” Claude Code 中使用 `/polish:benchmark-checklist`。
 
+### `security-audit`
+
+「对照季度权限复核制度，看看这份安全审计报告里哪些整改有证据支持，哪些还不能确认？」
+
+[安全审计](../skills/security-audit/SKILL.md)可以复核安全设计、权限控制和已有审计记录。工单关闭只能证明流程状态。要确认整改生效，还需核对相应期间和环境的实际记录。
+每项结论区分有证据支持、证据直接矛盾、证据不足和范围外。需要机器可读的结果时，可使用 [JSON 示例和格式检查工具](../skills/security-audit/references/report.md)。
+
+只判断改动能否上线时用 `before-git-push`，排查智能体运行时故障时用 `hardening-agent-harness`。本技能不探测系统，也不签发合规认证。
+
 ### `before-git-push`
 
 在 `git push`、提 PR、上线之前运行。它以资深发布工程师 / SRE 视角，**只依据真实 diff** 走一遍固定清单：最发虚的一行、未验证假设与盲区、老用户数据兼容风险（缓存、数据库 schema/迁移、持久化格式、API 契约）、最可能击穿的失败路径，以及回滚 + feature toggle 是否就绪。

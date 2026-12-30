@@ -1,0 +1,6 @@
+interface:
+  display_name: "security-audit"
+  short_description: "Review security controls and audit evidence"
+  default_prompt: "Use $security-audit to compare these access records with our policy and identify missing evidence."
+policy:
+  allow_implicit_invocation: true

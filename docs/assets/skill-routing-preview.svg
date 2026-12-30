@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 432" width="1060" height="432" role="img" aria-label="主技能分配，颜色表示类内任务占比">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" width="1060" height="480" role="img" aria-label="主技能分配，颜色表示类内任务占比">
 <style>text{font:16px system-ui,sans-serif;fill:#142f42}.mono{font:14px monospace}.small{font:13px system-ui,sans-serif;fill:#52647a}.pct{font-weight:700}</style>
 <rect width="100%" height="100%" rx="16" fill="white"/>
 <text x="20" y="38" style="font-size:24px;font-weight:700">任务如何分配到技能</text>
@@ -14,9 +14,9 @@
 <text x="538" y="26" class="small">主技能</text>
 <text x="913" y="26" class="small" text-anchor="end">任务数</text>
 <text x="1025" y="26" class="small" text-anchor="end">类内占比</text>
-<text x="20" y="158.0" font-weight="700">缺陷与交付</text>
-<text x="20" y="181.0" class="rootCount small">100 项</text>
-<rect class="rootBar" x="126" y="130.9245283018868" width="7" height="64.15094339622641" fill="#28455b"/>
+<text x="20" y="182.0" font-weight="700">缺陷与交付</text>
+<text x="20" y="205.0" class="rootCount small">100 项</text>
+<rect class="rootBar" x="126" y="154.9245283018868" width="7" height="64.15094339622641" fill="#28455b"/>
 <g class="scope" data-mid="61">
 <text x="233" y="59" font-weight="600">故障定位</text>
 <text x="233" y="77" class="scopeCount small">53 项</text>
@@ -25,7 +25,7 @@
 <g class="lane" data-name="find-a-bug" data-y="61">
 <title>定位故障或探索未知缺陷</title>
 <rect class="hit"  x="510" y="41" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 147.9245283018868 C174 147.9245283018868 178 61.0 219 61.0 M334 61.0 C420 61.0 428 61 514 61" fill="none" stroke="#008567" stroke-opacity=".64" stroke-width="34.0"/>
+<path d="M133 171.9245283018868 C174 171.9245283018868 178 61.0 219 61.0 M334 61.0 C420 61.0 428 61 514 61" fill="none" stroke="#008567" stroke-opacity=".64" stroke-width="34.0"/>
 <rect class="mark" x="514" y="49" width="6" height="24" rx="3" fill="#008567"/>
 <text x="538" y="66" class="mono" style="font-size:14.0px">find-a-bug</text>
 <text x="913" y="66" class="amount" text-anchor="end">53</text>
@@ -40,7 +40,7 @@
 <g class="lane" data-name="benchmark-checklist" data-y="109">
 <title>核对性能结论是否成立</title>
 <rect class="hit"  x="510" y="89" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 168.77358490566039 C174 168.77358490566039 178 130.75471698113208 219 130.75471698113208 M334 130.75471698113208 C420 130.75471698113208 428 109 514 109" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="7.69811320754717"/>
+<path d="M133 192.77358490566039 C174 192.77358490566039 178 130.75471698113208 219 130.75471698113208 M334 130.75471698113208 C420 130.75471698113208 428 109 514 109" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="7.69811320754717"/>
 <rect class="mark" x="514" y="97" width="6" height="24" rx="3" fill="#df782b"/>
 <text x="538" y="114" class="mono" style="font-size:14.0px">benchmark-checklist</text>
 <text x="913" y="114" class="amount" text-anchor="end">12</text>
@@ -49,7 +49,7 @@
 <g class="lane" data-name="metric-hillclimb" data-y="157">
 <title>通过实验改善单个指标</title>
 <rect class="hit"  x="510" y="137" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 174.8679245283019 C174 174.8679245283019 178 136.8490566037736 219 136.8490566037736 M334 136.8490566037736 C420 136.8490566037736 428 157 514 157" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="4.4905660377358485"/>
+<path d="M133 198.8679245283019 C174 198.8679245283019 178 136.8490566037736 219 136.8490566037736 M334 136.8490566037736 C420 136.8490566037736 428 157 514 157" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="4.4905660377358485"/>
 <rect class="mark" x="514" y="145" width="6" height="24" rx="3" fill="#ca4949"/>
 <text x="538" y="162" class="mono" style="font-size:14.0px">metric-hillclimb</text>
 <text x="913" y="162" class="amount" text-anchor="end">7</text>
@@ -58,13 +58,13 @@
 </g>
 <g class="scope" data-mid="229">
 <text x="233" y="227" font-weight="600">发布决策</text>
-<text x="233" y="245" class="scopeCount small">28 项</text>
-<rect class="scopeBar" x="219" y="220.0188679245283" width="5" height="17.962264150943394" fill="#7592a7"/>
-<rect class="scopeBar" x="329" y="220.0188679245283" width="5" height="17.962264150943394" fill="#7592a7"/>
+<text x="233" y="245" class="scopeCount small">20 项</text>
+<rect class="scopeBar" x="219" y="222.58490566037736" width="5" height="12.830188679245282" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="222.58490566037736" width="5" height="12.830188679245282" fill="#7592a7"/>
 <g class="lane" data-name="git-commit-message" data-y="205">
 <title>根据变更写提交信息或 PR 标题</title>
 <rect class="hit"  x="510" y="185" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 180.32075471698113 C174 180.32075471698113 178 223.22641509433964 219 223.22641509433964 M334 223.22641509433964 C420 223.22641509433964 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="6.415094339622641"/>
+<path d="M133 204.32075471698113 C174 204.32075471698113 178 225.79245283018867 219 225.79245283018867 M334 225.79245283018867 C420 225.79245283018867 428 205 514 205" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="6.415094339622641"/>
 <rect class="mark" x="514" y="193" width="6" height="24" rx="3" fill="#df782b"/>
 <text x="538" y="210" class="mono" style="font-size:14.0px">git-commit-message</text>
 <text x="913" y="210" class="amount" text-anchor="end">10</text>
@@ -73,11 +73,26 @@
 <g class="lane" data-name="before-git-push" data-y="253">
 <title>评估发布风险或仅核验证据</title>
 <rect class="hit"  x="510" y="233" width="532" height="40" rx="6" fill="#f3f6fa"/>
-<path d="M133 189.30188679245285 C174 189.30188679245285 178 232.20754716981133 219 232.20754716981133 M334 232.20754716981133 C420 232.20754716981133 428 253 514 253" fill="none" stroke="#c79a12" stroke-opacity=".64" stroke-width="11.547169811320755"/>
-<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#c79a12"/>
+<path d="M133 210.7358490566038 C174 210.7358490566038 178 232.20754716981133 219 232.20754716981133 M334 232.20754716981133 C420 232.20754716981133 428 253 514 253" fill="none" stroke="#df782b" stroke-opacity=".64" stroke-width="6.415094339622641"/>
+<rect class="mark" x="514" y="241" width="6" height="24" rx="3" fill="#df782b"/>
 <text x="538" y="258" class="mono" style="font-size:14.0px">before-git-push</text>
-<text x="913" y="258" class="amount" text-anchor="end">18</text>
-<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">18%</text>
+<text x="913" y="258" class="amount" text-anchor="end">10</text>
+<text x="1025" y="258" class="pct" font-weight="700" text-anchor="end">10%</text>
+</g>
+</g>
+<g class="scope" data-mid="301">
+<text x="233" y="299" font-weight="600">安全审计</text>
+<text x="233" y="317" class="scopeCount small">8 项</text>
+<rect class="scopeBar" x="219" y="298.4339622641509" width="5" height="5.132075471698113" fill="#7592a7"/>
+<rect class="scopeBar" x="329" y="298.4339622641509" width="5" height="5.132075471698113" fill="#7592a7"/>
+<g class="lane" data-name="security-audit" data-y="301">
+<title>复核安全设计与合规证据</title>
+<rect class="hit"  x="510" y="281" width="532" height="40" rx="6" fill="#f3f6fa"/>
+<path d="M133 216.50943396226415 C174 216.50943396226415 178 301.0 219 301.0 M334 301.0 C420 301.0 428 301 514 301" fill="none" stroke="#ca4949" stroke-opacity=".64" stroke-width="5.132075471698113"/>
+<rect class="mark" x="514" y="289" width="6" height="24" rx="3" fill="#ca4949"/>
+<text x="538" y="306" class="mono" style="font-size:14.0px">security-audit</text>
+<text x="913" y="306" class="amount" text-anchor="end">8</text>
+<text x="1025" y="306" class="pct" font-weight="700" text-anchor="end">8%</text>
 </g>
 </g>
 </g>
