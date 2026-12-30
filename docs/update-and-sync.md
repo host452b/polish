@@ -15,7 +15,6 @@ Paths are relative to the indicated GitHub repository at its original adaptation
 | `elevenlabs-text-to-speech` | `elevenlabs/skills` | `text-to-speech` |
 | `prompt-polish` | `cursor/plugins` | `pstack/skills/sharpen` |
 | `superpowers-brainstorming` | `obra/superpowers` | `skills/brainstorming` |
-| `superpowers-systematic-debugging` | `obra/superpowers` | `skills/systematic-debugging` |
 | `superpowers-test-driven-development` | `obra/superpowers` | `skills/test-driven-development` |
 | `superpowers-using-git-worktrees` | `obra/superpowers` | `skills/using-git-worktrees` |
 | `before-git-push` (`references/verification.md`) | `obra/superpowers` | `skills/verification-before-completion` |
@@ -35,11 +34,9 @@ Paths are relative to the indicated GitHub repository at its original adaptation
 | `designing-agent-tools-mcp` (supplement) | `cursor/plugins` | `cli-for-agent/skills/cli-for-agents`, `pstack/skills/create-verification-skill` |
 | `mattpocock-codebase-design` (supplement) | `cursor/plugins` | `pstack/skills/architect`, `pstack/skills/principle-*` |
 | `superpowers-brainstorming` (supplement) | `cursor/plugins` | `pstack/skills/principle-subtract-before-you-add`, `pstack/skills/principle-foundational-thinking` |
-| `superpowers-systematic-debugging` (supplement) | `cursor/plugins` | `pstack/skills/principle-fix-root-causes` |
 | `before-git-push` (`references/verification.md`) (supplement) | `cursor/plugins` | `pstack/skills/principle-prove-it-works` |
 | `i-have-adhd-actionable-output` (supplement) | `cursor/plugins` | `pstack/skills/bro` |
 | `mattpocock-codebase-design` | `mattpocock/skills` | `skills/engineering/codebase-design` |
-| `mattpocock-writing-for-agents` | `mattpocock/skills` | `skills/productivity/writing-for-agents` |
 | `find-a-bug` (supplement) | `mattpocock/skills` | `skills/engineering/diagnosing-bugs` |
 | `superpowers-test-driven-development` (supplement) | `mattpocock/skills` | `skills/engineering/tdd` |
 | `google-stitch-frontend-taste-design` (supplement) | `nextlevelbuilder/ui-ux-pro-max-skill` | `src/ui-ux-pro-max/templates/base/quick-reference.md` |
@@ -74,7 +71,7 @@ Summarize the base and tip, relevant upstream commit links, what changed for use
 | Selective port | Only specific commits or hunks fit. Name each selected change, prerequisites, and the changes to leave upstream. |
 | Skip | The history shows no relevant change, equivalent local behavior, a reverted change, or an incompatibility. Give the specific reason. |
 
-Check Superpowers' prefixed names, explicit routing boundaries, standalone handoffs, and the 30-second regression-commit follow-up on `superpowers-systematic-debugging`; Matt Pocock skills' prefixed names and explicit routing boundaries; Stitch's independence from hosted services; and the ADHD skill's task-scoped presentation rules. Use the actual local diff to support the recommendation.
+Check Superpowers' prefixed names, explicit routing boundaries, standalone handoffs, and the 30-second regression-commit follow-up on `find-a-bug`; Matt Pocock skills' prefixed names and explicit routing boundaries; Stitch's independence from hosted services; and the ADHD skill's task-scoped presentation rules. Use the actual local diff to support the recommendation.
 
 ## Apply and record
 

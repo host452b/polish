@@ -21,16 +21,6 @@ EXPECTED = {
         "scripts/start-server.sh",
         "scripts/stop-server.sh",
     },
-    "superpowers-systematic-debugging": {
-        "SKILL.md",
-        "agents/openai.yaml",
-        "condition-based-waiting-example.ts",
-        "condition-based-waiting.md",
-        "defense-in-depth.md",
-        "find-polluter.sh",
-        "prompt-regression-commit.sh",
-        "root-cause-tracing.md",
-    },
     "superpowers-verification-before-completion": {"SKILL.md", "agents/openai.yaml"},
     "superpowers-test-driven-development": {
         "SKILL.md",

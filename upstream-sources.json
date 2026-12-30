@@ -18,13 +18,6 @@
           "notes": "Prefixed skill name and normalized agents/openai.yaml display_name to lowercase kebab-case."
         },
         {
-          "skill": "mattpocock-writing-for-agents",
-          "local_path": "skills/mattpocock-writing-for-agents",
-          "upstream_path": "skills/productivity/writing-for-agents",
-          "mode": "adapted",
-          "notes": "Prefixed skill name, normalized display_name, updated SKILL-MECHANICS.md self-link label, and separated authoring from behavioral testing in auditing-agent-skills."
-        },
-        {
           "skill": "find-a-bug",
           "local_path": "skills/find-a-bug/references/feedback-loops.md",
           "upstream_path": "skills/engineering/diagnosing-bugs/SKILL.md",
@@ -91,13 +84,6 @@
           "mode": "adapted"
         },
         {
-          "skill": "superpowers-systematic-debugging",
-          "local_path": "skills/superpowers-systematic-debugging",
-          "upstream_path": "skills/systematic-debugging",
-          "mode": "adapted",
-          "notes": "Scoped to symptom/log/issue-driven debugging (vs find-a-bug) and added 30s non-blocking regression-commit lookup."
-        },
-        {
           "skill": "before-git-push",
           "local_path": "skills/before-git-push/references/verification.md",
           "upstream_path": "skills/verification-before-completion",
@@ -108,7 +94,7 @@
           "local_path": "skills/auditing-agent-skills/references/pressure-testing",
           "upstream_path": "skills/writing-skills",
           "mode": "adapted",
-          "notes": "Scoped to subagent pressure-testing and TDD hardening of SKILL.md (vs mattpocock-writing-for-agents)."
+          "notes": "Scoped to subagent pressure-testing and TDD hardening of SKILL.md."
         }
       ]
     },
@@ -247,13 +233,6 @@
           "upstream_path": "pstack/skills/principle-subtract-before-you-add",
           "mode": "cherry-pick",
           "notes": "Added subtract-before-you-add sequencing and foundational data-shape/concurrency-isolation checks."
-        },
-        {
-          "skill": "superpowers-systematic-debugging",
-          "local_path": "skills/superpowers-systematic-debugging/SKILL.md",
-          "upstream_path": "pstack/skills/principle-fix-root-causes",
-          "mode": "cherry-pick",
-          "notes": "Added state-legitimacy test, fix-the-pattern scan, cheap always-on signal prompt, and boundary-discipline scope note in defense-in-depth.md."
         },
         {
           "skill": "before-git-push",

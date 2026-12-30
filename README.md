@@ -101,9 +101,9 @@ Each example category has 100 hypothetical tasks. Each task has one primary skil
 
 示例中每类假设有 100 项任务，每项只计一个主技能。**类内分配概率 = 技能任务数 ÷ 本类总任务数**。红到绿按 10%、15%、20%、30% 分档，灰色表示零任务或无数据。示例无法推断真实调用率或技能质量。
 
-Codex clients that honor `allow_implicit_invocation` can match 38 skills automatically. Call the 4 entries marked “Manual” by name.
+Codex clients that honor `allow_implicit_invocation` can match 36 skills automatically. Call the 4 entries marked “Manual” by name.
 
-支持该策略的 Codex 客户端可自动匹配 38 项，另 4 项需点名。其他客户端可能列出全部 46 个名称。下面按任务选入口。
+支持该策略的 Codex 客户端可自动匹配 36 项，另 4 项需点名。其他客户端可能列出全部 44 个名称。下面按任务选入口。
 
 <!-- skill-index:start -->
 
@@ -111,8 +111,7 @@ Codex clients that honor `allow_implicit_invocation` can match 38 skills automat
 
 | Scope 作用域 | Skill | 解决什么问题 · Task | 什么时候用 |
 | --- | --- | --- | --- |
-| 故障定位 | [`superpowers-systematic-debugging`](skills/superpowers-systematic-debugging/SKILL.md) | 定位已知故障的根因<br>Flaky test or known failure | 已有报错、失败测试或复现步骤 |
-| 故障定位 | [`find-a-bug`](skills/find-a-bug/SKILL.md) | 查找尚未暴露的缺陷<br>Explore unknown defects | 从模块边界或全仓七类契约出发 |
+| 故障定位 | [`find-a-bug`](skills/find-a-bug/SKILL.md) | 定位故障或探索未知缺陷<br>Trace failures or explore defects | 已有报错、复现步骤或需要排查模块契约 |
 | 性能验证 | [`benchmark-checklist`](skills/benchmark-checklist/SKILL.md) | 核对性能结论是否成立<br>Check benchmark claims | 已有耗时、吞吐量或加速比，需要核查测量方法 |
 | 性能验证 | [`metric-hillclimb`](skills/metric-hillclimb/SKILL.md) | 通过实验改善单个指标<br>Optimize one metric | 已定义优化目标、测量方式和预算 |
 | 发布决策 | [`git-commit-message`](skills/git-commit-message/SKILL.md) | 根据变更写提交信息或 PR 标题<br>Draft a commit or PR title | 已选定 diff，需要按 GitHub 或 GitLab 规范起草 |
@@ -140,7 +139,6 @@ Codex clients that honor `allow_implicit_invocation` can match 38 skills automat
 | 语言处理 | [`unslop-writing`](skills/unslop-writing/SKILL.md) | 精简给人阅读的文字<br>Edit prose and documentation | README、PR 正文或文章有套话和重复表述 |
 | 会话进度 | [`i-have-adhd-actionable-output`](skills/i-have-adhd-actionable-output/SKILL.md) | 简明回答或同步当前会话<br>Simplify a reply or recap this chat | 要求说人话、只读进度摘要或汇总待决事项 |
 | 会话进度 | [`takeover-agent-sessions`](skills/takeover-agent-sessions/SKILL.md) | 接手续做其他会话<br>Resume another session | 任务来自另一窗口、工具或重启前的记录 |
-| 文档编排 | [`mattpocock-writing-for-agents`](skills/mattpocock-writing-for-agents/SKILL.md) | 组织智能体指令<br>Structure agent instructions | 起草或重排 AGENTS.md、CLAUDE.md 或 SKILL.md |
 
 ### Agent engineering · 智能体工程
 

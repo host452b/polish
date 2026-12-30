@@ -102,7 +102,7 @@ Initially selectively adapted from Lauren Tan's [pstack](https://github.com/curs
 - `metric-hillclimb` adapts iterative frozen-harness metric optimization, `decision.tsv` logging, plateau pivots, and simplicity tie-breakers from `pstack/skills/poteto-mode/playbooks/hillclimb.md` and `pstack/skills/principle-laziness-protocol`.
 - `parallel-swarm` adapts partition/race framing, provenance-checked aggregation, and write-isolated fan-out from `pstack/skills/swarm` in a host-portable form.
 - `codebase-onboarding` combines runtime walkthroughs (`pstack/skills/how`) and record-first git/PR archaeology (`pstack/skills/why`).
-- Selective principle & workflow supplements integrated into existing local skills: `pstack/skills/arena` -> `model-council/references/arena-grafting.md` (Track D); `pstack/skills/architect`, `principle-foundational-thinking`, `principle-boundary-discipline`, `principle-laziness-protocol`, and `principle-subtract-before-you-add` -> `mattpocock-codebase-design` and `superpowers-brainstorming`; `principle-fix-root-causes` -> `superpowers-systematic-debugging`; `principle-prove-it-works` -> `before-git-push/references/verification.md`; `pstack/skills/bro` -> `i-have-adhd-actionable-output`.
+- Selective principle & workflow supplements integrated into existing local skills: `pstack/skills/arena` -> `model-council/references/arena-grafting.md` (Track D); `pstack/skills/architect`, `principle-foundational-thinking`, `principle-boundary-discipline`, `principle-laziness-protocol`, and `principle-subtract-before-you-add` -> `mattpocock-codebase-design` and `superpowers-brainstorming`; `principle-prove-it-works` -> `before-git-push/references/verification.md`; `pstack/skills/bro` -> `i-have-adhd-actionable-output`.
 
 MIT License
 
@@ -162,7 +162,6 @@ The following skills and selective supplements are adapted from
 `d65391149dbb5fe76478e76fa8d5122b2aa5a70e`:
 
 - `mattpocock-codebase-design` (`skills/engineering/codebase-design`)
-- `mattpocock-writing-for-agents` (`skills/productivity/writing-for-agents`)
 
 Selective cherry-picked supplements from the same commit:
 

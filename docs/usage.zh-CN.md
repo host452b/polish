@@ -10,7 +10,7 @@
 
 ### `find-a-bug`
 
-偏向探索性测试：用于从读取 repo、模块边界与契约出发按工程管理学方法主动排查缺陷，或调查前提尚未核实的疑难故障（已有明确报错日志、堆栈或 Issue 现象时优先使用 `superpowers-systematic-debugging`）。改写自用户提供的 **Uncertainty-First Planning Protocol**：区分 `VERIFIED`、`USER-STATED`、`INFERRED` 和 `UNKNOWN`，保留竞争解释，优先验证最可能改变下一步动作的 1–3 个未知数。
+使用 `find-a-bug` 定位已知故障或从模块边界和契约出发排查未知缺陷。改写自用户提供的 **Uncertainty-First Planning Protocol**：区分 `VERIFIED`、`USER-STATED`、`INFERRED` 和 `UNKNOWN`，保留竞争解释，优先验证最可能改变下一步动作的 1–3 个未知数。
 
 根据项目实际文件、契约、工具和运行状态选择调查方法。每轮报告 `GO`、`TEST FIRST`、`ASK USER`、`LIMITED EXPERIMENT` 或 `STOP` 门槛，以及证据边界和下一检查点。在 Git 仓库内确认 bug 根因后，会通过 `scripts/prompt-regression-commit.sh` 提示是否继续定位引入该问题的 **regression commit**（交互终端默认倒数 30 秒，超时或全自动/非交互模式下默认不阻塞自动寻找）。已要求修复且证据充分时继续修复；本轮没有发现已确认 bug 也是有效结论。
 
@@ -74,16 +74,15 @@ Claude Code 中使用 `/polish:git-commit-message`；支持 skill 名称调用�
 
 ### Prefixed Superpowers 工作流
 
-已知故障由 `superpowers-systematic-debugging` 排查，工作区隔离、设计讨论和 TDD 按需调用。验证与技能测试见[迁移表](../README.md#migration)。
+工作区隔离、设计讨论和 TDD 按需调用。验证与技能测试见[迁移表](../README.md#migration)。
 
 这些 skills 适配自 [`obra/superpowers`](https://github.com/obra/superpowers)。固定的上游版本和 MIT license 见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
 
-### Prefixed Matt Pocock 工程与 Agent 写作 Skills
+### Matt Pocock 模块设计
 
-精选两个 `mattpocock-*` skills 适配自 [`mattpocock/skills`](https://github.com/mattpocock/skills)，以独立、带前缀的形式运行：
+本技能改编自[`mattpocock/skills`](https://github.com/mattpocock/skills)。
 
-1. `mattpocock-codebase-design` 统一深模块设计词汇（`module`、`interface`、`depth`、`seam`、`adapter`）、写前 `/architect` 与边界纪律，附 `DEEPENING.md` 与 `DESIGN-IT-TWICE.md`。
-2. `mattpocock-writing-for-agents` 总结给 agent 消费文档（`SKILL.md`、`AGENTS.md`、`CLAUDE.md`）的指针、信息层级、完成条件、引导词与精简原则。
+`mattpocock-codebase-design` 统一深模块设计词汇（`module`、`interface`、`depth`、`seam`、`adapter`）、写前 `/architect` 与边界纪律，附 `DEEPENING.md` 与 `DESIGN-IT-TWICE.md`。
 
 此外，在不引入重复触发的前提下，向现有 skills 隔离式补充了三组精选参考：
 

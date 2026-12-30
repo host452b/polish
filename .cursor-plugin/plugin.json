@@ -1,7 +1,7 @@
 {
   "name": "polish",
   "displayName": "Polish",
-  "description": "Personal collection of curated, self-made, and adapted agent skills, including model-council (Fusion-enhanced multi-model deliberation and niche knowledge relay), an 8-skill AI Agent & Harness engineering suite, longitudinal time-series chronicle and Sankey synthesis, cross-agent session takeover, probabilistic risk threshold inversion, uncertainty-first defect investigation, project-wide contract exploration, portable frontend design quality, prefixed Superpowers workflows, prefixed Matt Pocock engineering skills, and consistent-term-translation-polish-guard. Includes narrated English lessons with HeyGen HyperFrames and ElevenLabs. Optional inference.sh video generation is also available.",
+  "description": "Personal collection of curated, self-made, and adapted agent skills, including model-council (Fusion-enhanced multi-model deliberation and niche knowledge relay), an 8-skill AI Agent & Harness engineering suite, longitudinal time-series chronicle and Sankey synthesis, cross-agent session takeover, probabilistic risk threshold inversion, uncertainty-first defect investigation, project-wide contract exploration, portable frontend design quality, prefixed Superpowers workflows, mattpocock-codebase-design, and consistent-term-translation-polish-guard. Includes narrated English lessons with HeyGen HyperFrames and ElevenLabs. Optional inference.sh video generation is also available.",
   "version": "0.9.0",
   "author": {
     "name": "host452b"
@@ -18,7 +18,6 @@
     "git-commit-message",
     "conventional-commits",
     "brainstorming",
-    "systematic-debugging",
     "bug-investigation",
     "contract-consistency",
     "uncertainty-first",
@@ -34,7 +33,6 @@
     "translation",
     "terminology-consistency",
     "codebase-design",
-    "writing-for-agents",
     "decision-analysis",
     "risk-inversion",
     "session-handoff",
