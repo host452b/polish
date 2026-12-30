@@ -256,7 +256,9 @@ Claude Code 中使用 `/polish:yc-rejection-simulator`。也可用它审视产�
 npx skills add host452b/polish --skill heygen-hyperframes --skill heygen-hyperframes-cli --skill heygen-media-use --skill elevenlabs-text-to-speech --skill english-course-director
 ```
 
-只有用户明确要求云端生成并授权上传和费用时，才添加可选生成器。
+直接说「帮我生成一段 5 秒的 AI 视频，海浪轻轻拍打沙滩」或「用这张图生成视频」即可，无需指定服务商。
+「生成 ai-video-generation，做一段海浪视频」也属于生成请求。只问原理、写提示词或在本地导出已有素材时，跳过生成流程。
+执行前需核实服务商、上传素材和费用授权。
 
 ```bash
 npx skills add host452b/polish --skill beltsh-ai-video-generation

@@ -176,7 +176,7 @@ A match does not authorize uploads, paid jobs, or publication.
 | 场景与渲染 | [`heygen-hyperframes`](skills/heygen-hyperframes/SKILL.md) | 编排 HTML 场景和时间轴<br>Compose HTML scenes | 要创建或修改画面结构与动画节奏 |
 | 场景与渲染 | [`heygen-hyperframes-cli`](skills/heygen-hyperframes-cli/SKILL.md) | 检查、预览和渲染项目<br>Render or diagnose video | 已有 HyperFrames 工程，需要本地执行或排错 |
 | 音轨与素材 | [`heygen-media-use`](skills/heygen-media-use/SKILL.md) | 混合已有音轨和素材<br>Mix existing tracks | 需要音量闪避、背景音乐或素材定位 |
-| 音轨与素材 | [`beltsh-ai-video-generation`](skills/beltsh-ai-video-generation/SKILL.md) | 按授权生成云端视频片段<br>Generate authorized cloud clips | 需要云端生成或编辑视频，执行前核实上传和费用授权 |
+| 音轨与素材 | [`beltsh-ai-video-generation`](skills/beltsh-ai-video-generation/SKILL.md) | 生成 AI 视频片段<br>Generate AI video from text or images | 文生视频、图生视频或用 belt 编辑视频，执行前核实上传和费用授权 |
 
 <!-- skill-index:end -->
 

@@ -271,7 +271,9 @@ Install the five core skills together when using individual skill installation:
 npx skills add host452b/polish --skill heygen-hyperframes --skill heygen-hyperframes-cli --skill heygen-media-use --skill elevenlabs-text-to-speech --skill english-course-director
 ```
 
-Add the optional generator only for an explicit request with authorized uploads and costs.
+Try “Generate a five-second AI video of waves on a beach” or “Turn this photo into an AI video.”
+You can omit the provider name. Requests for prompts or local exports skip this workflow.
+Before uploading files or starting a paid job, the agent checks your authorization for the provider, files, and cost.
 
 ```bash
 npx skills add host452b/polish --skill beltsh-ai-video-generation
