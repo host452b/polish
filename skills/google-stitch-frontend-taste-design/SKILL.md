@@ -23,7 +23,10 @@ Create a coherent visual point of view before polishing components. Be opinionat
 | --- | --- |
 | Brand context is missing | Offer one recommended direction and label it provisional |
 | Existing design language is coherent | Extend it instead of imposing a fashionable replacement |
-| Interface feels generic | Change composition and hierarchy before adding decoration |
+| Interface feels generic | Sketch the same task for another audience. Which distinctive choices survive a name swap? Keep familiar controls. Redesign the interchangeable focal point around real content. |
+| Visual clutter hides the main action | Try one pass with no new graphics. Adjust spacing, scale and placement. Compare the result at the original size. |
+| Confirmation spans screens | Hide the previous screen. Can the user still identify the target and consequence without relying on memory? |
+| An effect repeats on every save | Repeat the action. Consider the hundredth use. Preserve feedback but remove delays that accumulate. |
 | Dense operational UI | Prioritize scanability, alignment, and restrained motion |
 | Marketing or editorial UI | Allow more expressive type, imagery, and asymmetry |
 

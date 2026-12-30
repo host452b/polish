@@ -106,6 +106,10 @@ Confirm:
 
 **Test errors?** Fix error, re-run until it fails correctly.
 
+If the test simulates an obstacle, remove only that obstacle for a control run.
+Keep the account, data and build fixed. Check that the target works under normal conditions.
+If the control also fails, investigate the setup before attributing the failure to the obstacle.
+
 ### GREEN - Minimal Code
 
 Write simplest code to pass the test.
@@ -160,6 +164,10 @@ Confirm:
 **Test fails?** Fix code, not test.
 
 **Other tests fail?** Fix now.
+
+For a regression with several possible causes, keep the test fixed in an isolated copy.
+Remove only your fix. Check that the original failure returns for the same reason.
+Restore the fix in that copy. Run the test again. Report any step you cannot isolate safely.
 
 ### REFACTOR - Clean Up
 

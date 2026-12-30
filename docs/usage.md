@@ -68,6 +68,21 @@ Use the [domain examples](../skills/polish-anything/references/checks.md) alongs
 Skip this workflow for rough drafts, mechanical edits, and reviews that prohibit changes.
 A request for a final version does not authorize publication.
 
+### `evaluating-deliverables`
+
+“Compare these two reports against the brief. Which checks could miss a wrong number? Leave the drafts intact.”
+
+The [review](../skills/evaluating-deliverables/SKILL.md) defaults to read-only work.
+A check for seven category totals can accept both drafts even when one counts shared entries twice.
+Test the same criterion on a valid example and a faulty one.
+
+For standalone files, the [pair helper](../skills/evaluating-deliverables/scripts/blind_pair.py) assigns random labels.
+Give the reviewer only the brief, evidence and review copies. Keep the key private until the verdict.
+File contents and metadata can still reveal identity. Report any limits on anonymity.
+Either draft can win. A tie, two failures and insufficient evidence are distinct outcomes.
+
+Use `polish-anything` to produce a finished revision. Use `before-git-push` for a release decision.
+
 ### `before-git-push`
 
 Run it right before `git push`, opening a PR, or shipping. Acting as a senior release engineer / SRE, it judges **only from the real diff** and walks a fixed checklist: the most fragile line, unverified assumptions and blind spots, old-user data-compatibility risk (cache, DB schema/migration, persisted format, API contract), the failure path most likely to break prod, and whether rollback + feature toggle are ready.
@@ -189,6 +204,20 @@ Example: `Use $takeover-agent-sessions to run a cross-agent session radar for un
 See [the skill](../skills/takeover-agent-sessions/SKILL.md) and [storage paths & parsing pitfalls](../skills/takeover-agent-sessions/references/storage-and-pitfalls.md).
 
 ## Agent engineering
+
+### `distilling-prompt-techniques`
+
+“Read these skills and their reviewer templates. Rank the most useful instructions and show where each one fails.”
+
+The [skill](../skills/distilling-prompt-techniques/SKILL.md) separates source excerpts from rewrites and interpretation.
+Ask what decision would change without the instruction. Try it in another domain.
+Group equivalent techniques and explain when conflicting advice applies.
+
+The [local scanner](../skills/distilling-prompt-techniques/scripts/scan.py) lists text files, finds phrases and checks excerpts against line numbers.
+It does not run sample code. Distinguish search hits, files read and skills with evidence.
+Matching text proves location. A claim about better behavior needs a controlled comparison.
+
+Use `auditing-agent-skills` for structural checks or trigger conflicts. Use `prompt-polish` to rewrite one request.
 
 ### AI Agent & Harness Engineering Suite (8 skills)
 

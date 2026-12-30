@@ -26,6 +26,10 @@ Subagent (general-purpose):
 
     ## Calibration
 
+    Assume you cannot ask the author for context.
+    For each ambiguity, name the implementation decision that depends on the answer.
+    Skip choices the spec deliberately leaves to the implementer.
+
     **Only flag issues that would cause real problems during implementation planning.**
     A missing section, a contradiction, or a requirement so ambiguous it could be
     interpreted two different ways — those are issues. Minor wording improvements,

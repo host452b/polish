@@ -53,6 +53,8 @@ After a draft verdict, actively list **3 pieces of evidence that could overturn 
 
 - First give the step 1–6 conclusions (每条 1–3 句，标出对应 file / line), stating the **core safety fact(s)** and their reached **proof level (`L1–L5` or `unproven`)**.
 - List **Cleared（已核查排除）** separately: plausible risks you checked and ruled out, with one-line evidence.
+- For each material concern you excluded from scope, explain the boundary and what would reopen the question.
+  Keep these concerns separate from cleared risks. If one could change the verdict, include it in step 6.
 - Then the 3 self-contrast evidence items with confidence scores.
 - Finally the overall verdict — put `PUSH` or `HOLD` between markers, e.g. `▶︎▶︎HOLD▶︎▶︎` or `▶︎▶︎PUSH▶︎▶︎`; otherwise the output is invalid.
 - **On HOLD**, name in one line the first thing to fix or prove before release (including the cheapest repro script/command).

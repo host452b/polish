@@ -9,6 +9,7 @@ Write down the proposed claim, including the operation, workload, metric and uni
 
 | Question | Evidence to inspect |
 | --- | --- |
+| Which attempts leave no record? | Compare issued request IDs with completed records over the same interval. Check retries and timeouts before logging starts. Without a reliable denominator, report observed counts and withhold the success rate. |
 | What work finished inside the timer? | Check the completion boundary for async, lazy or batched work. Count successful, correct outputs against expected work. Record failures, skipped inputs, retries and timeouts on each side. |
 | Are the runs comparable? | Match workload, hardware, build mode, warmup and concurrency. Record the intended differences. When comparing implementations, check that each uses its supported production configuration. |
 | How variable is the result? | Alternate repeated baseline and candidate runs under similar load. Report the sample count per side, statistic and spread. A single run can support a labeled ballpark after checking completion and errors. |
