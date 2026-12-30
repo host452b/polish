@@ -464,9 +464,12 @@ def _audit_skill_with_edges(
                 if isinstance(iface, dict):
                     dn = str(iface.get("display_name", "")).strip()
                     dp = str(iface.get("default_prompt", "")).strip()
-                    if dn and dn != skill_name:
+                    metadata = fm.get("metadata")
+                    title = metadata.get("display_name") if isinstance(metadata, dict) else None
+                    expected = title or skill_name
+                    if (dn or title) and dn != expected:
                         findings.append(
-                            Finding("WARN", "S016_OPENAI_DISPLAY_NAME", skill_name, str(openai_yaml), f"display_name '{dn}' != '{skill_name}'")
+                            Finding("WARN", "S016_OPENAI_DISPLAY_NAME", skill_name, str(openai_yaml), f"display_name '{dn}' != '{expected}'")
                         )
                     if dp and f"${skill_name}" not in dp:
                         findings.append(Finding("WARN", "S013_OPENAI_YAML_PROMPT", skill_name, str(openai_yaml), f"default_prompt does not mention '${skill_name}'"))

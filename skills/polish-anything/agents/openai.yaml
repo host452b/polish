@@ -1,0 +1,6 @@
+interface:
+  display_name: "Polish Anything — 把任何作品打磨到 99% 完美度"
+  short_description: "Refine and test the deliverable under real conditions"
+  default_prompt: "Use $polish-anything to prepare this deck for the board meeting. Check every exported slide."
+policy:
+  allow_implicit_invocation: true

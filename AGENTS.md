@@ -24,7 +24,8 @@ Do not put canonical skill instructions in a root-level `SKILL.md`. Root docs ar
 
 - Keep `prompt-polish` as the skill name and `skills/prompt-polish/` as its path unless the user explicitly asks to rename the skill itself.
 - Use `polish` for the repo/plugin/package name and install commands.
-- Keep every skill directory name, `SKILL.md` frontmatter `name`, invocation identifier, and `agents/openai.yaml` `interface.display_name` identical in lowercase kebab-case. Use that same name in README skill lists; invocation syntax may add `$` or the `/polish:` namespace.
+- Use the same lowercase kebab-case name for the directory, `SKILL.md` name, invocation identifier, and README entry. Invocations may add `$` or the `/polish:` namespace.
+- Use that name for `interface.display_name` in `agents/openai.yaml`. Only `polish-anything` uses a bilingual title. Its display name must match `metadata.display_name` in `SKILL.md`.
 - Keep README wording collection-oriented: this repo is a growing personal skill collection, not a single-purpose prompt-polish repo.
 - When adding a new skill, add it under `skills/<new-skill-name>/SKILL.md` and update README plus plugin metadata only as needed.
 - Enable automatic matching for every active skill. Only existing legacy aliases may disable `allow_implicit_invocation`.

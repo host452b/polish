@@ -43,6 +43,24 @@ For machine-readable results, see the [JSON example and format checker](../skill
 Use `before-git-push` for release decisions and `hardening-agent-harness` for agent runtime failures.
 This review neither probes systems nor certifies compliance.
 
+### `polish-anything`
+
+“Prepare this deck for tomorrow’s board meeting. Export the PDF, inspect each page, and fix any defects.”
+
+The [skill](../skills/polish-anything/SKILL.md) keeps the best verified version. It tests each change under the same conditions.
+If a change causes a regression, it restores the previous version without overwriting your work.
+
+When possible, the primary agent starts one fresh subagent with the same model for a read-only review.
+Otherwise, it uses a different method for a self-review and reports that limitation.
+It verifies findings before it makes changes. It skips edits that offer no meaningful improvement.
+
+The agent opens or runs the final deliverable. After a change, it repeats the affected tests.
+If it cannot resolve a material defect or verify a requirement, it reports the blocker.
+
+Use the [domain examples](../skills/polish-anything/references/checks.md) alongside the relevant specialist skill.
+Skip this workflow for rough drafts, mechanical edits, and reviews that prohibit changes.
+A request for a final version does not authorize publication.
+
 ### `before-git-push`
 
 Run it right before `git push`, opening a PR, or shipping. Acting as a senior release engineer / SRE, it judges **only from the real diff** and walks a fixed checklist: the most fragile line, unverified assumptions and blind spots, old-user data-compatibility risk (cache, DB schema/migration, persisted format, API contract), the failure path most likely to break prod, and whether rollback + feature toggle are ready.

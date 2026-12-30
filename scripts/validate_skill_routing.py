@@ -64,7 +64,11 @@ def main():
         text = skill.read_text(encoding="utf-8")
         meta = yaml.safe_load(text.split("---", 2)[1])
         agent = yaml.safe_load((directory / "agents/openai.yaml").read_text(encoding="utf-8"))
-        check(meta["name"] == name == agent["interface"]["display_name"], f"{name}: inconsistent name")
+        check(meta["name"] == name, f"{name}: inconsistent identifier")
+        display = "Polish Anything — 把任何作品打磨到 99% 完美度" if name == "polish-anything" else name
+        check(agent["interface"]["display_name"] == display, f"{name}: inconsistent display name")
+        if name == "polish-anything":
+            check(meta["metadata"]["display_name"] == display, f"{name}: inconsistent title")
         desc = meta["description"].strip()
         check(desc.startswith("Use when ") and len(desc) <= 250, f"{name}: trigger description")
         lengths[name] = len(desc)
