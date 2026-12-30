@@ -43,8 +43,8 @@ class HelperTests(unittest.TestCase):
 
     def test_inventory_and_search(self):
         result = json.loads(self.invoke(SCAN, self.corpus, "--find", "CHECK", "--limit", 1))
-        self.assertEqual(result["skills"], ["a", "b"])
-        self.assertEqual(result["files"]["a/nested/SKILL.md"], "a")
+        self.assertEqual(result["skills"], ["a", "a/nested", "b"])
+        self.assertEqual(result["files"]["a/nested/SKILL.md"], "a/nested")
         self.assertEqual(result["match_count"], 2)
         self.assertEqual(len(result["matches"]), 1)
         self.assertEqual(result["matches"][0]["path"], "a/reviewer.md")
@@ -53,10 +53,42 @@ class HelperTests(unittest.TestCase):
         first = dict(skill="a", path="a/reviewer.md", line=2, quote="good case.\nThen check")
         second = dict(skill="b", path="b/SKILL.md", line=1, quote="original")
         self.verify([first, first], "--all-skills", ok=False)
-        result = json.loads(self.verify([first, second], "--all-skills"))
-        self.assertEqual(result, dict(covered=2, verified=2, missing=[]))
+        nested = dict(path="a/nested/SKILL.md", line=1, quote="original")
+        self.verify([first, second], "--all-skills", ok=False)
+        result = json.loads(self.verify([first, second, nested], "--all-skills"))
+        self.assertEqual(result, dict(covered=3, verified=3, missing=[]))
         for change in [dict(line=1), dict(quote="good case.\nThen skip"), dict(skill="b")]:
             self.verify([{**first, **change}], ok=False)
+
+    def test_nested_skill_cannot_cover_parent(self):
+        entry = dict(path="a/nested/SKILL.md", line=1, quote="original")
+        other = dict(path="b/SKILL.md", line=1, quote="original")
+        self.verify([entry, other], "--all-skills", ok=False)
+        self.verify([{**entry, "skill": "a"}], ok=False)
+
+    def test_explicit_targets_include_templates(self):
+        targets = self.root / "targets.json"
+        targets.write_text(json.dumps(["a", "a/reviewer.md"]))
+        skill = dict(path="a/SKILL.md", line=1, quote="original")
+        template = dict(path="a/reviewer.md", line=2, quote="good case")
+        self.verify([skill, skill], "--targets", targets, ok=False)
+        result = json.loads(self.verify([skill, template], "--targets", targets))
+        self.assertEqual(result["targets_verified"], 2)
+        self.assertEqual(result["missing"], ["a/nested", "b"])
+        targets.write_text(json.dumps(["a/SKILL.md", "a/reviewer.md"]))
+        self.verify([template], "--targets", targets, ok=False)
+        self.verify([skill, template], "--targets", targets)
+        for invalid in [[], ["unknown"], ["a", "a"], ["a", 2]]:
+            targets.write_text(json.dumps(invalid))
+            self.verify([skill], "--targets", targets, ok=False)
+
+    def test_long_template_line_and_skipped_directory(self):
+        (self.corpus / "b/template.jinja2").write_text("答" * 501 + "Check this.")
+        (self.corpus / "b/shared").symlink_to(self.corpus / "a")
+        result = json.loads(self.invoke(SCAN, self.corpus, "--find", "check this"))
+        self.assertIn("b/shared", result["skipped"])
+        self.assertIn("Check this", result["matches"][0]["text"])
+        self.assertLessEqual(len(result["matches"][0]["text"]), 400)
 
     def test_reject_foreign_paths(self):
         outside = self.root / "private.md"

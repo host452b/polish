@@ -77,9 +77,12 @@ A check for seven category totals can accept both drafts even when one counts sh
 Test the same criterion on a valid example and a faulty one.
 
 For standalone files, the [pair helper](../skills/evaluating-deliverables/scripts/blind_pair.py) assigns random labels.
-Give the reviewer only the brief, evidence and review copies. Keep the key private until the verdict.
-File contents and metadata can still reveal identity. Report any limits on anonymity.
+Give the reviewer only the brief, criteria, evidence and review copies.
+A reviewer on the same filesystem may still read the key. File contents and metadata can also reveal identity.
+Report an open comparison if you cannot isolate the key or hide the order.
 Either draft can win. A tie, two failures and insufficient evidence are distinct outcomes.
+For a limited correction, preserve the winner and edit a copy within the agreed scope.
+Use new random labels and a fresh reviewer for another blind comparison. Keep the qualifying baseline on a tie.
 
 Use `polish-anything` to produce a finished revision. Use `before-git-push` for a release decision.
 
@@ -216,6 +219,10 @@ Group equivalent techniques and explain when conflicting advice applies.
 The [local scanner](../skills/distilling-prompt-techniques/scripts/scan.py) lists text files, finds phrases and checks excerpts against line numbers.
 It does not run sample code. Distinguish search hits, files read and skills with evidence.
 Matching text proves location. A claim about better behavior needs a controlled comparison.
+
+For exhaustive reviews, list each requested skill and template separately. Explain omissions.
+Use `--all-skills` for all discovered skills, including nested skills. Use `--targets` for a specific list.
+For example, `["x/SKILL.md", "x/agents/grader.md"]` requires evidence from both files.
 
 Use `auditing-agent-skills` for structural checks or trigger conflicts. Use `prompt-polish` to rewrite one request.
 

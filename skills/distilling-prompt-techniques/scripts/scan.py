@@ -3,16 +3,17 @@
 import argparse
 import json
 import os
+import re
 import sys
 from itertools import islice
 from pathlib import Path
 
-TEXT = {".md", ".mdx", ".txt", ".rst", ".prompt", ".yaml", ".yml", ".jinja", ".j2"}
+TEXT = {".md", ".mdx", ".txt", ".rst", ".prompt", ".yaml", ".yml", ".jinja", ".jinja2", ".j2"}
 OMIT = {".git", ".venv", "node_modules", "__pycache__"}
 
 
 def inventory(root):
-    """Assign nested resources to the outermost skill in the requested tree."""
+    """Assign each resource to its nearest skill directory."""
     if root.is_symlink() or not root.is_dir():
         raise ValueError("Supply a local directory without a symbolic link.")
     files, skipped, skills = {}, [], set()
@@ -22,9 +23,15 @@ def inventory(root):
 
     for current, dirs, names in os.walk(root, onerror=on_error):
         folder = Path(current)
-        dirs[:] = sorted(d for d in dirs if d not in OMIT and not (folder / d).is_symlink())
+        for name in sorted(dirs):
+            path = folder / name
+            if name in OMIT or path.is_symlink():
+                skipped.append(path.relative_to(root).as_posix())
+                dirs.remove(name)
+        dirs.sort()
         parent = next((p for p in folder.parents if p in skills), None)
-        if parent is None and "SKILL.md" in names and not (folder / "SKILL.md").is_symlink():
+        entry = folder / "SKILL.md"
+        if "SKILL.md" in names and not entry.is_symlink() and entry.is_file():
             skills.add(folder)
             parent = folder
         for name in sorted(names):
@@ -43,6 +50,7 @@ def inventory(root):
 
 
 def scan(root, files, skipped, skills, terms, limit):
+    query = re.compile("|".join(map(re.escape, terms)), re.IGNORECASE) if terms else None
     matches = []
     count = 0
     for name, owner in files.items():
@@ -51,21 +59,23 @@ def scan(root, files, skipped, skills, terms, limit):
         try:
             with (root / name).open(encoding="utf-8") as stream:
                 for number, line in enumerate(stream, 1):
-                    lower = line.casefold()
-                    if not any(term in lower for term in terms):
+                    hit = query.search(line)
+                    if not hit:
                         continue
                     count += 1
                     if len(matches) < limit:
-                        matches.append(dict(skill=owner, path=name, line=number, text=line.strip()[:400]))
+                        start = max(0, hit.end() - 400, hit.start() - 120)
+                        preview = line[start:start + 400].rstrip()
+                        matches.append(dict(skill=owner, path=name, line=number, text=preview))
         except UnicodeDecodeError:
             skipped.append(name)
     return dict(skills=skills, files=files, skipped=skipped, matches=matches, match_count=count)
 
 
-def verify(root, files, skills, records, require_all):
+def verify(root, files, skills, records, require_all, targets):
     if not isinstance(records, list) or not records:
         raise ValueError("Supply a nonempty JSON array of excerpts.")
-    covered = set()
+    covered, cited = set(), set()
     for index, item in enumerate(records, 1):
         if not isinstance(item, dict):
             raise ValueError(f"Invalid record {index}.")
@@ -82,12 +92,24 @@ def verify(root, files, skills, records, require_all):
         owner = files[name]
         if "skill" in item and item["skill"] != owner:
             raise ValueError(f"Wrong skill in record {index}.")
+        cited.add(name)
         if owner is not None:
             covered.add(owner)
     missing = sorted(set(skills) - covered)
     if require_all and (missing or not skills):
         raise ValueError(f"Check skill coverage. Missing entries: {missing or 'no skill roots'}.")
-    return dict(verified=len(records), covered=len(covered), missing=missing)
+    result = dict(verified=len(records), covered=len(covered), missing=missing)
+    if targets is not None:
+        requested = json.loads(targets.read_text(encoding="utf-8"))
+        if (not isinstance(requested, list) or not requested
+                or not all(isinstance(item, str) for item in requested)
+                or len(set(requested)) != len(requested)):
+            raise ValueError("Supply a nonempty JSON array of unique target paths.")
+        absent = sorted(set(requested) - covered - cited)
+        if absent:
+            raise ValueError(f"Missing excerpts for requested paths: {absent}.")
+        result["targets_verified"] = len(requested)
+    return result
 
 
 def main():
@@ -97,17 +119,21 @@ def main():
     mode.add_argument("--find", action="append", default=[], metavar="TEXT")
     mode.add_argument("--verify", type=Path, metavar="JSON")
     parser.add_argument("--limit", type=int, default=40)
-    parser.add_argument("--all-skills", action="store_true")
+    coverage = parser.add_mutually_exclusive_group()
+    coverage.add_argument("--all-skills", action="store_true", help="Require excerpts for all skill roots, including nested ones.")
+    coverage.add_argument("--targets", type=Path, metavar="JSON", help="Require excerpts for listed skill directories or exact files.")
     args = parser.parse_args()
-    if args.limit < 1 or (args.all_skills and not args.verify):
-        parser.error("Use a positive limit. Use --all-skills only with --verify.")
+    if args.limit < 1 or any(not term.strip() for term in args.find):
+        parser.error("Use a positive limit and nonempty search terms.")
+    if (args.all_skills or args.targets) and not args.verify:
+        parser.error("Use --all-skills or --targets only with --verify.")
     try:
         files, skipped, skills = inventory(args.root)
         if args.verify:
             records = json.loads(args.verify.read_text(encoding="utf-8"))
-            result = verify(args.root, files, skills, records, args.all_skills)
+            result = verify(args.root, files, skills, records, args.all_skills, args.targets)
         else:
-            result = scan(args.root, files, skipped, skills, [s.casefold() for s in args.find], args.limit)
+            result = scan(args.root, files, skipped, skills, args.find, args.limit)
     except (ValueError, OSError) as error:
         parser.error(str(error))
     json.dump(result, sys.stdout, ensure_ascii=False)
