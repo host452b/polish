@@ -9,6 +9,18 @@ Use the final package or release build in a clean temporary directory. Follow th
 Check the output, exit status, and side effects. Try empty input, invalid input, or a retry after interruption.
 Check that existing data remains usable. If you tested only the source, report that the package remains untested.
 
+## Architecture and dependency reports
+
+Identify the target version, build configuration, and limits of the available inventory.
+Define arrow direction. For example, `Client → Core → Base` means Client depends on Core and Core depends on Base.
+Identify downstream consumers and upstream dependencies relative to the target.
+
+Check build dependencies against manifests or build targets. Trace runtime calls separately.
+Distinguish direct, transitive, optional, and test dependencies. Check platform conditions and feature flags.
+A declared dependency alone cannot prove that a specific execution path uses it.
+Trace a representative path from the entry point to its effect. Cite file locations or trace records.
+For a proposed replacement, check the affected contracts and identify callers that need another test.
+
 ## Performance
 
 Keep hardware, inputs, precision, warmup, and timing boundaries constant. Check that results agree before you repeat measurements.
@@ -19,7 +31,9 @@ Repeat the measurements on the target build under a representative load. Limit c
 
 Open the final build in the target browser. Complete the main task from the normal entry point. Refresh the page.
 Check small screens, long text, empty states, error recovery, and keyboard controls.
-Compare visual hierarchy, spacing, and feedback with the reference at the intended screen size.
+Inspect visual hierarchy, spacing, and feedback at the intended screen size. Compare matching states when a reference exists.
+Magnify text edges, alignment, and spacing. Inspect focus, loading, and recovery states in the running interface.
+Check that the original content and actions still work after visual changes.
 Screenshots show layout. Test interactions directly to check behavior.
 
 ## Presentations and PDFs

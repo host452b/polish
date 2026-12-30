@@ -50,6 +50,13 @@ This review neither probes systems nor certifies compliance.
 The [skill](../skills/polish-anything/SKILL.md) keeps the best verified version. It tests each change under the same conditions.
 If a change causes a regression, it restores the previous version without overwriting your work.
 
+For a [reference](../skills/polish-anything/references/reference-analysis.md), specify which qualities to match.
+For example, match the spacing in a screenshot while preserving your brand and interactions.
+Without a reference, the agent uses professional standards and the intended task.
+
+For a [complex report](../skills/polish-anything/references/information-design.md), the agent leads with the main relationship and its consequences.
+It traces claims to evidence and checks the actual output on each iteration.
+
 When possible, the primary agent starts one fresh subagent with the same model for a read-only review.
 Otherwise, it uses a different method for a self-review and reports that limitation.
 It verifies findings before it makes changes. It skips edits that offer no meaningful improvement.
