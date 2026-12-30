@@ -53,4 +53,4 @@ Check resolution, frame rate, duration, and audio tracks. Still frames cannot es
 Test automatic selection with natural requests and similar requests outside the scope.
 In separate fresh sessions, compare the same task with and without the skill.
 Inspect the transcript, tool calls, and actual output. Report skill discovery, model selection, and task completion separately.
-Prohibit further delegation when you test the reviewer role.
+Prohibit further delegation when you test the subagent that conducts the independent review.

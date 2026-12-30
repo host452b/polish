@@ -138,6 +138,27 @@ class AuditSkillsTests(unittest.TestCase):
             )
             self.assertEqual(MOD.audit_single_skill(sd), [])
 
+    def test_explicit_display_name_keeps_invocation_id(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            sd = Path(td) / "sample-skill"
+            (sd / "agents").mkdir(parents=True)
+            (sd / "SKILL.md").write_text(
+                "---\nname: sample-skill\ndescription: Use when testing a display name.\n"
+                'metadata:\n  display_name: "Sample — 示例"\n---\n\n# Sample\n',
+                encoding="utf-8",
+            )
+            for title, prompt, rules in [
+                ("Sample — 示例", "$sample-skill", set()),
+                ("sample-skill", "$sample-skill", {"S016_OPENAI_DISPLAY_NAME"}),
+                ("Sample — 示例", "Sample", {"S013_OPENAI_YAML_PROMPT"}),
+            ]:
+                with self.subTest(title=title, prompt=prompt):
+                    (sd / "agents/openai.yaml").write_text(
+                        f'interface:\n  display_name: "{title}"\n  default_prompt: "{prompt}"\n',
+                        encoding="utf-8",
+                    )
+                    self.assertEqual({f.rule for f in MOD.audit_single_skill(sd)}, rules)
+
     def test_validates_model_scaffolding_tags_and_openai_display_name(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             sd = Path(td) / "scaffold-skill"

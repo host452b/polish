@@ -49,8 +49,9 @@ This review neither probes systems nor certifies compliance.
 
 The [skill](../skills/polish-anything/SKILL.md) uses the audience and the intended use to define what to check.
 It tests the result, fixes the most important defects, and checks the final files again.
-When permitted, one independent reviewer inspects the candidate without the author’s notes.
-If that review cannot run, the author checks the work another way and reports the limitation.
+When the environment permits, a new subagent uses the same model to conduct an independent, read-only review.
+It assesses the draft from the perspective of a demanding professional.
+The author verifies the findings before one more round of comprehensive refinement.
 
 Use the [domain examples](../skills/polish-anything/references/checks.md) alongside the relevant specialist skill.
 Skip this workflow for rough drafts, mechanical edits, and reviews that prohibit changes.
