@@ -1,35 +1,56 @@
-# 分领域验收示例
+# Checks by domain
 
-从实际交付格式选最相关的一项。跨领域成品还要检查交接处，例如表格中的修正是否进入最终汇报图表。示例中的工具和格式随任务调整。
+Select checks that match the deliverable. If the work spans formats, check each transfer.
+For example, a correction in a workbook must reach the chart in the final presentation.
 
-## 代码与命令行
+## Code and command-line tools
 
-在干净的临时目录使用最终安装包或发布构建，按用户说明完成一次真实任务。检查输出内容、退出状态和副作用。再试空输入、非法输入或中断重试，确认旧数据仍然可用。若只跑过源码测试，明确打包路径仍未验证。
+Use the final package or release build in a clean temporary directory. Follow the user instructions to complete a real task.
+Check the output, exit status, and side effects. Try empty input, invalid input, or a retry after interruption.
+Check that existing data remains usable. If you tested only the source, report that the package remains untested.
 
-## 性能
+## Performance
 
-固定硬件、输入、精度、预热和计时范围。先核对结果一致性，再重复测量，查看波动和影响用户的尾部延迟。用性能剖析定位瓶颈，最后在目标构建和代表性负载上重测。若只有模拟环境，限定结论范围。
+Keep hardware, inputs, precision, warmup, and timing boundaries constant. Check that results agree before you repeat measurements.
+Inspect variation and tail latency under the user's workload. Use a profiler to locate the bottleneck.
+Repeat the measurements on the target build under a representative load. Limit claims to the environment you tested.
 
-## 网页与界面设计
+## Websites and user interfaces
 
-用目标浏览器打开最终构建，从正常入口完成主流程并刷新。检查小屏、长文本、空状态、失败恢复和键盘操作。按实际显示尺寸对照参考的视觉层级、间距和交互反馈。截图能证明布局，操作结果才能证明流程可用。
+Open the final build in the target browser. Complete the main task from the normal entry point. Refresh the page.
+Check small screens, long text, empty states, error recovery, and keyboard controls.
+Compare visual hierarchy, spacing, and feedback with the reference at the intended screen size.
+Screenshots show layout. Test interactions directly to check behavior.
 
-## 演示文稿与 PDF
+## Presentations and PDFs
 
-按汇报顺序通读，核对结论和图表数字。渲染最终文件的每一页，先看缩略图的节奏，再按放映尺寸检查裁切、字体替换、遮挡和对比度。分别打开用户要求的每种格式，检查修复是否传到导出文件。
+Read the material in presentation order. Check conclusions and chart values. Render every page of the final file.
+Review thumbnails for pacing. At presentation size, check for clipping, font substitutions, overlaps, and contrast problems.
+Open each requested format. Check that each export contains the corrections.
 
-## 研究与写作
+## Research and writing
 
-回到一手资料，核实关键主张的出处、时间和适用范围。独立复算分母、单位和变化幅度，查找能推翻结论的证据。以收件人视角重读最终文本，检查决策条件、语气和不确定性，尤其留意把可能性改成承诺的句子。跨日交付时，核对“今晚”等时间词在收件人阅读时是否仍准确。
+Check the source, date, and scope of key claims against primary material. Independently check denominators, units, and changes in value.
+Seek evidence that could contradict the conclusion. Read the final text from the recipient's perspective.
+Check decision criteria, tone, and uncertainty. Preserve the distinction between a possibility and a commitment.
+Check that relative dates such as “tonight” still make sense when the recipient reads the text.
 
-## 电子表格
+## Spreadsheets
 
-在副本里改变一个关键输入，核对公式、汇总和图表如何联动。用独立计算对照边界行、空值和跨表引用。恢复预期输入，在目标软件中重新计算、保存并打开交付文件。区分缓存数字和实际公式结果。
+Change a key input in a copy. Trace the effect on formulas, totals, and charts.
+Use an independent calculation to check boundary rows, blank cells, and references across sheets.
+Restore the intended inputs. Recalculate the workbook in the target application. Save the final file. Reopen it.
+Distinguish cached values from results that the formulas produce.
 
-## 动画与视频
+## Animation and video
 
-完整播放最终编码文件，检查节奏、声音同步和首尾帧。逐帧检查快速动作、接触点、转场和字幕切换。核对交付分辨率、帧率、时长和音轨。静帧检查无法证明动作连贯或声画同步。
+Play the entire final encode. Check pacing, audio synchronization, and the first and last frames.
+Inspect rapid motion, contact points, transitions, and subtitle changes frame by frame.
+Check resolution, frame rate, duration, and audio tracks. Still frames cannot establish smooth motion or audio synchronization.
 
-## AI Skill
+## AI skills
 
-用自然请求和相邻反例检查自动选择，再在新会话用同一任务对照有无指令时的实际行为。核对执行记录、工具调用和产物，区分元数据可加载、模型选择和任务完成。测试审查角色时禁止再次委派。
+Test automatic selection with natural requests and similar requests outside the scope.
+In separate fresh sessions, compare the same task with and without the skill.
+Inspect the transcript, tool calls, and actual output. Report skill discovery, model selection, and task completion separately.
+Prohibit further delegation when you test the reviewer role.

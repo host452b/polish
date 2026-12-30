@@ -1,44 +1,88 @@
 ---
 name: polish-anything
 description: >-
-  Use when the user wants a substantial artifact created or revised for real use, with permission to refine it to presentation or release quality. 打磨到能直接交付、实测并修好、做成可直接汇报的终稿。排除快速草稿、简单问答、机械修改和只读评审。
+  Use when the user wants a substantial deliverable ready for real use, presentation, or release and permits revisions.
+  Skip rough drafts, simple questions, mechanical edits, and read-only reviews.
 ---
 
-# Polish Anything — 把作品打磨到 99% 完美度
+# Polish Anything — Aim for 99% Perfection
 
-第一次觉得做完时，把成果当作初稿。99% 表达对品质的追求。用用户能否完成目标来验收，不给成品虚构分数。
+Treat the first complete result as a draft. The 99% target expresses an ambition. Never invent a quality score.
+Judge success by what the user can do with the final deliverable.
 
-若你受托做独立审查，直接按下文的独立验收要求检查成品，只返回发现和覆盖范围。不得修改成品、替作者修复或再次委派。
+## Execution flow
 
-## 确定交付标准
+```mermaid
+flowchart TD
+    A[User Request] --> B[Define Acceptance Criteria]
+    B --> C[Research & Reference]
+    C --> D[Build Working Baseline]
 
-- 从任务和已有材料确定谁会在什么场景使用哪个成品。沿用用户的取舍、风格、格式、时间和权限限制。打磨本身不授予上传、付费、发布或破坏性操作的权限。只读任务只给评审结果，草稿或机械改动按原范围完成。
-- 把关键要求变成可以复查的动作和预期结果。例如，同事拿到压缩包后，按说明运行命令就能得到正确总额。只检查源码会漏掉打包错误。
-- 优先看用户给的样例、现有作品和真实使用条件。缺少判断依据时，在许可范围内查同类成品或一手资料，选出具体可比的特征。用户的明确要求优先。
-- 专业技能负责领域方法。需要选择检查手段时，只读[分领域验收示例](references/checks.md)中的相关部分。复用适用于当前版本的证据，避免重复执行。
+    D --> E[Verify Actual Output]
+    E --> F{Material Defects?}
 
-## 做出可用版本，再反复实测
+    F -->|Yes| G[Fix Highest-Impact Issue]
+    G --> H{Improved?}
+    H -->|Yes| E
+    H -->|Repeated Failure| I[Rethink or Rebuild]
+    I --> E
 
-先看可用时间、运行次数和费用上限，为最终生成和复测预留资源。尽量把主要精力留给验证和修正。下一轮试验会挤占这份预留时，停止试错，用最佳版本做最终检查。
+    F -->|No| J[First Draft]
+    J --> K[Fresh Independent Reviewer]
+    K --> L[Final Refinement]
+    L --> M[Verify Final Deliverable]
+    M --> N[Deliver & Disclose Limitations]
 
-1. 已有成品就先试用。新建时尽早打通从输入到交付的完整路径。保存可恢复的版本。
-2. 按用户的实际路径打开、操作、阅读、渲染或复算。先看整体能否完成任务，再放大检查容易漏掉的细节。试一个最可能推翻当前判断的边界情况。
-3. 对照验收条件和参考，先修最妨碍用户完成任务的问题。正确性、数据完整性和明确约束优先于偏好。保留已经有效的部分。
-4. 在相同条件下复测，检查关联场景有无退步。若同一路径反复无效，回到较好的版本，重新检查假设，换方法或局部重做。保护用户原件和已有改动。
-5. 关键路径和重要细节都达到要求时，进入独立审查。若受时间、工具或权限限制，先完成仍能做的检查，保留最佳可用版本，标出未达标项。不要为凑轮次增加改动。
+    style D fill:#dbeafe,stroke:#2563eb,color:#111
+    style E fill:#fef3c7,stroke:#d97706,color:#111
+    style G fill:#fef3c7,stroke:#d97706,color:#111
+    style J fill:#fee2e2,stroke:#dc2626,color:#111
+    style K fill:#ede9fe,stroke:#7c3aed,color:#111
+    style M fill:#d1fae5,stroke:#059669,color:#111
+    style N fill:#d1fae5,stroke:#059669,color:#111
+```
 
-## 让一位新审查者独立验收
+If you are the independent reviewer, follow only the reviewer instructions below.
+For read-only requests, report findings only. Keep drafts and mechanical edits within the requested scope.
 
-首次准备交付时，若用户和环境允许，启动一次全新、无创作历史的只读子智能体审查。明确告知审查者禁止修改原件、修复或再次委派。
+## Define acceptance criteria and select references
 
-- 只提供原始需求、验收条件、必要的原始参考和候选成品。保留操作限制，排除创作过程、预设结论和自我评价。仅在允许的环境内共享必要材料。
-- 审查中需要写入状态的操作，只能在获准的临时副本或隔离环境中执行，确保不影响原件和外部系统。若禁止写入或无法隔离，跳过该操作并标明未覆盖项。
-- 让审查者用目标用户的方式检查候选成品，指出影响最大的具体缺陷、位置、复现依据和没能检查的部分。没有实质问题时可以直接说明。
-- 亲自复核发现，修正确认的问题。冲突时以原始要求和证据为准。修正后由自己复测，不再发起第二轮审查。
-- 若无法隔离上下文、无权共享或不能委派，改用不同路径自行复查，说明未做独立审查。不要把自查称为独立审查。
+- Identify the audience, the task, and the exact deliverable from the request and available materials.
+- Preserve the user's priorities, style, format, deadlines, and permissions. This skill grants no authority to upload, spend, publish, or destroy data.
+- Express each critical requirement as a user action with an observable result. For example, a colleague must get the expected total with the documented command from the delivered ZIP file.
+- Start with the user's examples, existing work, and actual conditions of use. If you need a benchmark, consult relevant examples or primary sources within the permitted scope. Identify a specific feature to compare. The user's explicit requirements take priority.
+- Use specialist skills for domain methods. Read only the relevant [checks by domain](references/checks.md) as needed. Reuse evidence that still applies to the current version.
 
-## 验收用户实际拿到的版本
+## Build a working baseline and check the output
 
-按最终规格生成成品，重新打开或运行交付的文件、构建或页面。核对版本，重走关键路径，复查修复项和关联回归。预览通过不能证明导出成功。最后一次修改后，重做受影响的检查。
+Check the time, run limits, and cost budget. Reserve enough resources to generate and test the final version.
+Spend most of the available effort on checks and corrections when possible.
 
-先交付成品，按用户要求的格式简述验证结果、重要取舍和剩余限制。对未验证、未通过和已通过的项目明确区分。关键条件未满足时说明影响，不宣称已经就绪。
+1. Try the existing artifact first. For new work, complete the path from input to usable output early. Keep a recoverable copy.
+2. Follow the user's actual steps. Open, run, read, render, or recalculate the result as appropriate. Check the whole task before you inspect details. Test an edge case that could expose a false assumption.
+3. Compare the result with the criteria and references. Fix the defect that most impedes the user. Give correctness, data integrity, and explicit constraints priority over preferences.
+4. Repeat the check under the same conditions. Check related behavior for regressions. If a change fails, examine the evidence before another attempt.
+5. After repeated failures, return to the best version. Reconsider the assumption behind the fix. Try a different approach or rebuild the affected part. Protect the user's originals and existing changes.
+6. Stop iterating when the result meets the critical requirements or another trial would consume the final test budget. If limits prevent further work, complete the remaining feasible checks. Keep the best usable version. Record unmet requirements.
+
+## Review the first draft and refine it
+
+**Author.** When the candidate first appears ready, request one independent review if the user and environment permit it.
+Use a fresh subagent with no access to the creation history. Give it the reviewer instructions below.
+Share only the original request, constraints, acceptance criteria, essential references, and candidate within the authorized environment.
+Omit your rationale, expectations, and self-assessment.
+
+**Reviewer.** Inspect the candidate as the intended user would. Do not edit the original, implement fixes, or delegate.
+For checks that change state, use only an authorized temporary copy or isolated environment. Protect external systems from side effects.
+If you lack isolation or write permission, skip those checks. Report material defects, locations, reproduction evidence, and gaps in coverage.
+If you find no material defects, say so.
+
+**Author after review.** Check each finding against the original request and the evidence. Fix the defects you can substantiate. Retest the changes yourself without another review cycle.
+If isolation, sharing, or delegation rules prevent independent review, use a different method to check the result yourself.
+Disclose that no independent review took place.
+
+## Check the final deliverable and report limitations
+
+1. Generate the deliverable to the requested specifications. Open or run the exact file, build, or page the user will receive. A preview cannot establish that the export succeeded.
+2. Check the version. Repeat the critical user actions. Check fixes and related behavior for regressions. Repeat affected checks after the last change.
+3. Present the deliverable first. Follow the requested format. Summarize significant tradeoffs and limitations. Distinguish passed, failed, and untested requirements. If a critical requirement remains unmet, explain the impact without claiming readiness.

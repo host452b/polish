@@ -1,6 +1,6 @@
 interface:
   display_name: "polish-anything"
-  short_description: "Refine and verify the final deliverable in actual use"
-  default_prompt: "Use $polish-anything to prepare this deck for the board meeting and check every exported slide."
+  short_description: "Refine and test the deliverable under real conditions"
+  default_prompt: "Use $polish-anything to prepare this deck for the board meeting. Check every exported slide."
 policy:
   allow_implicit_invocation: true
