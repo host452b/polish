@@ -25,6 +25,18 @@ Check that existing data remains usable. If you tested only the source, report t
 For a regression, hold the test fixed in an isolated copy. Remove only your fix and reproduce the original failure.
 Restore the fix. Check that the test passes. An unrelated build failure cannot prove the test detects the defect.
 
+## Architecture and dependency reports
+
+Identify the target version, build configuration, and limits of the available inventory.
+Define arrow direction. For example, `Client → Core → Base` means Client depends on Core and Core depends on Base.
+Identify downstream consumers and upstream dependencies relative to the target.
+
+Check build dependencies against manifests or build targets. Trace runtime calls separately.
+Distinguish direct, transitive, optional, and test dependencies. Check platform conditions and feature flags.
+A declared dependency alone cannot prove that a specific execution path uses it.
+Trace a representative path from the entry point to its effect. Cite file locations or trace records.
+For a proposed replacement, check the affected contracts and identify callers that need another test.
+
 ## Performance
 
 Keep hardware, inputs, precision, warmup, and timing boundaries constant. Check that results agree before you repeat measurements.
@@ -37,7 +49,9 @@ Check for silent omissions such as timeouts before logging starts. If the denomi
 
 Open the final build in the target browser. Complete the main task from the normal entry point. Refresh the page.
 Check small screens, long text, empty states, error recovery, and keyboard controls.
-Compare visual hierarchy, spacing, and feedback with the reference at the intended screen size.
+Inspect visual hierarchy, spacing, and feedback at the intended screen size. Compare matching states when a reference exists.
+Magnify text edges, alignment, and spacing. Inspect focus, loading, and recovery states in the running interface.
+Check that the original content and actions still work after visual changes.
 Screenshots show layout. Test interactions directly to check behavior.
 Hide the previous screen. Can the user identify the item, amount, and consequence at the decision point?
 Repeat a frequent action. Would an effect that helps on first use obstruct the hundredth attempt?

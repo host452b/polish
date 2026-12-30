@@ -16,6 +16,7 @@ metadata:
 Good enough is the starting point.
 Treat your first completed result as a draft.
 Relentlessly close the gap between good and exceptional.
+Use expert concepts to think precisely. Use the clearest language to communicate them.
 
 99% is an aspiration, not a self-assigned score.
 Use the final version to prove that the user can achieve their goal.
@@ -24,27 +25,34 @@ Preserve the user's intent, constraints, and voice. Never manufacture work merel
 ```mermaid
 flowchart TD
     A[User Request] --> B[Define Criteria and Budget]
-    B --> C[Study References]
-    C --> D[Build a Restorable Baseline]
-    D --> E[Challenge the Checks and Inspect the Output]
-    E --> F{Material Issue and Feasible Fix?}
+    B --> C{Quality Reference Available?}
+    C -->|Yes| C1[Identify Qualities to Match]
+    C -->|No| C2[Establish Quality Standards]
+    C1 --> C3[Choose Domain Checks]
+    C2 --> C3
+    C3 --> C4[Choose a Plausible Failure]
+    C4 --> D[Build a Restorable Baseline]
+    D --> E[Inspect the Actual Output]
+    E --> E0[Test the Checks]
+    E0 --> E1[Examine Details and Compare]
+    E1 --> F{Material Issue and Feasible Fix?}
     F -->|Yes| G[Fix the Highest-Impact Issue]
     G --> H{Better Without Regression?}
     H -->|Yes| I[Save the New Best Version]
     I --> E
     H -->|No| R[Restore the Best Version]
     R --> O[Reconsider the Approach]
-    O --> F
+    O --> E
 
     F -->|No| J[Review the Draft Once]
     J --> K{Fresh Same-Model Subagent Available?}
     K -->|Yes| Q[Independent Review of One Draft or a Blind Pair]
     K -->|No| S[Separate Self-Review]
-    Q --> T[Verify and Prioritize Findings]
+    Q --> T[Check and Prioritize Findings]
     S --> T
     T --> U{Material Fix Feasible?}
     U -->|Yes| L[Fix and Retest per Section 3]
-    U -->|No| M[Verify the Final Deliverable]
+    U -->|No| M[Check the Final Deliverable]
     L --> M
 
     M --> X{Required Checks Pass and No Material Defects?}
@@ -66,31 +74,26 @@ flowchart TD
 ## 1. Define Success
 
 - Identify the intended users, context of use, and delivery requirements.
-- Study real-world references, existing work, and reliable benchmarks.
 - Turn key requirements into observable actions and expected results. Read the relevant [verification methods](references/checks.md) before you start.
 - Resolve ambiguity from available evidence. Ask only if a missing decision could change the goal or permissions. State minor assumptions and proceed.
 - Respect existing permissions for uploads, spending, publication, and destructive actions.
 
-## 2. Establish a Working Baseline
+### Choose the comparison
 
-Before you start, set a finite limit for attempts based on time, cost, and available runs.
-Reserve resources for one review, final production, and final verification.
-Proceed to review before another trial consumes these reserves.
-Keep the same budget across retries, rebuilds, and recovery. Protect the remaining reserves after review.
+Separate the subjects you analyze from the references that define quality.
+A competitor can serve both roles. Compare subjects on common dimensions even when the user supplies no quality reference.
 
-- Build an initial version that works end to end as early as possible. Keep a copy you can restore.
-- Use quick previews to shorten the feedback cycle. Reserve most of your effort for inspection, corrections, and final verification.
-
-## 3. Inspect, Prioritize and Refine
-
-Run, read, render, interact with, or recalculate the actual deliverable.
-Compare it with the references and criteria. Inspect details and edge cases.
+- With a reference, identify which qualities to match and which features of the original to preserve.
+- Without one, seek relevant examples and professional standards within the user's constraints. If none are reliable, use observable outcomes from the intended task.
+- For references or multiple subjects, read [reference analysis](references/reference-analysis.md).
+- For complex material, read [information design](references/information-design.md). Lead with the main relationship or decision. Link each decision to its evidence.
 
 ### Can the check detect the defect?
 
 Choose a critical requirement where a plausible mistake could pass the current check.
 Use an existing failure or simulate one in an isolated copy. Preserve the original and all mandatory checks.
-When safe, run the same check on a known good example and the faulty one.
+Plan the comparison now. When safe, run the same check on a known good example and the faulty one.
+If you need a working draft, run the comparison during its first inspection.
 
 - If the faulty example passes, add a check for the missing outcome. Repeat both cases.
 - If the good example fails, investigate the test setup first. Remove only the simulated obstacle if present. Can the same user reach the expected result now?
@@ -100,7 +103,28 @@ When safe, run the same check on a known good example and the faulty one.
 For example, an export with a blank final page can pass a page count check.
 Check that the final page shows the expected conclusion.
 
-### Which change should survive?
+## 2. Establish a Working Baseline
+
+Before you start, set a finite limit for attempts based on time, cost, and available runs.
+Reserve resources for one review, final production, and final verification.
+Proceed to review before another trial consumes these reserves.
+Keep the same budget across retries, rebuilds, and recovery. Protect the remaining reserves after review.
+
+- Build an initial version that works end to end as early as possible. Keep a copy you can restore.
+- Use quick previews to shorten the feedback cycle. Spend most of your available time and effort on inspection, refinement, and final verification.
+
+## 3. Inspect, Prioritize and Refine
+
+### Every Refinement Iteration
+
+The primary agent must perform these steps on every iteration, including fixes after review and during final verification.
+
+1. Run, read, render, interact with, or recalculate the current version. Try the user's main task.
+2. Inspect the whole result first. For visual work, render the current version and zoom in on fine details.
+3. Apply the relevant domain tests. Test edge cases and seek a counterexample to the most important claim.
+4. Compare each relevant quality with its reference or standard. Check the acceptance criteria. Identify the gap with the greatest user impact. Explain which user goal it impedes.
+
+### Prioritize and check changes
 
 - **P0** blocks the user's goal, breaks a mandatory requirement, or produces an incorrect result. Resolve it before claiming completion.
 - **P1** materially impairs usability, reliability, craftsmanship, or perceived polish. Address it after P0.
@@ -109,10 +133,10 @@ Check that the final page shows the expected conclusion.
 Treat P0 and P1 as material defects. A fix is feasible only if you can make and test it within the remaining budget and permissions.
 Require a meaningful expected benefit relative to cost and risk.
 
-1. Fix the highest-impact material issue first. Compare the change with the best verified version under equivalent conditions.
+1. Fix the highest-impact feasible material issue first. Repeat the affected tests immediately. Compare the result with the best verified version under equivalent conditions.
 2. Keep the change only if it improves the result without a regression. Preserve the new best version.
 3. Otherwise, undo only your own change. Protect the user's work. Do not repeat a failed approach without new evidence.
-4. After repeated failures, identify the assumption shared by the attempts. Test it before another attempt. Rebuild the affected part if necessary. Never relax a requirement to pass.
+4. After repeated failures, identify the assumption shared by the attempts. Test it against the criteria and references before another attempt. Rebuild the affected part if necessary. Never relax a requirement to pass.
 
 ## 4. Independent Review
 
@@ -126,6 +150,7 @@ If you conduct this review as a subagent, return findings only. Do not edit, del
 - If you cannot obtain that review, test each criterion for counterexamples with a different method. Disclose that you performed a self-review.
 
 If two viable drafts exist and the choice depends on judgment, compare them during this one review.
+Compare revisions of the deliverable. Keep the identities of subjects in a factual comparison when those identities matter.
 Randomly label review copies A and B. Keep the mapping private until the reviewer records a verdict.
 Hide version clues such as filenames and change notes without changing evidence the user needs.
 Give each draft equivalent inputs and separate mutable state.
@@ -134,7 +159,9 @@ With only one viable draft, review it directly.
 
 Use these instructions for both modes.
 
-> Assess the product and its engineering from the perspective of a demanding professional.
+> Assess the work and its implementation from the perspective of a demanding professional.
+> Try the intended task. For complex reports, trace a key conclusion to its evidence.
+> When a quality reference exists, check the requested qualities and the features the user wants to preserve.
 > Identify the issue that most limits overall quality, craftsmanship, and perceived polish.
 > For each finding, report its location, evidence, severity, user impact, verification method, and remaining uncertainty.
 > Identify material concerns you excluded from scope and explain each exclusion.
@@ -159,7 +186,7 @@ If no meaningful fix remains, proceed directly to final verification.
 ## 6. Completion Criteria
 
 Finish only when all mandatory criteria and tests pass, no material defects remain, and further changes offer no meaningful benefit.
-Report relevant limitations in the requested format. When useful, name the defect the check caught and why you kept this version.
+Report the evidence for the final choice, remaining defects, and unverified requirements in the requested format.
 
 If recovery is infeasible, stop. Distinguish failed requirements from unverified ones. Explain the impact and the blocker.
 Provide the best usable partial result only if the user permits it. Never present it as complete.
