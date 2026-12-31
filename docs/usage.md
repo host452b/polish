@@ -291,6 +291,12 @@ It asks about missing model choices in one question and waits before starting an
 You can reply “Use the parent settings for everyone” or “Use model A for the API and model B for tests and documentation.”
 If the host cannot apply your choice, the coordinator asks for an alternative.
 
+“Start ten workers. Split them equally between models A and B. Use only these two models.”
+
+Each model gets five workers across all batches. If A becomes unavailable, B cannot take its slots.
+If the host cannot enforce the model choices, the coordinator starts no workers.
+For nine workers, the coordinator asks which model gets the extra worker.
+
 ### `model-council`
 
 Use it when asking for a synthesized multi-model discussion, querying how multiple models weigh in on a disputed technical or strategic question, or investigating an obscure/long-tail domain where no single model holds the full pretraining distribution and cross-model knowledge relay is needed. Designing multi-agent application architectures routes to `orchestrating-multi-agent-workflows`; quantitative payoff/CARA math routes to `analyzing-risk-decisions`.
