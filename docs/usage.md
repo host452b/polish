@@ -282,6 +282,15 @@ In Claude Code, use `/polish:yc-rejection-simulator`. The skill also critiques p
 
 See [the skill](../skills/yc-rejection-simulator/SKILL.md).
 
+### `parallel-swarm`
+
+“Use $parallel-swarm to check the API, tests, and documentation in parallel.”
+
+The [coordinator](../skills/parallel-swarm/SKILL.md#choose-models-before-dispatch) shows each worker's task, proposed model, and reasoning effort.
+It asks about missing model choices in one question and waits before starting any worker.
+You can reply “Use the parent settings for everyone” or “Use model A for the API and model B for tests and documentation.”
+If the host cannot apply your choice, the coordinator asks for an alternative.
+
 ### `model-council`
 
 Use it when asking for a synthesized multi-model discussion, querying how multiple models weigh in on a disputed technical or strategic question, or investigating an obscure/long-tail domain where no single model holds the full pretraining distribution and cross-model knowledge relay is needed. Designing multi-agent application architectures routes to `orchestrating-multi-agent-workflows`; quantitative payoff/CARA math routes to `analyzing-risk-decisions`.
