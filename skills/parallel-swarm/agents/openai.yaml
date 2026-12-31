@@ -1,4 +1,4 @@
 interface:
   display_name: "parallel-swarm"
   short_description: "Choose worker models before parallel tasks or races"
-  default_prompt: "Use $parallel-swarm to divide this task among concurrent workers. Ask me once about any missing model choices before you start workers. Return one report with status and evidence."
+  default_prompt: "Use $parallel-swarm to divide this task among concurrent workers. Ask me about missing model choices and counts before starting any worker. Use only the models and counts I authorize. By default, give each worker shared facts and a task brief in a fresh context. Return one report with status and evidence."
