@@ -297,6 +297,13 @@ Each model gets five workers across all batches. If A becomes unavailable, B can
 If the host cannot enforce the model choices, the coordinator starts no workers.
 For nine workers, the coordinator asks which model gets the extra worker.
 
+The [context mode](../skills/parallel-swarm/SKILL.md#choose-the-worker-context) is independent of the model choice.
+By default, all ten workers start with fresh contexts, even when they use the parent model.
+They receive the same goal, constraints, verified facts, and sources. Each worker also receives its own task brief.
+
+For unrelated tasks, ask for “handoff only.” To share the parent conversation, explicitly request “full history.”
+If full history conflicts with the chosen model or effort, the coordinator asks for a compatible choice before dispatch.
+
 ### `model-council`
 
 Use it when asking for a synthesized multi-model discussion, querying how multiple models weigh in on a disputed technical or strategic question, or investigating an obscure/long-tail domain where no single model holds the full pretraining distribution and cross-model knowledge relay is needed. Designing multi-agent application architectures routes to `orchestrating-multi-agent-workflows`; quantitative payoff/CARA math routes to `analyzing-risk-decisions`.
