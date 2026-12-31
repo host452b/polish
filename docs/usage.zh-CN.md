@@ -246,6 +246,13 @@ Claude Code 中使用 `/polish:yc-rejection-simulator`。也可用它审视产�
 
 见 [skill 正文](../skills/yc-rejection-simulator/SKILL.md)。
 
+### `parallel-swarm`
+
+「用 $parallel-swarm 并行检查 API、测试和文档。」
+
+[主 Agent](../skills/parallel-swarm/SKILL.md#choose-models-before-dispatch) 会列出每个子任务、建议模型和推理强度，集中询问尚未指定的模型，等你回答后再启动整批任务。
+你可以回复「全部跟主模型」，也可以说「API 用模型甲，测试和文档用模型乙」。如果宿主不支持你的选择，主 Agent 会说明限制，请你另选。
+
 ### `model-council`
 
 适用于需要多模型讨论综合结果、询问多个模型对争议问题的看法，或面对冷门/长尾领域（底层寄存器/固件、生僻协议标准、跨学科边缘细节）需要跨模型预训练知识分布接力的场景。多 Agent 应用代码架构设计分流至 `orchestrating-multi-agent-workflows`；显式收益/损失概率与 CARA 数学反推分流至 `analyzing-risk-decisions`。
