@@ -4,7 +4,7 @@ A collection of original and adapted skills for Codex CLI, Claude Code, Devin CL
 
 面向开发、写作、智能体工程与教学视频的个人技能集，包含原创技能和注明来源的改编。
 
-**0.9.0** · [Install 安装](#install) · [Skill directory 技能索引](#skills) · [Migration 旧名迁移](#migration) · [English guide](docs/usage.md) · [中文指南](docs/usage.zh-CN.md)
+**0.11.0** · [Install 安装](#install) · [Skill directory 技能索引](#skills) · [Migration 旧名迁移](#migration) · [English guide](docs/usage.md) · [中文指南](docs/usage.zh-CN.md)
 
 <a id="安装"></a>
 
