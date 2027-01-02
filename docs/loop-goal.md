@@ -22,6 +22,24 @@ It must disclose missing tools, sources, and independent review.
 For example, an agent could repair the parser, use a decimal library, or ask upstream systems to supply integer cents.
 The last option changes the input contract. Here the agent must keep the original inputs.
 
+## Combine skills as the work changes
+
+> Turn this draft into a short illustrated guide for new users. Keep the product labels exact. Check the text and illustrations together.
+
+The agent checks the skills available in the current session. You can describe the outcome without naming any skills.
+The agent can use a different combination after each evaluation. It can also keep using a skill that still fits.
+
+| Current need | What the agent does | What to check |
+| --- | --- | --- |
+| The draft hides the main action. | Use an editing skill to put the action first. | Preserve facts, exceptions, and exact labels. |
+| Readers need to see the result. | Give the revised steps to an illustration planner. | Match each callout to the correct step. |
+| The brief requires actual images. | Use an available image tool within the user's permissions. | Inspect the rendered image against the brief. A plan alone leaves this check open. |
+| A diagram reveals a missing step. | Correct the prose and the affected illustration together. | Check the sequence, captions, and labels again. Preserve unrelated artwork. |
+
+One controller tracks the goal and budget throughout. Specialist skills contribute methods without starting separate goal loops.
+On another client, the agent checks which skills remain available. A checkpoint records prior work without granting new permissions.
+If you require a specific skill and the client lacks it, the agent reports the gap and continues independent work.
+
 ## Load the skill
 
 Install the [polish plugin](../README.md#install) or copy the single file. Choose one method per client.

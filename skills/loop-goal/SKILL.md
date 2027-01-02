@@ -79,6 +79,28 @@ Carry usage across resumes. Never reset a limit at handoff.
 If usage is unclear, reconstruct it from evidence. Avoid actions that might exceed the remaining allowance.
 Ask only if the missing information prevents further progress.
 
+### Choose skills for each phase and pass
+
+Use the same process in native and portable modes. Reassess after each evaluation, on resume, and when the task changes.
+
+1. Identify the next output, the largest remaining gap, and the check that would prove progress.
+2. Consult the host's available skills, including user and plugin skills. Check relevant descriptions when names alone are ambiguous.
+   Respect invocation restrictions. Refresh the catalog when capabilities change. Load only instructions that materially help this step.
+3. Choose the smallest useful combination. Give each skill a distinct job and a check.
+   Apply the specialist's methods within the current goal. Keep one controller, budget, and review process.
+   Never restart this skill recursively. Skill selection grants no permission to install tools, delegate, or take external actions.
+4. Pass the current artifact, constraints, accepted facts, and relevant evidence between production steps.
+   For blind review, use only the inputs listed under Build and improve.
+   Check the combined result. If one change affects other outputs, revise and retest those dependencies.
+   Preserve unaffected work. Switch or drop a skill when evidence points to a different problem.
+5. If an optional skill is unavailable, use suitable tools or direct methods within scope.
+   If the user requires a missing skill, flag that step as blocked. Continue independent work.
+   Disclose any remaining capability gap.
+   Claim skill use only after loading and applying its instructions. Distinguish a plan from an executed action.
+
+For example, rewrite a guide before planning its illustrations. If a diagram exposes missing instructions, revisit the prose.
+After a label changes, check the text, artwork, and captions together. Keep unrelated illustrations intact.
+
 ### Research and choose
 
 1. Check today's date. Treat 2027 as the edition and 2030 as a design exercise.
@@ -142,6 +164,7 @@ When work remains, include a copyable checkpoint in the reply. Avoid secrets and
 Goal and target path or version | constraints | status
 Every requirement → pass / fail / unknown + evidence for each
 Baseline → best result | rejected attempts | review and risks
+Relevant skills used → outputs and checks | affected dependencies
 Passes and each other limit → used / left | uncertain side effects
 Next action or exact blocker | how to rerun
 ```
