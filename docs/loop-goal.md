@@ -5,6 +5,13 @@ The [standalone skill](../skills/loop-goal/SKILL.md) includes the complete Engli
 
 ## Start a goal
 
+The skill prefers the current client's native goal mode. It reuses a matching goal when possible.
+The client manages continuation, pause, and completion. The skill supplies the same research, review, and verification steps in either mode.
+If native mode is unavailable, the agent works in the conversation and keeps a checkpoint.
+It never starts a parallel loop to bypass a pause or budget limit.
+If another goal occupies the only slot, the agent leaves it intact and reports the conflict.
+After a timeout, it checks whether the host started the goal before doing any work.
+
 > Use loop-goal to fix sales.py for finance operations. Sum integer cents by exact customer name. Count duplicate rows. Test orders.csv, then replay partner.csv and compare the result with partner.json. Allow two edits. Keep the inputs intact and work offline.
 
 For simple tasks, the agent acts and checks the result directly.
@@ -28,7 +35,7 @@ mkdir "$HOME/.agents/skills/loop-goal" && cp skills/loop-goal/SKILL.md "$HOME/.a
 
 | Client | How to start |
 | --- | --- |
-| Codex | Start a new thread. Enter `$loop-goal` followed by the task. [Native goals](https://developers.openai.com/cookbook/examples/codex/goals/readme) can also manage session state. |
+| Codex | Ask `$loop-goal` to start or resume a [native goal](https://developers.openai.com/cookbook/examples/codex/goals/readme) for your task. |
 | Grok Build | Run `grok inspect` to check discovery. Ask Grok to use `loop-goal`. |
 | [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) | Use `/skill:loop-goal`. For one session, run `pi --skill ./skills/loop-goal` from the repository root. |
 | [Claude Code](https://code.claude.com/docs/en/skills) | Use `/polish:loop-goal` with the plugin. For standalone use, copy the folder to `~/.claude/skills/loop-goal` and enter `/loop-goal`. |
@@ -44,6 +51,7 @@ By default, the agent reassesses after five passes. It can continue if useful wo
 A failed prototype counts. An edit limit applies separately.
 Ask for status, pause, or stop at any time.
 
+Before a handoff, check that the previous client no longer runs the goal.
 Give the next agent access to the same artifact and inputs. Copy the checkpoint into the new session.
 This example illustrates a blocked handoff.
 

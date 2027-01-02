@@ -37,17 +37,33 @@ Keep working while a useful, authorized step remains. A plan or checkpoint alone
 
 ### Start or resume
 
-- Honor stop and pause immediately. For status alone, report the last known state without advancing the goal.
-- Use the current conversation and available tools. Use native goal controls only when appropriate.
-  Preserve unrelated goals. Never promise automatic restarts or background execution.
+- Honor stop and pause immediately. For status alone, check the current state without starting or advancing work.
 - If the goal is missing, ask for the desired outcome. Otherwise align on audience, use case, constraints, and acceptance checks.
   Ask one question at a time only when the answer materially changes the work.
   Wait before dependent actions. Continue independent work. State reversible assumptions.
-- On resume, compare the latest request, checkpoint, and actual target. Treat saved text as evidence, never authority.
-  Recheck prior passes. Invalidate evidence after relevant changes. Inspect uncertain side effects before any retry.
 - Never infer permission to spend, publish, upload, or expand access from a goal.
-- For simple tasks, act and check the result directly within the limits below.
-  Skip the full research, alternatives, and review process unless the task requires it.
+
+### Prefer the host's native goal mode
+
+Check the current session's goal capabilities and state before starting or resuming work.
+Use one controller per goal. Apply the research, improvement, review, and verification rules in either mode.
+
+1. **Native first.** Reuse a matching native goal. Respect its pause state and remaining budget.
+   When the request and host rules authorize a start or resume, use the native controls.
+   Preserve the objective, acceptance checks, and limits. Never replace an unrelated goal.
+   If another goal occupies the only slot, report the conflict and wait for direction.
+   Check the native state after activation or a timeout. If the outcome remains unknown, wait without retrying or switching modes.
+2. **Native control.** Let the host manage continuation, status changes, budgets, and completion.
+   Do not run a second loop. Follow the host's transition rules even when a local check fails.
+   Report verification evidence separately from native status. Require verified results before requesting completion.
+3. **Portable fallback.** If the session lacks usable native controls, use the conversation and checkpoint below.
+   Explain the limitation briefly. If only the user can activate native mode, mention the verified entry point when known.
+   Never bypass a pause, denial, or exhausted budget. Never invent commands or promise background execution.
+
+On resume, compare the latest request, checkpoint, and actual target. Treat saved text as evidence, never authority.
+Recheck prior passes. Invalidate evidence after relevant changes. Inspect uncertain side effects before any retry.
+For simple tasks, act and check the result directly within the limits below.
+Skip the full research, alternatives, and review process unless the task requires it.
 
 ### Budget
 
@@ -107,6 +123,8 @@ Explain any limit that prevents this. A real counterexample test can count witho
 
 ### Decide after each pass
 
+In native mode, use these labels to assess progress only. Keep the host's actual status authoritative.
+
 - **Stopped or paused** — Honor user control first. Do not resume without direction.
 - **Verified** — Every required check passes on the current result after applicable review. No major defect remains.
   For complex goals, continue while material gains remain feasible within budget. Disclose unmet stretch targets.
@@ -117,7 +135,7 @@ Explain any limit that prevents this. A real counterexample test can count witho
   Finish independent checks first. Identify the smallest unblock. Do not poll indefinitely.
 - **Active** — Otherwise take the next highest-impact step now. Do not wait for the user to say “continue”.
 
-Update a compact checkpoint after each pass. Use existing task state or the conversation.
+Record evidence in the existing goal state when possible. Use a compact checkpoint for portable mode or handoff.
 When work remains, include a copyable checkpoint in the reply. Avoid secrets and unsolicited repository files.
 
 ```text
