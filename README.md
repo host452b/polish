@@ -88,11 +88,14 @@ ln -s "$(pwd)/polish/skills/prompt-polish" ~/.cursor/skills/prompt-polish
 ### Goal mode · 目标模式
 
 Use `$loop-goal` in Codex or `/polish:loop-goal` in Claude Code with the plugin.
-See the [portable setup and example](docs/loop-goal.md) for other clients.
+The agent prefers the client's native goal mode. Otherwise, it works in the conversation and records a checkpoint.
+After each review, it can combine or switch available skills while keeping the same goal and budget.
 
-> 开启目标模式。跑通订单导入，修复失败样本，再用合作方文件重放比对。最多改两次。缺文件时留下检查点。
+优先使用客户端自带的目标模式。没有原生模式时，Agent 在会话内推进并记录检查点。每轮验收后，它可以按需组合或切换当前可用的技能，沿用原目标和剩余预算。
 
-[单独安装、跨客户端续做与验收示例](docs/loop-goal.md) · 技能在当前会话内推进。后台唤醒取决于客户端。
+> 开启目标模式。把这份草稿改成新手图文指南。先精简正文，再配图，最后逐项核对按钮名称与图中标注。没有生图工具时，交付插图方案并标明缺图。
+
+[Setup and handoff · 安装与续做](docs/loop-goal.md) · [Combining skills · 图文协作示例](docs/loop-goal.md#combine-skills-as-the-work-changes)
 
 <a id="中文版"></a>
 
@@ -106,9 +109,10 @@ Download the HTML file on GitHub. Open it locally to search by task, compare tri
 
 ![Example allocation for debugging and release tasks · 缺陷与交付示例](docs/assets/skill-routing-preview.svg)
 
-Each example category has 100 hypothetical tasks. Each task has one primary skill. Width shows task count within a category. Color shows its share.
+Each category has 100 hypothetical tasks. The chart counts one primary skill per task, even when several skills contribute.
+Width shows task count within a category. Color shows its share.
 
-示例中每类假设有 100 项任务，每项只计一个主技能。**类内分配概率 = 技能任务数 ÷ 本类总任务数**。红到绿按 10%、15%、20%、30% 分档，灰色表示零任务或无数据。示例无法推断真实调用率或技能质量。
+示例中每类假设有 100 项任务。实际执行时可组合多个技能，图中每项只计一个主技能。**类内分配概率 = 技能任务数 ÷ 本类总任务数**。红到绿按 10%、15%、20%、30% 分档，灰色表示零任务或无数据。示例无法推断真实调用率或技能质量。
 
 Describe the task in your own words. Codex can match every current skill automatically. You can still name a skill to choose it directly.
 A match does not authorize uploads, paid jobs, or publication.
