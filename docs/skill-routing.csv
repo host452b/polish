@@ -26,8 +26,9 @@ domain,scope,name,problem,trigger,english,example,other,boundary,demo
 智能体工程,工具与运行时,engineering-async-realtime-agents,处理异步事件和实时交互,输入来自 webhook、队列、语音流或 GUI,Handle asynchronous events,设计 webhook 去重和断线恢复流程。,orchestrating-multi-agent-workflows,核心问题是多个执行者如何协作,5
 智能体工程,工具与运行时,hardening-agent-harness,修复智能体运行时脆弱点,出现提前结束、流卡死或错误恢复失效,Harden agent runtimes,扫描运行时，找出工具失败却报告完成的路径。,auditing-agent-skills,错误来自技能包或规则,15
 智能体工程,任务编排,orchestrating-multi-agent-workflows,决定是否采用多智能体架构,需要划分角色、协作顺序或复核协议,Design agent workflows,比较单智能体与提案者加复核者的成本。,parallel-swarm,已决定在本轮并发执行,7
+智能体工程,任务编排,loop-goal,持续推进目标并逐项验收,用户要开启目标模式或从检查点继续执行到验收,Run or resume a goal until checks pass,开启目标模式，先跑通导入，再修复失败样本并逐项验收，中断时留下续做记录。,managing-agent-todos,只记录这批任务的进度和证据，先不执行。,4
 智能体工程,任务编排,managing-agent-todos,跨批次记录任务进度,需要计数、持久状态或压缩后恢复,Track persistent batch progress,记录 18 个仓库的检查进度和每项证据。,i-have-adhd-actionable-output,只要当前会话摘要,4
-智能体工程,审计与评测,auditing-agent-skills,审计现有技能及其触发边界,扫描结构、发现触发冲突或做独立行为压测,Audit or pressure-test skills,检查这批技能的相邻触发条件，并列出反例。,architecting-agent-context,需要设计上下文加载策略,20
+智能体工程,审计与评测,auditing-agent-skills,审计现有技能及其触发边界,扫描结构、发现触发冲突或做独立行为压测,Audit or pressure-test skills,检查这批技能的相邻触发条件，并列出反例。,architecting-agent-context,需要设计上下文加载策略,16
 智能体工程,审计与评测,distilling-prompt-techniques,从提示词和技能中蒸馏可复用技巧,要找关键原句、决策原理、迁移方法和边界,Extract reusable prompt techniques,逐个读这批技能和评分模板，挑出最巧妙的指令，标原句并解释为什么有效。,auditing-agent-skills,只检查技能结构或触发冲突,6
 智能体工程,审计与评测,evaluating-evolving-agents,衡量模型和智能体改动,比较评测结果、设计评分规则或成对实验,Compare agent evaluations,用相同任务比较两版智能体的成功率与不确定性。,benchmark-checklist,只核对性能测量,10
 分析与协作,判断与取舍,analyzing-risk-decisions,量化不确定条件下的损益,方案有概率、损失或风险阈值需要比较,Compare uncertain payoffs,估算跨区容灾的盈亏平衡概率，列出假设。,unknown-unknowns,尚不清楚遗漏了哪些前提,18

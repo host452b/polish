@@ -85,6 +85,15 @@ ln -s "$(pwd)/polish/skills/prompt-polish" ~/.cursor/skills/prompt-polish
 
 </details>
 
+### Goal mode · 目标模式
+
+Use `$loop-goal` in Codex or `/polish:loop-goal` in Claude Code with the plugin.
+See the [portable setup and example](docs/loop-goal.md) for other clients.
+
+> 开启目标模式。跑通订单导入，修复失败样本，再用合作方文件重放比对。最多改两次。缺文件时留下检查点。
+
+[单独安装、跨客户端续做与验收示例](docs/loop-goal.md) · 技能在当前会话内推进。后台唤醒取决于客户端。
+
 <a id="中文版"></a>
 
 ## Skills
@@ -154,6 +163,7 @@ A match does not authorize uploads, paid jobs, or publication.
 | 工具与运行时 | [`engineering-async-realtime-agents`](skills/engineering-async-realtime-agents/SKILL.md) | 处理异步事件和实时交互<br>Handle asynchronous events | 输入来自 webhook、队列、语音流或 GUI |
 | 工具与运行时 | [`hardening-agent-harness`](skills/hardening-agent-harness/SKILL.md) | 修复智能体运行时脆弱点<br>Harden agent runtimes | 出现提前结束、流卡死或错误恢复失效 |
 | 任务编排 | [`orchestrating-multi-agent-workflows`](skills/orchestrating-multi-agent-workflows/SKILL.md) | 决定是否采用多智能体架构<br>Design agent workflows | 需要划分角色、协作顺序或复核协议 |
+| 任务编排 | [`loop-goal`](skills/loop-goal/SKILL.md) | 持续推进目标并逐项验收<br>Run or resume a goal until checks pass | 用户要开启目标模式或从检查点继续执行到验收 |
 | 任务编排 | [`managing-agent-todos`](skills/managing-agent-todos/SKILL.md) | 跨批次记录任务进度<br>Track persistent batch progress | 需要计数、持久状态或压缩后恢复 |
 | 审计与评测 | [`auditing-agent-skills`](skills/auditing-agent-skills/SKILL.md) | 审计现有技能及其触发边界<br>Audit or pressure-test skills | 扫描结构、发现触发冲突或做独立行为压测 |
 | 审计与评测 | [`distilling-prompt-techniques`](skills/distilling-prompt-techniques/SKILL.md) | 从提示词和技能中蒸馏可复用技巧<br>Extract reusable prompt techniques | 要找关键原句、决策原理、迁移方法和边界 |
